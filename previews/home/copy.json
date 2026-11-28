@@ -1,0 +1,58 @@
+{
+  "ru": {
+    "strengths": {
+      "title": "НАШИ СИЛЬНЫЕ СТОРОНЫ:",
+      "items": [
+        {
+          "title": "1. Более 20 лет опыта в бизнесе и финансах",
+          "text": "Мы понимаем, как решения о переезде и ВНЖ влияют на ваш бизнес, финансы и долгосрочные планы.",
+          "image": "finance"
+        },
+        {
+          "title": "2. Более 15 лет жизни и работы во Франции",
+          "text": "Мы знаем французскую систему не только с профессиональной стороны, но и из собственного жизненного опыта.",
+          "image": "aix"
+        },
+        {
+          "title": "3. Связи с профессиональной  экосистемой",
+          "text": "Партнёрство с French Tech и бизнес-средой позволяет находить нужных специалистов и партнеров для развития вашего бизнеса.",
+          "image": "network"
+        },
+        {
+          "title": "4. Доверие, проверенное годами",
+          "text": "К нам возвращаются с новыми вопросами и рекомендуют нас близким и друзьям. Более половины новых клиентов приходят к нам по рекомендациям.",
+          "image": "trust"
+        }
+      ],
+      "contact": "Связаться с нами"
+    }
+  },
+  "en": {
+    "strengths": {
+      "title": "THE FINAIX DIFFERENCE",
+      "items": [
+        {
+          "title": "20+ years in business and finance",
+          "text": "We understand how immigration decisions tie into business activity, financial interests and long-term goals.",
+          "image": "finance"
+        },
+        {
+          "title": "15+ years living and working in France",
+          "text": "We know the French system from the professional side and from having lived it ourselves.",
+          "image": "aix"
+        },
+        {
+          "title": "A professional ecosystem",
+          "text": "FinAix is a partner of French Tech, the French government programme. We bring together the expertise each case needs and work closely with specialists across France's business and innovation community.",
+          "image": "network"
+        },
+        {
+          "title": "Trust built over the years",
+          "text": "Clients come back to us at different stages of their lives, bring us new matters and recommend us to family and friends. Today, more than half of new FinAix clients come to us through referrals.",
+          "image": "trust"
+        }
+      ],
+      "contact": "Contact us"
+    }
+  }
+}

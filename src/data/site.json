@@ -1,0 +1,123 @@
+{
+  "whatsapp": "https://wa.me/33627133740",
+  "directions": [
+    { "id": "residency", "photo": "residence", "path": "residency/" },
+    { "id": "business", "photo": "business", "path": "business/" },
+    { "id": "france", "photo": "annecy", "path": "france/" }
+  ],
+  "slides": [
+    {
+      "id": "paris",
+      "path": "https://wa.me/33627133740",
+      "external": true
+    },
+    {
+      "id": "residence",
+      "path": "residency/",
+      "external": false
+    },
+    {
+      "id": "business",
+      "path": "business/",
+      "external": false
+    },
+    {
+      "id": "annecy",
+      "path": "france/",
+      "external": false
+    }
+  ],
+  "menu": [
+    {
+      "id": "residency",
+      "path": "residency/",
+      "groups": [
+        {
+          "title": "procedures",
+          "items": [
+            [
+              "visiteur",
+              "residency/visiteur/"
+            ],
+            [
+              "status",
+              "residency/change-of-status/"
+            ],
+            [
+              "renewal",
+              "residency/renewal/"
+            ],
+            [
+              "citizenship",
+              "residency/citizenship/"
+            ]
+          ]
+        },
+        {
+          "title": "talent",
+          "path": "residency/talent/",
+          "items": [
+            [
+              "founder",
+              "residency/talent/#founder"
+            ],
+            [
+              "innovation",
+              "residency/talent/#innovation"
+            ],
+            [
+              "director",
+              "residency/talent/#director"
+            ],
+            [
+              "employee",
+              "residency/talent/#employee"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "path": "business/",
+      "groups": [
+        {
+          "items": [
+            [
+              "register",
+              "business/company-formation/"
+            ],
+            [
+              "support",
+              "business/support/"
+            ],
+            [
+              "relocate",
+              "business/relocation/"
+            ],
+            [
+              "jei",
+              "business/jei/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "france",
+      "path": "france/"
+    },
+    {
+      "id": "about",
+      "path": "about/"
+    },
+    {
+      "id": "blog",
+      "path": "blog/"
+    },
+    {
+      "id": "contacts",
+      "path": "contacts/"
+    }
+  ]
+}

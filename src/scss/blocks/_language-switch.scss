@@ -1,0 +1,33 @@
+.language-switch {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  padding: 3px;
+  gap: 2px;
+  height: 42px;
+  background: var(--surface);
+  border: 1px solid var(--border-control);
+
+  > [lang] {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: var(--ink-accent);
+    text-decoration: none;
+    &[aria-current] { background: var(--ink-accent); color: var(--surface); }
+    &:not([aria-current]):focus-visible { color: var(--nav-highlight); }
+    @media (hover: hover) and (pointer: fine) {
+      &:not([aria-current]):hover {
+        background-color: var(--sand);
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        transition: background-color .2s ease, color .2s ease;
+      }
+    }
+  }
+  @media (max-width: 1099px) { height: 44px; }
+}

@@ -1,0 +1,154 @@
+.directions {
+  --card-inset: clamp(20px, 1.5625vw, 30px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(16px, 1.5625vw, 30px);
+  padding: var(--gutter) var(--content-inset);
+  background: white;
+
+  &__card {
+    position: relative;
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    min-width: 0;
+    padding-bottom: var(--card-inset);
+    background: var(--surface);
+  }
+
+  &__cover {
+    position: relative;
+    aspect-ratio: 580 / 396;
+    overflow: hidden;
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: var(--photo-position, left);
+    background-repeat: no-repeat;
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-position, left);
+  }
+
+  // Lift the shaded side of the family photo only in the residency card.
+  &__card--residency &__cover {
+    isolation: isolate;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to right, transparent 32%, rgb(255 255 255 / 70%) 85%);
+      mix-blend-mode: soft-light;
+    }
+  }
+
+  &__card--business {
+    --photo-position: right;
+    .fx-button {
+      --fill: var(--sand);
+      --label: var(--ink);
+      --hover-fill: var(--ink-accent);
+      --hover-ink: white;
+    }
+  }
+  &__card--france { --photo-position: 20% center; }
+  &:lang(ru) .directions__card--business { --button-width: 245px; }
+  &:lang(ru) .directions__card--france { --button-width: 223px; }
+
+  &__title, &__subtitle, &__description {
+    margin: 0 var(--card-inset);
+  }
+  &__title {
+    margin-top: clamp(20px, 1.46vw, 28px);
+    font-size: clamp(24px, 1.875vw, 36px);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  &__subtitle {
+    margin-top: clamp(12px, .834vw, 16px);
+    font-size: clamp(17px, 1.146vw, 22px);
+    font-weight: 500;
+    line-height: 1.3182;
+  }
+  &__description {
+    grid-row: 4;
+    margin-top: clamp(10px, .73vw, 14px);
+    font-size: clamp(16px, 1.042vw, 20px);
+    line-height: 1.5;
+  }
+  .fx-button {
+    grid-row: 5;
+    justify-self: start;
+    justify-content: flex-start;
+    width: var(--button-width, auto);
+    max-width: calc(100% - 2 * var(--card-inset));
+    margin: var(--card-inset) var(--card-inset) 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .directions__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid var(--border-control);
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .directions__card:hover::after { opacity: .7; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .directions__image {
+    // Extra image height keeps the edges covered throughout the longer travel.
+    inset-block: -3%;
+    translate: 0 var(--photo-offset, 0%);
+    scale: 1.1;
+    transform-origin: var(--photo-position, left);
+    transition: scale .4s cubic-bezier(.23, 1, .32, 1);
+  }
+  .directions__card--residency .directions__image {
+    // Keep the family's feet in frame even at the end of the scroll and hover zoom.
+    inset-block: -6% 0;
+    transform-origin: left bottom;
+    translate: 0 calc(2% + var(--photo-offset, 0%) * .26);
+  }
+  .directions.smooth-parallax .directions__image {
+    transition: scale .4s cubic-bezier(.23, 1, .32, 1), translate .16s ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .directions__card:hover .directions__image { scale: 1.145; }
+  }
+}
+
+@media (max-width: 959px) {
+  .directions {
+    grid-template-columns: minmax(0, 600px);
+    justify-content: center;
+    row-gap: 30px;
+    padding-block: 32px;
+
+    &__card {
+      display: flex;
+      flex-direction: column;
+      grid-row: auto;
+      padding-bottom: 24px;
+    }
+    &__cover { aspect-ratio: 342 / 226; }
+    &__title { line-height: 32px; }
+    &__subtitle { font-size: 18px; line-height: 24px; }
+    .fx-button { margin-top: 22px; }
+  }
+}

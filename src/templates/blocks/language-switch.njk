@@ -1,0 +1,9 @@
+<nav class="language-switch" aria-label="{{ t.common.language }}">
+  {% for language in languages %}
+  {% if language == 'en' %}
+  <span role="link" lang="en" aria-disabled="true"{% if lang == 'en' %} aria-current="page"{% endif %}>EN</span>
+  {% else %}
+  <a href="{{ routes[language] }}" lang="{{ language }}" hreflang="{{ language }}"{% if language == lang %} aria-current="page"{% endif %}>{{ language | upper }}</a>
+  {% endif %}
+  {% endfor %}
+</nav>

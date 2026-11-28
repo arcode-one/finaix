@@ -1,0 +1,30 @@
+---
+pageKey: home
+routes:
+  en: /
+  ru: /ru/
+---
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "blocks/font-preloads.njk" %}
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ t.home.title }} | FinAix</title>
+  <link rel="icon" href="/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/index.css">
+  <link rel="stylesheet" href="/css/preview.css">
+  <script type="module" src="/js/index.js" blocking="render"></script>
+  <script type="module" src="/preview/js/strengths.js"></script>
+</head>
+<body>
+  {% include "blocks/header.njk" %}
+  <main>
+    {% include "blocks/hero.njk" %}
+    {% include "blocks/intro.njk" %}
+    {% include "blocks/directions.njk" %}
+    {% include "../blocks/strengths.njk" %}
+  </main>
+</body>
+</html>

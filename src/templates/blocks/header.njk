@@ -1,0 +1,44 @@
+{% set root = '/ru/' if lang == 'ru' else '/' %}
+<header class="site-header" data-header>
+  <a class="site-header__logo" href="{{ root }}" aria-label="FinAix Business Family Office">
+    <img src="/icons/finaix-primary-reverse.svg" alt="" width="152" height="82">
+    <img class="site-header__logo-on-ivory" src="/icons/finaix-primary-fullcolour.svg" alt="" width="152" height="82">
+  </a>
+  <div class="site-header__bar">
+    <div class="site-header__drawer">
+      <nav class="site-nav" id="site-navigation" aria-label="{{ t.common.navigation }}">
+        <ul class="site-nav__list">
+          {% for item in site.menu %}
+          <li class="site-nav__item">
+            {% if item.groups %}
+            <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="menu-{{ item.id }}">{{ t.common[item.id] }}</button>
+            <div class="site-nav__panel" id="menu-{{ item.id }}" inert>
+              <div class="site-nav__clip">
+                <div class="site-nav__intro">
+                  <h2>{{ t.common[item.id + 'Title'] }}</h2>
+                  <a href="{{ root }}{{ item.path }}">{{ t.common.overview }}</a>
+                </div>
+                <div class="site-nav__columns">
+                  {% for group in item.groups %}
+                  <div>
+                    {% if group.title %}<h3>{% if group.path %}<a href="{{ root }}{{ group.path }}">{{ t.common[group.title] }}</a>{% else %}{{ t.common[group.title] }}{% endif %}</h3>{% endif %}
+                    <ul>{% for link in group.items %}<li><a href="{{ root }}{{ link[1] }}">{{ t.common[link[0]] }}</a></li>{% endfor %}</ul>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+            {% else %}
+            <a class="site-nav__link" href="{{ root }}{{ item.path }}">{{ t.common[item.id] }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        <a class="fx-button site-nav__contact" href="{{ site.whatsapp }}"><span>{{ t.common.contact }}</span></a>
+      </nav>
+    </div>
+    <a class="fx-button site-header__contact" href="{{ site.whatsapp }}"><span>{{ t.common.contact }}</span></a>
+    {% include "blocks/language-switch.njk" %}
+    <button class="site-header__burger" type="button" aria-label="{{ t.common.menu }}" data-close-label="{{ t.common.close }}" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
+  </div>
+</header>

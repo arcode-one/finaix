@@ -1,0 +1,80 @@
+.strengths {
+  background: var(--ink);
+  color: var(--surface);
+  h2, h3, p { margin: 0; }
+  &__stage { position: relative; }
+  &__heading { padding: 44px var(--gutter) 28px; }
+  h2 {
+    max-width: 12em;
+    font-size: clamp(32px, 4.6vw, 88px);
+    font-weight: 400;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  &__item { margin: 0; }
+  &__image { display: block; width: 100%; height: clamp(245px, 51vw, 620px); object-fit: cover; }
+  &__item:nth-of-type(2) img { object-position: 50% 57%; }
+  &__item:nth-of-type(3) img { object-position: 50% 64%; }
+  &__panel {
+    position: relative;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 34px var(--gutter) 38px;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: clamp(18px, 2.5vw, 48px);
+      aspect-ratio: 1;
+      background: var(--sand);
+    }
+    h3 { max-width: 18em; font-size: clamp(26px, 2.7vw, 52px); line-height: 1.1; font-weight: 500; text-wrap: balance; }
+    p { margin-top: 1.1em; font-size: clamp(16px, 1.1vw, 21px); line-height: 1.5; }
+    .fx-button { margin-top: 24px; }
+  }
+  &__steps:not([hidden]) {
+    display: flex;
+    button {
+      appearance: none; width: 48px; height: 44px; padding: 0 4px; border: 0; cursor: pointer; background: transparent;
+      &::after { content: ''; display: block; height: 3px; background: var(--surface); opacity: .65; }
+      &[aria-current]::after { background: var(--sand); opacity: 1; }
+      &:focus-visible { outline-color: var(--surface); }
+    }
+  }
+
+  &[data-pinned] {
+    height: calc(var(--steps) * 85svh + 15svh);
+    .strengths__stage {
+      position: sticky; top: 0; height: 100svh; isolation: isolate; overflow: clip;
+      &::after {
+        content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: linear-gradient(90deg, rgba(20,33,29,.76),rgba(20,33,29,.50) 47%,transparent 78%);
+      }
+    }
+    .strengths__heading {
+      position: absolute; top: 50%; left: var(--gutter); z-index: 2;
+      transform: translateY(-50%); padding: 0; width: 43%; pointer-events: none;
+    }
+    .strengths__steps { margin-top: 24px; pointer-events: auto; width: fit-content; }
+    .strengths__item {
+      position: absolute; inset: 0; pointer-events: none;
+      display: flex; align-items: center; justify-content: flex-end; padding-inline: var(--gutter);
+    }
+    .strengths__image {
+      position: absolute; inset: 0; height: 100%; z-index: 0;
+      opacity: var(--mix, 0);
+      transition: opacity 180ms linear;
+    }
+    .strengths__item:first-of-type .strengths__image { opacity: 1; }
+    .strengths__panel {
+      z-index: 2; opacity: 0; width: min(44%, 670px); padding: clamp(32px, 3.3vw, 64px);
+      transition: opacity .45s cubic-bezier(.2,.7,.2,1);
+    }
+    .is-current .strengths__panel { opacity: 1; pointer-events: auto; }
+    // Keep both faces visible above the final contact panel.
+    .strengths__item:last-of-type .strengths__panel {
+      align-self: flex-end;
+      margin-bottom: clamp(20px, 4svh, 48px);
+    }
+  }
+}

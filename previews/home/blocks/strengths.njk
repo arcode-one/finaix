@@ -1,0 +1,22 @@
+<section class="strengths" id="strengths" aria-labelledby="strengths-heading">
+  <div class="strengths__stage">
+    <div class="strengths__heading">
+      <h2 id="strengths-heading">{{ blocks.strengths.title }}</h2>
+      <div class="strengths__steps" hidden>
+        {% for item in blocks.strengths.items %}
+        <button type="button" aria-label="{{ item.title }}" aria-controls="strength-{{ loop.index }}"></button>
+        {% endfor %}
+      </div>
+    </div>
+    {% for item in blocks.strengths.items %}
+    <article id="strength-{{ loop.index }}" class="strengths__item">
+      <img class="strengths__image" src="/preview/images/{{ item.image }}.webp" alt="" loading="{% if loop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+      <div class="strengths__panel">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+        {% if loop.last %}<a class="fx-button" href="{{ site.whatsapp }}"><span>{{ blocks.strengths.contact }}</span></a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

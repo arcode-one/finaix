@@ -1,0 +1,52 @@
+.fx-button {
+  --fill: var(--ink-accent);
+  --label: var(--surface);
+  --hover-fill: var(--sand);
+  --hover-ink: var(--ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 20px 10px 42px;
+  background: var(--fill);
+  color: var(--label);
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 500;
+  text-decoration: none;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 26px;
+    width: 12px;
+    height: 12px;
+    background: var(--hover-fill);
+    transform: translate(-50%, -50%);
+    transition: transform .6s ease;
+    pointer-events: none;
+  }
+  &::after {
+    background: #fff;
+    transform: translate(-50%, -50%) rotate(-90deg) scale(0);
+  }
+  span { position: relative; transition: color .2s linear; }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--hover-ink);
+      &::before {
+        transform: translate(-50%, -50%) rotate(90deg) scale(55);
+      }
+      &::after { transform: translate(-50%, -50%) rotate(0) scale(1); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::before, &::after, span { transition: none; }
+  }
+}

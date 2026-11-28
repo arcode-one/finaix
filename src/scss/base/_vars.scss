@@ -1,0 +1,15 @@
+:root {
+  --surface: #f7f2ea;
+  --ink: #2e3b38;
+  --ink-accent: #4f6862;
+  --border-control: #708b84;
+  --sand: #e5bc84;
+  --font: 'Montserrat', Arial, Helvetica, sans-serif;
+  --unit: clamp(.72px, .05208333vw, 1px);
+  --gutter: clamp(24px, 3.125vw, 60px);
+  --content-inset: max(var(--gutter), (100% - 1800px) / 2);
+}
+
+@media (max-width: 959px) {
+  :root { --content-inset: max(24px, (100% - 600px) / 2); }
+}

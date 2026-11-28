@@ -1,0 +1,32 @@
+{
+  "title": "Home",
+  "slider": "Explore FinAix",
+  "pause": "Pause slideshow",
+  "play": "Play slideshow",
+  "slides": {
+    "paris": {
+      "title": "Residency, life and business in France.",
+      "subtitle": "One strategy for you and your family.",
+      "cta": "Ask a question",
+      "description": "Major international decisions call for more than expertise. They need an approach that takes everything into account, which is why we look past individual tasks and focus on the full picture of your future in France."
+    },
+    "residence": {
+      "title": "From your first residence permit to citizenship.",
+      "subtitle": "We're with you at every step.",
+      "cta": "Read more",
+      "description": "Financial independence, an employment contract or a business of your own: we find the residence route that fits you and your family. We help with the first application, renewals and changes of status, and we prepare you for citizenship when the time comes."
+    },
+    "business": {
+      "title": "Your business in France.",
+      "subtitle": "From forming the company to full ongoing support.",
+      "cta": "Read more",
+      "description": "Setting up as a sole trader or registering a company, accounting, paperwork, and dealing with banks, the tax authorities and other specialists. Everything from the first formalities to the day-to-day running of your business."
+    },
+    "annecy": {
+      "title": "The France you'll want to live in",
+      "subtitle": "",
+      "cta": "Read more",
+      "description": "Schools for your children, healthcare, culture and the French art de vivre. The practical side of life here and how to enjoy it, for those choosing France and for those who already call it home."
+    }
+  }
+}

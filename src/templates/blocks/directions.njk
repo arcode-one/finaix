@@ -1,0 +1,17 @@
+{% set root = '/ru/' if lang == 'ru' else '/' %}
+<div class="directions" id="directions">
+  {% for item in site.directions %}
+  {% set card = t.directions[item.id] %}
+  <article class="directions__card directions__card--{{ item.id }}">
+    <div class="directions__cover">
+      <div class="directions__image" style="background-image: url('data:image/webp;base64,{{ directionPreviews[item.photo] }}')">
+        <img class="directions__photo" src="/images/hero/{{ item.photo }}.webp" alt="" decoding="sync">
+      </div>
+    </div>
+    <h2 class="directions__title">{{ card.title }}</h2>
+    {% if card.subtitle %}<p class="directions__subtitle">{{ card.subtitle }}</p>{% endif %}
+    <p class="directions__description">{{ card.description }}</p>
+    <a class="fx-button" href="{{ root }}{{ item.path }}"><span>{{ card.cta }}</span></a>
+  </article>
+  {% endfor %}
+</div>

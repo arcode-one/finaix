@@ -1,0 +1,7 @@
+<section id="principles" class="principles" aria-labelledby="principles-heading">
+  <p class="principles__label">{{ t.principles.label }}</p>
+  <h2 id="principles-heading">{{ t.principles.title }}</h2>
+  <div class="principles__text">
+    {% for paragraph in t.principles.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+  </div>
+</section>

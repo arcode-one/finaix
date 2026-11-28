@@ -1,0 +1,16 @@
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+h1 {
+  font-weight: 300;
+  line-height: 1.08;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}

@@ -1,0 +1,42 @@
+{# Nonbreaking groups in the RU mobile copy can wrap normally on desktop. #}
+{% macro heroText(value) -%}
+  {%- for line in value.split('\n') -%}
+    {%- if not loop.first -%}{{ '\n' }}{%- endif -%}
+    {%- for word in line.split(' ') -%}
+      {%- if not loop.first -%}{{ ' ' }}{%- endif -%}
+      {%- if ' ' in word -%}
+        <span class="hero__phrase">{{ word | replace(' ', ' ') }}</span>
+      {%- else -%}
+        {{ word }}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endmacro %}
+{% set root = '/ru/' if lang == 'ru' else '/' %}
+<section class="hero" data-hero data-active="paris" aria-label="{{ t.home.slider }}" tabindex="0">
+  <div class="hero__track">
+  {% for item in site.slides %}
+  {% set slide = t.home.slides[item.id] %}
+  <article class="hero__slide hero__slide--{{ item.id }}{% if loop.first %} is-active{% endif %}" id="slide-{{ item.id }}"{% if not loop.first %} inert aria-hidden="true"{% endif %}>
+    <picture class="hero__photo">
+      <source media="(max-width: 767px)" srcset="/images/hero/{{ item.id }}-mobile.webp">
+      <img draggable="false" src="/images/hero/{{ item.id }}.webp" alt="" {% if loop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}>
+    </picture>
+    <div class="hero__copy">
+      {% if loop.first %}<h1>{{ heroText(slide.title) }}</h1>{% else %}<h2>{{ heroText(slide.title) }}</h2>{% endif %}
+      {% if slide.subtitle %}<p class="hero__subtitle">{{ heroText(slide.subtitle) }}</p>{% endif %}
+      <p class="hero__description">{{ heroText(slide.description) }}</p>
+      <a class="fx-button" href="{% if not item.external %}{{ root }}{% endif %}{{ item.path }}"><span>{{ slide.cta }}</span></a>
+    </div>
+  </article>
+  {% endfor %}
+  </div>
+  <div class="hero__controls">
+    <button class="hero__play" type="button" aria-label="{{ t.home.pause }}" data-pause="{{ t.home.pause }}" data-play="{{ t.home.play }}"><span data-counter>01 / 04</span></button>
+    <div class="hero__dots">
+      {% for item in site.slides %}
+      <button type="button" aria-controls="slide-{{ item.id }}" aria-label="{{ t.home.slides[item.id].title }}"{% if loop.first %} aria-current="true"{% endif %}><span class="hero__progress" aria-hidden="true"></span></button>
+      {% endfor %}
+    </div>
+  </div>
+</section>

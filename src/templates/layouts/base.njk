@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "blocks/font-preloads.njk" %}
+  <title>{{ t[pageKey].title }} | FinAix</title>
+  {% for language in languages %}
+  <link rel="alternate" hreflang="{{ language }}" href="{{ routes[language] }}">
+  {% endfor %}
+  <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+  <link rel="stylesheet" href="/css/index.css">
+  <script type="module" src="/js/index.js" blocking="render"></script>
+</head>
+<body>
+  {% include "blocks/header.njk" %}
+  <main>
+    {{ content | safe }}
+  </main>
+</body>
+</html>

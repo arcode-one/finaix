@@ -1,0 +1,20 @@
+{
+  "residency": {
+    "title": "FinAix: From your first residence permit to citizenship.",
+    "subtitle": "We're with you at every step.",
+    "description": "Financial independence, an employment contract or a business of your own: we find the residence route that fits you and your family. We help with the first application, renewals and changes of status, and we prepare you for citizenship when the time comes.",
+    "cta": "Read more"
+  },
+  "business": {
+    "title": "FinAix: Your business in France.",
+    "subtitle": "From forming the company to full ongoing support.",
+    "description": "Setting up as a sole trader or registering a company, accounting, paperwork, and dealing with banks, the tax authorities and other specialists. Everything from the first formalities to the day-to-day running of your business.",
+    "cta": "Read more"
+  },
+  "france": {
+    "title": "FinAix: The France you'll want to live in",
+    "subtitle": "",
+    "description": "Schools for your children, healthcare, culture and the French art de vivre. The practical side of life here and how to enjoy it, for those choosing France and for those who already call it home.",
+    "cta": "Read more"
+  }
+}

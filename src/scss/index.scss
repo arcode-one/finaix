@@ -1,0 +1,12 @@
+@use 'base/normalize';
+@use 'base/fonts';
+@use 'base/vars';
+@use 'base/globals';
+
+@use 'blocks/button';
+@use 'blocks/language-switch';
+@use 'blocks/header';
+@use 'blocks/hero';
+@use 'blocks/intro';
+@use 'blocks/directions';
+@use 'blocks/principles';
