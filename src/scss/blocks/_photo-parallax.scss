@@ -1,0 +1,29 @@
+[data-parallax] {
+  position: relative;
+  overflow: hidden;
+
+  > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-parallax] > :first-child {
+    inset-block: -3%;
+    translate: 0 var(--photo-offset, 0%);
+    scale: var(--photo-scale, 1.1);
+    transition: scale .4s cubic-bezier(.23, 1, .32, 1);
+  }
+  [data-parallax] > img { height: 106%; }
+  .smooth-parallax [data-parallax] > :first-child {
+    transition: scale .4s cubic-bezier(.23, 1, .32, 1), translate .16s ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-parallax]:hover, .directions__card:hover { --photo-scale: 1.145; }
+  }
+}

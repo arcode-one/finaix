@@ -1,6 +1,5 @@
 .site-header {
-  --nav-highlight: hsl(from var(--sand) h s 32%);
-  --bar-height: calc(114 * var(--unit));
+  --bar-height: var(--header-height);
   position: absolute;
   z-index: 5;
   inset: 0 0 auto;
@@ -93,6 +92,20 @@
     transition: transform .25s ease;
   }
   &__trigger[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &__link, &__trigger, &__panel a {
+      > span {
+        display: inline-block;
+        translate: var(--nav-shift, 0px) 0;
+        transition: translate .24s ease-out;
+      }
+      &:is(:hover, :focus-visible) { --nav-shift: 10px; }
+    }
+    &__trigger::after {
+      translate: var(--nav-shift, 0px) 0;
+      transition: transform .25s ease, translate .24s ease-out;
+    }
+  }
   &__panel {
     position: absolute; top: 100%; right: 0; left: 0;
     max-height: calc(100dvh - var(--bar-height)); overflow: auto;
@@ -117,7 +130,7 @@
 @media (max-width: 1099px) {
   html:has(.site-header.is-open) { overflow: hidden; }
   .site-header {
-    --mobile-header-height: calc(max(18px, env(safe-area-inset-top)) + clamp(54px, 18.36vw, 71.2px) + 18px);
+    --mobile-header-height: var(--header-height);
     --drawer-duration: .36s;
     --drawer-ease: cubic-bezier(.2, .7, .2, 1);
     height: var(--mobile-header-height);

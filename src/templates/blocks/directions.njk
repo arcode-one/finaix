@@ -2,8 +2,8 @@
 <div class="directions" id="directions">
   {% for item in site.directions %}
   {% set card = t.directions[item.id] %}
-  <article class="directions__card directions__card--{{ item.id }}">
-    <div class="directions__cover">
+  <article class="directions__card directions__card--{{ item.id }}" id="direction-{{ item.id }}">
+    <div class="directions__cover" data-parallax>
       <div class="directions__image" style="background-image: url('data:image/webp;base64,{{ directionPreviews[item.photo] }}')">
         <img class="directions__photo" src="/images/hero/{{ item.photo }}.webp" alt="" decoding="sync">
       </div>

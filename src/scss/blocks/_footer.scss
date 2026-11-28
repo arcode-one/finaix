@@ -1,0 +1,104 @@
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr);
+  gap: clamp(32px, 2.5vw, 48px) clamp(40px, 5vw, 96px);
+  align-items: start;
+  padding: clamp(52px, 4.58vw, 88px) var(--content-inset) 0;
+  background: var(--ink);
+  color: var(--surface);
+
+  &__invitation {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-bottom: clamp(32px, 2.5vw, 48px);
+    border-bottom: 1px solid var(--border-control);
+    font-size: clamp(36px, 3.125vw, 60px);
+    font-weight: 500;
+    line-height: 1.1333;
+    span { display: block; }
+  }
+
+  a:focus-visible { outline-color: var(--sand); }
+  &__columns a {
+    color: inherit;
+    text-decoration: none;
+    @media (hover: hover) { &:hover { color: var(--sand); } }
+  }
+
+  &__messengers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    svg { position: relative; flex: none; }
+  }
+
+  &__whatsapp {
+    --fill: var(--sand);
+    --label: var(--ink);
+    --hover-fill: var(--ink-accent);
+    --hover-ink: var(--surface);
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) minmax(0, 1.18fr) minmax(0, 1.85fr);
+    gap: clamp(20px, 2.5vw, 48px);
+    font-size: clamp(16px, 1.04vw, 20px);
+    line-height: 1.5;
+    color: var(--surface-tint);
+    h3 { margin: 0 0 14px; color: var(--surface); font: inherit; font-weight: 500; }
+    ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    address { font-style: normal; overflow-wrap: anywhere; }
+  }
+
+  &__wordmark-frame {
+    grid-column: 1 / -1;
+    overflow: hidden;
+  }
+
+  &__wordmark {
+    display: block;
+    width: 100%;
+    height: auto;
+    // Crop just past the lettering baseline so the strokes meet the page edge.
+    aspect-ratio: 950.48 / 368;
+    object-fit: cover;
+    object-position: center top;
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translate3d(0, var(--wordmark-offset, 0px), 0);
+      .smooth-parallax & {
+        transition: transform 1.5s cubic-bezier(.16, 1, .3, 1);
+      }
+    }
+  }
+
+  @media (max-width: 1099px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    &__invitation { padding: 0; border: 0; }
+    &__columns { padding-top: 28px; border-top: 1px solid var(--border-control); }
+  }
+
+  @media (max-width: 767px) {
+    &__invitation { font-size: 30px; line-height: 1.2; }
+    &__messengers .fx-button {
+      min-height: 46px; padding-inline: 34px 14px; font-size: 15px;
+      &::before, &::after { left: 19px; width: 10px; height: 10px; }
+    }
+    &__columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 22px;
+      font-size: 14px;
+      h3 { margin-bottom: 8px; font-size: 16px; }
+      ul { gap: 8px; }
+    }
+  }
+
+  @media (max-width: 359px) {
+    &__messengers { gap: 8px; }
+    &__messengers .fx-button {
+      padding-inline: 26px 8px; gap: 6px;
+      &::before, &::after { left: 13px; }
+    }
+  }
+}

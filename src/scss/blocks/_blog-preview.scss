@@ -1,0 +1,81 @@
+.blog-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1040fr) minmax(0, 660fr);
+  grid-template-areas: "title photo" "topics photo" "button photo";
+  grid-template-rows: 1fr auto 1fr;
+  gap: clamp(22px, 1.77vw, 34px) clamp(40px, 5.21vw, 100px);
+  align-items: center;
+  padding: clamp(48px, 3.75vw, 72px) var(--content-inset);
+  background: var(--surface-tint);
+
+  h2 {
+    grid-area: title;
+    align-self: end;
+    margin: 0;
+    font-size: clamp(36px, 3.34vw, 64px);
+    line-height: 1.125;
+    font-weight: 500;
+  }
+
+  &__photo {
+    grid-area: photo;
+    aspect-ratio: 660 / 454;
+  }
+
+  &__topics {
+    grid-area: topics;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid #aabcb6;
+
+    li {
+      padding-block: clamp(13px, 1.04vw, 20px);
+      border-top: 1px solid #aabcb6;
+      font-size: clamp(20px, 1.62vw, 31px);
+      line-height: 1.26;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      li { cursor: pointer; }
+      li:hover { color: var(--nav-highlight); }
+
+      @media (prefers-reduced-motion: no-preference) {
+        li { transition: color .2s ease; }
+        li span {
+          display: block;
+          margin-inline-end: 10px;
+          transition: transform .24s ease-out;
+        }
+        li:hover span { transform: translateX(10px); }
+      }
+    }
+  }
+
+  &__button {
+    grid-area: button;
+    place-self: start;
+    border: 0;
+    cursor: pointer;
+  }
+
+  @media (max-width: 959px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "photo" "topics" "button";
+    grid-template-rows: auto;
+    gap: 22px;
+    padding-block: 40px;
+
+    h2 { font-size: 32px; line-height: 38px; }
+    &__photo {
+      aspect-ratio: 342 / 168;
+    }
+    &__topics li { font-size: 18px; line-height: 24px; padding-block: 13px; }
+    &__button {
+      min-height: 46px;
+      padding-inline: 35px 17px;
+      font-size: 14px;
+      &::before, &::after { left: 21px; width: 8px; height: 8px; }
+    }
+  }
+}

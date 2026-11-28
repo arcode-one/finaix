@@ -1,0 +1,16 @@
+{% set pages = [t.home.title, t.common.about, t.common.residency, t.common.business, t.common.france, t.common.blog, t.common.contacts] %}
+{% set travel = pages.length * 2 %}
+<div class="home-splash" data-home-splash="{{ travel }}" aria-hidden="true" hidden>
+  <img class="home-splash__logo" src="/icons/finaix-primary-fullcolour.svg" width="1002" height="540" alt="">
+  <div class="home-splash__drum">
+    {% for band in ['outer', 'near', 'center'] %}
+    <div class="home-splash__band home-splash__band--{{ band }}">
+      <div class="home-splash__track">
+        {% for i in range(-3, travel + 4) %}
+        <div>{{ pages[(i + pages.length) % pages.length] }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

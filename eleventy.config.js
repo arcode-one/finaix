@@ -1,7 +1,9 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import * as sass from 'sass';
+import { EleventyHtmlBasePlugin } from '@11ty/eleventy';
 
 export default function (config) {
+  config.addPlugin(EleventyHtmlBasePlugin);
   config.setNunjucksEnvironmentOptions({ autoescape: true, throwOnUndefined: true });
   config.addWatchTarget('src/scss/');
 

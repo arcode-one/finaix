@@ -1,0 +1,18 @@
+<section class="consultations" id="consultations" aria-labelledby="consultations-heading">
+  <div class="consultations__header">
+    <h2 id="consultations-heading">{{ t.consultations.title }}</h2>
+    <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.consultations.cta }}</span></a>
+  </div>
+  <ol class="consultations__list" role="list">
+    {% for item in t.consultations.options %}
+    <li class="consultations__row">
+      <span class="consultations__number" aria-hidden="true">{{ loop.index }}.</span>
+      <div class="consultations__format">
+        <h3>{{ item.title }}</h3>
+        {% if item.terms %}<p class="consultations__terms">{{ item.terms }}</p>{% endif %}
+      </div>
+      <p class="consultations__description">{{ item.description }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

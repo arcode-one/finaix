@@ -1,0 +1,64 @@
+.home-splash {
+  --row: min(clamp(43px, 3.75vw, 72px), 13svh);
+  --axis: calc(50% - min(1.98vw, 38px));
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: var(--surface);
+  font-size: min(clamp(28px, 2.92vw, 56px), 10svh);
+  font-weight: 400;
+
+  &__logo {
+    position: absolute;
+    right: calc(100% - var(--axis) + clamp(18px, 1.98vw, 38px));
+    top: 50%;
+    width: clamp(122px, 11.35vw, 218px);
+    height: auto;
+    transform: translateY(-50%);
+  }
+
+  &__drum {
+    position: absolute;
+    left: var(--axis);
+    right: 0;
+    top: 50%;
+    height: calc(7 * var(--row));
+    transform: translateY(-50%);
+  }
+
+  &__band {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    color: #ced5cf;
+    background: var(--surface);
+
+    &--near {
+      inset-block: calc(2 * var(--row));
+      color: #bac5bf;
+      .home-splash__track { top: calc(-2 * var(--row)); }
+    }
+
+    &--center {
+      inset-block: calc(3 * var(--row));
+      color: #000;
+      .home-splash__track { top: calc(-3 * var(--row)); }
+    }
+  }
+
+  &__track {
+    position: relative;
+    line-height: var(--row);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    --row: min(43px, 13svh);
+    --axis: 43.08%;
+    font-size: min(clamp(22px, 7.18vw, 28px), 10svh);
+    &__logo { left: 6.15%; right: auto; width: 31.28%; }
+  }
+
+  @media print { display: none; }
+}

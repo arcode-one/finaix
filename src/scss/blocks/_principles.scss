@@ -5,7 +5,7 @@
   column-gap: clamp(60px, 6.25vw, 120px);
   row-gap: clamp(18px, 1.46vw, 28px);
   padding: clamp(64px, 5.42vw, 104px) var(--content-inset);
-  background: var(--surface);
+  background: var(--surface-tint);
 
   h2, p { margin: 0; }
 
@@ -28,7 +28,14 @@
     font-size: clamp(17px, 1.25vw, 24px);
     line-height: 1.458333;
 
-    p:last-child { font-weight: 500; }
+    p:last-child {
+      --callout-inset: clamp(16px, 1.25vw, 24px);
+      margin-inline-start: calc(0px - var(--callout-inset));
+      padding: clamp(12px, .834vw, 16px) var(--callout-inset);
+      background: var(--ink-accent);
+      color: var(--surface);
+      font-weight: 500;
+    }
   }
 
   @media (max-width: 959px) {

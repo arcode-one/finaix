@@ -12,10 +12,12 @@
   <link rel="stylesheet" href="/css/index.css">
   <script type="module" src="/js/index.js" blocking="render"></script>
 </head>
-<body>
+<body data-page="{{ pageKey }}">
+  {% if pageKey == 'home' %}{% include "blocks/home-splash.njk" %}{% endif %}
   {% include "blocks/header.njk" %}
   <main>
     {{ content | safe }}
   </main>
+  {% include "blocks/footer.njk" %}
 </body>
 </html>

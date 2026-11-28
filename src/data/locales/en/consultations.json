@@ -1,0 +1,24 @@
+{
+  "title": "Where shall we start?",
+  "cta": "Contact us",
+  "options": [
+    {
+      "title": "Ask a question",
+      "description": "Got a question? We'll help you work out where to start and which format suits you."
+    },
+    {
+      "title": "Intro call",
+      "terms": "15 minutes - free",
+      "description": "We get to know each other, talk through your situation and see how we can help."
+    },
+    {
+      "title": "Expert consultation",
+      "terms": "60 minutes - €150",
+      "description": "A one-to-one session to go through your situation in detail, look at the options and agree on next steps."
+    },
+    {
+      "title": "Request a presentation",
+      "description": "Ask for a detailed presentation on residence permit options, business registration, changes of status and our other services."
+    }
+  ]
+}

@@ -17,9 +17,7 @@
   }
 
   &__cover {
-    position: relative;
     aspect-ratio: 580 / 396;
-    overflow: hidden;
   }
 
   &__image {
@@ -97,39 +95,23 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .directions__card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    border: 1px solid var(--border-control);
-    opacity: 0;
-    transition: opacity .2s ease;
+  .directions__card {
+    &:hover { background-color: var(--surface-tint); }
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color .28s ease-out;
+    }
   }
-  .directions__card:hover::after { opacity: .7; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .directions__image {
-    // Extra image height keeps the edges covered throughout the longer travel.
-    inset-block: -3%;
-    translate: 0 var(--photo-offset, 0%);
-    scale: 1.1;
     transform-origin: var(--photo-position, left);
-    transition: scale .4s cubic-bezier(.23, 1, .32, 1);
   }
   .directions__card--residency .directions__image {
     // Keep the family's feet in frame even at the end of the scroll and hover zoom.
     inset-block: -6% 0;
     transform-origin: left bottom;
     translate: 0 calc(2% + var(--photo-offset, 0%) * .26);
-  }
-  .directions.smooth-parallax .directions__image {
-    transition: scale .4s cubic-bezier(.23, 1, .32, 1), translate .16s ease-out;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .directions__card:hover .directions__image { scale: 1.145; }
   }
 }
 

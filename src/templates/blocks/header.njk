@@ -11,25 +11,25 @@
           {% for item in site.menu %}
           <li class="site-nav__item">
             {% if item.groups %}
-            <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="menu-{{ item.id }}">{{ t.common[item.id] }}</button>
+            <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="menu-{{ item.id }}"><span>{{ t.common[item.id] }}</span></button>
             <div class="site-nav__panel" id="menu-{{ item.id }}" inert>
               <div class="site-nav__clip">
                 <div class="site-nav__intro">
                   <h2>{{ t.common[item.id + 'Title'] }}</h2>
-                  <a href="{{ root }}{{ item.path }}">{{ t.common.overview }}</a>
+                  <a href="{{ root }}{{ item.path }}"><span>{{ t.common.overview }}</span></a>
                 </div>
                 <div class="site-nav__columns">
                   {% for group in item.groups %}
                   <div>
-                    {% if group.title %}<h3>{% if group.path %}<a href="{{ root }}{{ group.path }}">{{ t.common[group.title] }}</a>{% else %}{{ t.common[group.title] }}{% endif %}</h3>{% endif %}
-                    <ul>{% for link in group.items %}<li><a href="{{ root }}{{ link[1] }}">{{ t.common[link[0]] }}</a></li>{% endfor %}</ul>
+                    {% if group.title %}<h3>{% if group.path %}<a href="{{ root }}{{ group.path }}"><span>{{ t.common[group.title] }}</span></a>{% else %}{{ t.common[group.title] }}{% endif %}</h3>{% endif %}
+                    <ul>{% for link in group.items %}<li><a href="{{ root }}{{ link[1] }}"><span>{{ t.common[link[0]] }}</span></a></li>{% endfor %}</ul>
                   </div>
                   {% endfor %}
                 </div>
               </div>
             </div>
             {% else %}
-            <a class="site-nav__link" href="{{ root }}{{ item.path }}">{{ t.common[item.id] }}</a>
+            <a class="site-nav__link" href="{{ root }}{{ item.path }}"><span>{{ t.common[item.id] }}</span></a>
             {% endif %}
           </li>
           {% endfor %}

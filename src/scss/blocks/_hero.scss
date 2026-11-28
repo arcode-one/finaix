@@ -33,12 +33,12 @@
     &--paris { --shade: linear-gradient(#2e3b38ad, #2e3b38ad); }
     &--residence {
       --start: 23.54svh; --left: 52.08333%;
-      --shade: url('/images/hero/residence-logo-shade.webp') left top / 34.375% auto no-repeat, linear-gradient(to right, #2e3b3880, #2e3b3899);
+      --shade: url('../images/hero/residence-logo-shade.webp') left top / 34.375% auto no-repeat, linear-gradient(to right, #2e3b3880, #2e3b3899);
     }
     &--business {
       --start: 38.02svh;
       &:lang(ru) { --start: 33.0208svh; }
-      --shade: url('/images/hero/business-logo-shade.webp') left top / 26.56% auto no-repeat, linear-gradient(#23312e46, #172622df);
+      --shade: url('../images/hero/business-logo-shade.webp') left top / 26.56% auto no-repeat, linear-gradient(#23312e46, #172622df);
     }
     &--annecy {
       --start: 22.71svh; --left: 51.5625%;
@@ -127,7 +127,7 @@
       padding-top: max(118px, min(var(--mobile-top), calc(100svh - var(--remaining))));
       padding-bottom: 78px;
       &--paris { --mobile-top: 39.34svh; --remaining: 512px; --shade: linear-gradient(#2e3b3875,#2e3b3875); }
-      &--residence { --mobile-top: 43.48svh; --remaining: 477px; --shade: url('/images/hero/residence-mobile-shade.webp') center / 100% 100% no-repeat; }
+      &--residence { --mobile-top: 43.48svh; --remaining: 477px; --shade: url('../images/hero/residence-mobile-shade.webp') center / 100% 100% no-repeat; }
       &--business { --mobile-top: 41.59svh; --remaining: 493px; --shade: linear-gradient(#212c2852,#192622df); }
       &--annecy { --mobile-top: 49.88svh; --remaining: 423px; --shade: linear-gradient(#20312d55,#172723de); }
     }

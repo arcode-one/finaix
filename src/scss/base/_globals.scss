@@ -1,3 +1,8 @@
+html {
+  scroll-padding-top: var(--header-height);
+  @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
+}
+
 body {
   background: var(--surface);
   color: var(--ink);

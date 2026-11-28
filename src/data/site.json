@@ -1,5 +1,6 @@
 {
   "whatsapp": "https://wa.me/33627133740",
+  "telegram": "https://t.me/anna_finaix",
   "directions": [
     { "id": "residency", "photo": "residence", "path": "residency/" },
     { "id": "business", "photo": "business", "path": "business/" },

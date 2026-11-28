@@ -1,0 +1,15 @@
+<section class="about-preview" id="about" aria-labelledby="about-heading">
+  <div class="about-preview__photo" data-parallax>
+    <img src="/images/about/courtyard-1536.webp"
+       srcset="/images/about/courtyard-684.webp 684w, /images/about/courtyard-1536.webp 1536w"
+       sizes="(max-width: 959px) min(600px, calc(100vw - 48px)), (min-width: 1920px) 870px, 46vw"
+         width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="about-preview__content">
+    <h2 id="about-heading">{{ t.aboutPreview.title }}</h2>
+    <div class="about-preview__text">
+      {% for paragraph in t.aboutPreview.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+    </div>
+    <a class="fx-button" href="{{ '/ru/' if lang == 'ru' else '/' }}about/"><span>{{ t.aboutPreview.cta }}</span></a>
+  </div>
+</section>
