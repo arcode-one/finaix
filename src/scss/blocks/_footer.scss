@@ -60,6 +60,10 @@
   &__wordmark-frame {
     grid-column: 1 / -1;
     overflow: hidden;
+    &[data-wordmark-reveal="native"] {
+      view-timeline: --footer-wordmark block;
+      view-timeline-inset: 0;
+    }
   }
 
   &__wordmark {
@@ -72,8 +76,13 @@
     object-position: center top;
     @media (prefers-reduced-motion: no-preference) {
       transform: translate3d(0, var(--wordmark-offset, 0px), 0);
-      .smooth-parallax & {
+      .smooth-parallax [data-wordmark-reveal="eased"] & {
         transition: transform 1.5s cubic-bezier(.16, 1, .3, 1);
+      }
+      [data-wordmark-reveal="native"] & {
+        animation: footer-wordmark-entry auto linear both;
+        animation-timeline: --footer-wordmark;
+        animation-range: entry 0% entry 100%;
       }
     }
   }
@@ -110,4 +119,9 @@
       &::before, &::after { left: 13px; }
     }
   }
+}
+
+@keyframes footer-wordmark-entry {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
