@@ -24,18 +24,57 @@
   }
 
   &__row {
+    --card-padding: clamp(18px, 1.46vw, 28px);
     display: grid;
     grid-row: span 4;
     grid-template-rows: subgrid;
     align-items: start;
-    padding: clamp(18px, 1.46vw, 28px);
+    padding: var(--card-padding);
     background: #fff;
 
     &::before {
       content: '';
       width: 12px;
       height: 12px;
-      background: var(--sand);
+      background: var(--ink-accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+      background: linear-gradient(var(--ink-accent) 0 0)
+        var(--card-padding) var(--card-padding) / 12px 12px no-repeat #fff;
+
+      &::before {
+        background: #fff;
+        transform: rotate(-90deg) scale(0);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        top: calc(var(--card-padding) + 6px);
+        left: calc(var(--card-padding) + 6px);
+        width: 200%;
+        height: 200%;
+        background: var(--ink-accent);
+        transform: translate(-50%, -50%) rotate(-90deg) scale(0);
+      }
+
+      &:hover {
+        color: #fff;
+        .consultations__terms { color: inherit; }
+        &::before { transform: rotate(0) scale(1); }
+        &::after { transform: translate(-50%, -50%) rotate(0) scale(1); }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        &, .consultations__terms { transition: color .2s linear .1s; }
+        &::before, &::after { transition: transform .6s ease; }
+      }
     }
   }
 
@@ -66,7 +105,7 @@
       font-size: 14px;
       &::before, &::after { left: 21px; width: 8px; height: 8px; }
     }
-    &__row { padding: 22px; }
+    &__row { --card-padding: 22px; }
     &__terms { font-size: 12px; line-height: 18px; }
     &__description { font-size: 16px; line-height: 24px; }
   }
