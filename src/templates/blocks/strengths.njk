@@ -5,16 +5,18 @@
       <h2 id="strengths-heading">{{ t.strengths.title }}</h2>
       <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.strengths.contact }}</span></a>
     </div>
-    {% for photo in photos %}
-    <picture class="strengths__photo" style="--slide: {{ loop.index0 }}">
-      <source media="(max-width: 767px)" srcset="/images/strengths/{{ photo }}-mobile.webp">
-      <img src="/images/strengths/{{ photo }}.webp" alt="" loading="lazy" decoding="async" draggable="false" width="1860" height="846">
-    </picture>
-    {% endfor %}
+    <div class="strengths__photos">
+      {% for photo in photos %}
+      <picture class="strengths__photo{% if photo == '04-handshake-walnut' %} strengths__photo--handshake{% endif %}" style="--slide: {{ loop.index0 }}">
+        <source media="(max-width: 767px)" srcset="/images/strengths/{{ photo }}-mobile.webp">
+        <img src="/images/strengths/{{ photo }}.webp" alt="" loading="lazy" decoding="async" draggable="false" width="1860" height="846">
+      </picture>
+      {% endfor %}
+    </div>
     <div class="strengths__panel">
-      <div class="strengths__cards">
+      <div class="strengths__copies">
         {% for item in t.strengths.items %}
-        <article id="strength-{{ loop.index }}" style="--slide: {{ loop.index0 }}">
+        <article class="strengths__copy" id="strength-{{ loop.index }}" style="--slide: {{ loop.index0 }}">
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
         </article>
@@ -23,7 +25,7 @@
       <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.strengths.contact }}</span></a>
       <div class="strengths__steps">
         {% for item in t.strengths.items %}
-        <button type="button" aria-label="{{ item.title }}" aria-controls="strength-{{ loop.index }}"><span class="strengths__progress" aria-hidden="true"></span></button>
+        <button type="button" data-step="{{ loop.index0 }}" aria-label="{{ item.title }}" aria-controls="strength-{{ loop.index }}"><span class="strengths__progress" aria-hidden="true"></span></button>
         {% endfor %}
       </div>
     </div>

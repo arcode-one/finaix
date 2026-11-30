@@ -111,6 +111,7 @@
   }
 }
 @media (min-width: 768px) {
+  .hero__slide--residence .hero__photo img { object-position: 18% center; }
   .hero__slide:lang(ru) {
     // The RU copy carries the deliberate line breaks of the mobile design.
     h1, h2, .hero__subtitle { white-space: normal; }
@@ -121,10 +122,12 @@
     &.hero__slide--annecy .hero__description { margin-top: calc(24 * var(--unit)); }
   }
 }
+@media (min-width: 768px) and (max-aspect-ratio: 4/5) {
+  .hero__slide--residence { --start: 14svh; }
+}
 @media (max-width: 767px) {
   .hero {
     &__phrase { white-space: nowrap; }
-    --gutter: clamp(16px, 6.15vw, 24px);
     &[data-active] { --text-x: var(--gutter); }
     &__slide {
       --left: var(--gutter);

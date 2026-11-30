@@ -117,8 +117,7 @@
 
 @media (max-width: 959px) {
   .directions {
-    grid-template-columns: minmax(0, 600px);
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 30px;
     padding-block: 32px;
 

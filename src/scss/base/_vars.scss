@@ -17,6 +17,6 @@
   :root { --header-height: calc(max(18px, env(safe-area-inset-top)) + clamp(54px, 18.36vw, 71.2px) + 18px); }
 }
 
-@media (max-width: 959px) {
-  :root { --content-inset: max(24px, (100% - 600px) / 2); }
+@media (max-width: 767px) {
+  :root { --gutter: clamp(16px, 6.15vw, 24px); }
 }

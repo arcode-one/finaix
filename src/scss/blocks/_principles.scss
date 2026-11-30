@@ -5,6 +5,7 @@
   column-gap: clamp(60px, 6.25vw, 120px);
   row-gap: clamp(18px, 1.46vw, 28px);
   padding: clamp(64px, 5.42vw, 104px) var(--content-inset);
+  padding-bottom: clamp(48px, 3.75vw, 72px);
   background: var(--surface-tint);
 
   h2, p { margin: 0; }

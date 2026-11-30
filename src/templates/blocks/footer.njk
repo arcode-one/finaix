@@ -1,41 +1,45 @@
 {% set home = '/ru/' if lang == 'ru' else '/' %}
 <footer class="footer" id="footer">
-  <h2 class="footer__invitation">{% for line in t.footer.invitation %}<span>{{ line }}</span>{% endfor %}</h2>
-  <div class="footer__messengers">
-    <a class="fx-button footer__whatsapp" href="{{ site.whatsapp }}">
-      <span>WhatsApp</span>
-      <svg width="20" height="20" aria-hidden="true"><use href="{{ '/icons/messengers.svg' | url }}#whatsapp"/></svg>
-    </a>
-    <a class="fx-button" href="{{ site.telegram }}">
-      <span>Telegram</span>
-      <svg width="20" height="20" aria-hidden="true"><use href="{{ '/icons/messengers.svg' | url }}#telegram"/></svg>
-    </a>
-  </div>
-  <div class="footer__columns">
-    <div>
-      <h3>{{ t.footer.services }}</h3>
-      <ul>{% for item in site.directions %}<li><a href="{{ home }}#direction-{{ item.id }}">{{ t.common[item.id] }}</a></li>{% endfor %}</ul>
+  <div class="footer__contact">
+    <div class="footer__lead">
+      <h2 class="footer__invitation">{% for line in t.footer.invitation %}<span>{{ line }}</span>{% endfor %}</h2>
+      <div class="footer__messengers">
+        <a class="fx-button footer__whatsapp" href="{{ site.whatsapp }}">
+          <span>WhatsApp</span>
+          <svg width="20" height="20" aria-hidden="true"><use href="{{ '/icons/messengers.svg' | url }}#whatsapp"/></svg>
+        </a>
+        <a class="fx-button" href="{{ site.telegram }}">
+          <span>Telegram</span>
+          <svg width="20" height="20" aria-hidden="true"><use href="{{ '/icons/messengers.svg' | url }}#telegram"/></svg>
+        </a>
+      </div>
     </div>
-    <div>
-      <h3>{{ t.footer.company }}</h3>
-      <ul>
-        <li><a href="{{ home }}#about">{{ t.common.about }}</a></li>
-        <li><a href="{{ home }}#blog">{{ t.common.blog }}</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>{{ t.footer.registration }}</h3>
-      <ul><li>SAS</li><li>RCS Aix-en-Provence</li><li>949 113 450</li></ul>
-    </div>
-    <div>
-      <h3>{{ t.footer.contact }}</h3>
-      <address>
+    <div class="footer__columns">
+      <div>
+        <h3>{{ t.footer.services }}</h3>
+        <ul>{% for item in site.directions %}<li><a href="{{ home }}#direction-{{ item.id }}">{{ t.common[item.id] }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h3>{{ t.footer.company }}</h3>
         <ul>
-          <li><a href="mailto:contact@finaix.fr">contact@finaix.fr</a></li>
-          <li><a href="tel:+33627133740">+33 6 27 13 37 40</a></li>
-          <li>49 Cours Mirabeau, 13100 Aix-en-Provence</li>
+          <li><a href="{{ home }}#about">{{ t.common.about }}</a></li>
+          <li><a href="{{ home }}#blog">{{ t.common.blog }}</a></li>
         </ul>
-      </address>
+      </div>
+      <div>
+        <h3>{{ t.footer.registration }}</h3>
+        <ul><li>SAS</li><li>RCS Aix-en-Provence</li><li>949 113 450</li></ul>
+      </div>
+      <div>
+        <h3>{{ t.footer.contact }}</h3>
+        <address>
+          <ul>
+            <li><a href="mailto:contact@finaix.fr">contact@finaix.fr</a></li>
+            <li><a href="tel:+33627133740">+33 6 27 13 37 40</a></li>
+            <li>49 Cours Mirabeau, 13100 Aix-en-Provence</li>
+          </ul>
+        </address>
+      </div>
     </div>
   </div>
   <div class="footer__wordmark-frame" data-wordmark-reveal>

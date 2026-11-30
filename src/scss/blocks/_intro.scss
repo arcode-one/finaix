@@ -21,7 +21,7 @@
   @media (max-width: 767px) {
     grid-template-columns: 1fr;
     gap: 30px;
-    padding-block: 52px;
+    padding-block: 52px 76px;
     h2 { font-size: 29px; line-height: 34px; }
     &:lang(ru) {
       container-type: inline-size;
