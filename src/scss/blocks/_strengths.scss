@@ -27,12 +27,10 @@
     background: var(--surface);
   }
 
-  &[data-pinned] {
-    --travel: clamp(230px, 35svh, 360px);
-    height: calc(100svh + var(--intervals) * var(--travel));
+  &[data-slider] {
     .strengths__stage {
-      position: sticky; top: 0; isolation: isolate;
-      height: 100svh; box-sizing: border-box;
+      position: relative; isolation: isolate; touch-action: pan-y pinch-zoom;
+      min-height: clamp(500px, 44vw, 844px); box-sizing: border-box;
       grid-template-columns: 1fr clamp(330px, 31.46vw, 604px);
       align-items: start; align-content: center;
       padding-block: 24px;
@@ -43,13 +41,14 @@
     }
     .strengths__photo {
       position: absolute; inset: 0; grid-area: auto; z-index: -1;
-      opacity: var(--mix, 0); pointer-events: none;
-      &:first-of-type { opacity: 1; }
+      opacity: 0; pointer-events: none;
+      &.is-active { opacity: 1; }
+      @media (prefers-reduced-motion: no-preference) { transition: opacity .36s ease; }
       &::after { content: ''; position: absolute; inset: 0; background: rgb(46 59 56 / 18%); }
     }
     .strengths__panel {
       display: block; position: relative;
-      padding: 4px clamp(20px, 1.52vw, 30px) clamp(24px, 1.52vw, 30px);
+      padding: clamp(26px, 1.67vw, 32px) clamp(20px, 1.52vw, 30px) 4px;
       background: var(--surface);
       &::before {
         content: ''; position: absolute; inset: 0 0 auto auto;
@@ -57,20 +56,27 @@
       }
     }
     .strengths__steps {
-      display: flex; width: fit-content;
+      display: flex; width: fit-content; margin-top: 8px;
       button {
+        display: grid; align-items: center;
         width: clamp(34px, 3.12vw, 60px); min-height: 44px; padding: 0 5px 0 0;
         border: 0; background: transparent; cursor: pointer;
-        &::after { content: ''; display: block; height: 3px; background: #ccd8d4; }
-        &[aria-current]::after { background: var(--ink-accent); }
+        &::before, .strengths__progress { grid-area: 1 / 1; height: 3px; }
+        &::before { content: ''; background: #ccd8d4; }
+        &[aria-current]::before { border-left: 2px solid var(--ink-accent); }
+      }
+      .strengths__progress { background: var(--ink-accent); transform: scaleX(0); transform-origin: left; }
+      @media (prefers-reduced-motion: reduce) {
+        button[aria-current]::before { background: var(--ink-accent); }
+        .strengths__progress { visibility: hidden; }
       }
     }
     .strengths__cards { display: grid; }
     article {
       grid-area: 1 / 1; align-self: start; padding: 0; background: transparent;
-      opacity: 1; translate: 0 var(--offset, 0px);
-      transition: opacity .36s ease-out .15s, translate .5s cubic-bezier(.2,.65,.25,1);
-      &[inert] { opacity: 0; transition: opacity .16s ease-in, translate .32s ease-in; }
+      opacity: 1;
+      &[inert] { opacity: 0; }
+      @media (prefers-reduced-motion: no-preference) { transition: opacity .25s ease; }
     }
   }
   @media (max-width: 767px) {
@@ -78,16 +84,18 @@
     &__heading { margin-bottom: 24px; }
     &__photo { grid-row: calc(2 + var(--slide) * 2); img { aspect-ratio: 1.65; } }
     article { grid-column: 1; grid-row: calc(3 + var(--slide) * 2); margin-bottom: 20px; }
-    &[data-pinned] {
+    &[data-slider] {
       .strengths__stage {
-        display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
-        padding: clamp(24px, 9svh, 76px) max(var(--content-inset), 7.7vw) 24px;
+        display: grid; grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(clamp(190px, 60vw, 280px), auto) auto;
+        align-items: start; align-content: start; min-height: 0;
+        padding: clamp(44px, 16.4vw, 76px) max(var(--content-inset), 7.7vw) 24px;
       }
-      .strengths__photo { bottom: 40%; }
+      .strengths__photo { bottom: auto; height: clamp(310px, 95.4vw, 440px); }
       .strengths__heading { margin: 0 -6px; }
       h2 { font-size: clamp(29px, 8.75vw, 36px); }
       .strengths__heading .fx-button { display: none; }
-      .strengths__panel { padding: 0 17px 18px; }
+      .strengths__panel { padding: 26px 17px 4px; }
       .strengths__panel > .fx-button { display: inline-flex; margin-top: 20px; min-height: 46px; }
       article { margin: 0; }
     }

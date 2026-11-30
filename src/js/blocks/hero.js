@@ -17,6 +17,7 @@ export function initHero(hero) {
   const wrap = value => (value + slides.length) % slides.length;
 
   function placeNeighbor(slide, direction) {
+    if (neighbor === slide && (!slide || slide.dataset.side === (direction > 0 ? 'right' : 'left'))) return;
     if (neighbor !== slide) neighbor?.removeAttribute('data-side');
     neighbor = slide;
     if (slide) slide.dataset.side = direction > 0 ? 'right' : 'left';
@@ -39,7 +40,7 @@ export function initHero(hero) {
     progress = dots[index].querySelector('.hero__progress').animate([
       { transform: 'scaleX(0)' },
       { transform: 'scaleX(1)' },
-    ], { duration: 8000, easing: 'linear', fill: 'both' });
+    ], { duration: 4000, easing: 'linear', fill: 'both' });
     progress.onfinish = () => show(index + 1);
     syncAutoplay();
   }
@@ -88,7 +89,11 @@ export function initHero(hero) {
       motion = track.animate([
         { transform: `translateX(${offset}%)` },
         { transform: `translateX(${end}%)` },
-      ], { duration: Math.max(160, Math.abs(end - offset) * 10), easing: 'ease', fill: 'both' });
+      ], {
+        duration: Math.max(140, Math.abs(end - offset) * 5),
+        easing: offset ? 'cubic-bezier(.16,.65,.3,1)' : 'ease-in-out',
+        fill: 'both',
+      });
       motion.onfinish = settle;
     }
     restartAutoplay();
@@ -112,7 +117,7 @@ export function initHero(hero) {
   });
   hero.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || event.target.closest('a, button')) return;
-    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, width: track.clientWidth };
     hero.setPointerCapture(event.pointerId);
     syncAutoplay();
   });
@@ -121,7 +126,7 @@ export function initHero(hero) {
     if (swipe?.id !== event.pointerId || motion || reduced.matches) return;
     const dx = event.clientX - swipe.x;
     if (!offset && Math.abs(dx) <= Math.max(4, Math.abs(event.clientY - swipe.y))) return;
-    offset = Math.max(-100, Math.min(100, dx / track.clientWidth * 100));
+    offset = Math.max(-100, Math.min(100, dx / swipe.width * 100));
     const direction = dx < 0 ? 1 : -1;
     placeNeighbor(slides[wrap(index + direction)], direction);
     track.style.transform = `translateX(${offset}%)`;

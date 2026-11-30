@@ -8,15 +8,10 @@
     {% for photo in photos %}
     <picture class="strengths__photo" style="--slide: {{ loop.index0 }}">
       <source media="(max-width: 767px)" srcset="/images/strengths/{{ photo }}-mobile.webp">
-      <img src="/images/strengths/{{ photo }}.webp" alt="" loading="lazy" decoding="async" width="1860" height="846">
+      <img src="/images/strengths/{{ photo }}.webp" alt="" loading="lazy" decoding="async" draggable="false" width="1860" height="846">
     </picture>
     {% endfor %}
     <div class="strengths__panel">
-      <div class="strengths__steps">
-        {% for item in t.strengths.items %}
-        <button type="button" aria-label="{{ item.title }}" aria-controls="strength-{{ loop.index }}"></button>
-        {% endfor %}
-      </div>
       <div class="strengths__cards">
         {% for item in t.strengths.items %}
         <article id="strength-{{ loop.index }}" style="--slide: {{ loop.index0 }}">
@@ -26,6 +21,11 @@
         {% endfor %}
       </div>
       <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.strengths.contact }}</span></a>
+      <div class="strengths__steps">
+        {% for item in t.strengths.items %}
+        <button type="button" aria-label="{{ item.title }}" aria-controls="strength-{{ loop.index }}"><span class="strengths__progress" aria-hidden="true"></span></button>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>

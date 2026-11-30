@@ -8,11 +8,6 @@
   to { opacity: 1; clip-path: inset(0); }
 }
 
-@keyframes home-entry-fade {
-  from { opacity: .4; }
-  to { opacity: 1; }
-}
-
 @media screen and (prefers-reduced-motion: no-preference) {
   :where(main > :not(.hero), .footer) {
     --entry-duration: 1050ms;
@@ -27,9 +22,6 @@
     &[data-parallax] {
       animation-name: home-entry-photo;
       animation-duration: 1300ms;
-    }
-    &:is(.hero__photo, .hero__controls, .site-header__bar, .site-header__logo) {
-      animation-name: home-entry-fade;
     }
   }
 

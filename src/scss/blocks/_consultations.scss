@@ -1,79 +1,81 @@
 .consultations {
-  --rule: #bac9c5;
+  --card-gap: clamp(12px, 1.04vw, 20px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title action" "cards cards";
+  gap: clamp(28px, 2.8125vw, 54px) 20px;
   padding: clamp(52px, 4.58vw, 88px) var(--content-inset);
   background: var(--surface);
 
-  h2, h3, p, ol { margin: 0; }
+  h2, h3, p, ul { margin: 0; }
   h2, h3 { font-weight: 500; }
-  h2 { font-size: clamp(36px, 3.34vw, 64px); line-height: 1.125; }
-  h3 { font-size: clamp(24px, 1.98vw, 38px); line-height: 1.21; }
+  h2 { grid-area: title; font-size: clamp(36px, 3.125vw, 60px); line-height: 1.1333; }
+  h3 { font-size: clamp(22px, 1.823vw, 35px); line-height: 1.2; }
 
-  &__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: clamp(28px, 2.3vw, 44px);
-
-    .fx-button { align-self: center; }
-  }
+  > .fx-button { grid-area: action; place-self: start; }
 
   &__list {
+    grid-area: cards;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--card-gap) clamp(12px, 1.25vw, 24px);
     padding: 0;
-    border-bottom: 1px solid var(--rule);
     list-style: none;
   }
 
   &__row {
     display: grid;
-    grid-template-columns: minmax(0, 70fr) minmax(0, 714fr) minmax(0, 852fr);
-    column-gap: 4.5556%;
-    align-items: center;
-    padding-block: clamp(17px, 1.3542vw, 26px);
-    border-top: 1px solid var(--rule);
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-items: start;
+    padding: clamp(18px, 1.46vw, 28px);
+    background: #fff;
+
+    &::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background: var(--sand);
+    }
   }
 
-  &__number {
-    color: var(--ink-accent);
-    font-size: clamp(18px, 1.36vw, 26px);
-    line-height: 1.615;
-    font-weight: 500;
+  &__terms { color: var(--ink-accent); font-size: clamp(14px, .834vw, 16px); line-height: 1.5; }
+  &__description { grid-row: 4; font-size: clamp(16px, 1.198vw, 23px); line-height: 1.4783; }
+
+  @media (min-width: 1200px) {
+    &__list {
+      min-height: clamp(280px, 21.25vw, 408px);
+      grid-template-rows: auto auto auto 1fr;
+    }
   }
 
-  &__format { display: grid; gap: clamp(6px, .52vw, 10px); }
-  &__terms { color: var(--ink-accent); font-size: clamp(15px, 1.1vw, 21px); line-height: 1.333; }
-  &__description { max-width: 840px; font-size: clamp(17px, 1.25vw, 24px); line-height: 1.458; }
+  @media (min-width: 700px) and (max-width: 1199px) {
+    &__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   @media (max-width: 959px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "action" "cards";
+    row-gap: 20px;
     padding-block: 52px;
-
-    h2 { font-size: 32px; line-height: 38px; }
+    h2 { font-size: 30px; line-height: 36px; }
     h3 { font-size: 21px; line-height: 27px; }
-
-    &__header {
-      flex-direction: column;
-      align-items: flex-start;
-      margin-bottom: 28px;
-
-      .fx-button {
-        align-self: flex-start;
-        min-height: 46px;
-        padding-inline: 35px 17px;
-        font-size: 14px;
-
-        &::before, &::after { left: 21px; width: 8px; height: 8px; }
-      }
+    > .fx-button {
+      min-height: 46px;
+      padding-inline: 35px 17px;
+      font-size: 14px;
+      &::before, &::after { left: 21px; width: 8px; height: 8px; }
     }
+    &__row { padding: 22px; }
+    &__terms { font-size: 12px; line-height: 18px; }
+    &__description { font-size: 16px; line-height: 24px; }
+  }
 
-    &__row {
-      grid-template-columns: 24px minmax(0, 1fr);
-      gap: 10px 16px;
-      padding-block: 16px;
-    }
-
-    &__number { grid-row: 1 / span 2; font-size: 16px; line-height: 26px; }
-    &__format { gap: 6px; }
-    &__terms { font-size: 15px; line-height: 21px; }
-    &__description { grid-column: 2; font-size: 16px; line-height: 24px; }
+  @media (max-width: 699px) {
+    grid-template-areas: "title" "cards" "action";
+    row-gap: 28px;
+    &__list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    &__row { grid-row: auto; grid-template-rows: auto; gap: 12px; }
+    &__description { grid-row: auto; }
   }
 }

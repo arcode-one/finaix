@@ -1,10 +1,12 @@
 <section class="blog-preview" id="blog" aria-labelledby="blog-heading">
-  <h2 id="blog-heading">{{ t.common.blog }}</h2>
   <div class="blog-preview__photo" data-parallax>
     <img src="/images/blog/writers-notebook.webp" width="1480" height="987" alt="" loading="lazy" decoding="async">
   </div>
-  <ul class="blog-preview__topics">
-    {% for topic in t.blogPreview.topics %}<li><span>{{ topic }}</span></li>{% endfor %}
-  </ul>
-  <button type="button" class="fx-button blog-preview__button" disabled><span>{{ t.blogPreview.cta }}</span></button>
+  <div class="blog-preview__content">
+    <h2 id="blog-heading">{{ t.common.blog }}</h2>
+    <ul class="blog-preview__topics">
+      {% for topic in t.blogPreview.topics %}<li><span>{{ topic }}</span></li>{% endfor %}
+    </ul>
+    <button type="button" class="fx-button blog-preview__button" disabled><span>{{ t.blogPreview.cta }}</span></button>
+  </div>
 </section>

@@ -1,4 +1,5 @@
 html {
+  scrollbar-gutter: stable;
   scroll-padding-top: var(--header-height);
   @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
 }

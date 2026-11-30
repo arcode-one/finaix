@@ -13,7 +13,7 @@
   &[data-active=annecy] { --text-x: 51.5625%; }
   :focus-visible { outline-color: var(--surface); }
 
-  &__track { display: grid; }
+  &__track { display: grid; will-change: transform; }
   &__slide {
     --start: 34.375svh;
     isolation: isolate;
@@ -65,6 +65,10 @@
     .hero__description { max-width: calc(950 * var(--unit)); }
   }
   &__slide--residence &__copy { max-width: calc(750 * var(--unit)); }
+  &__slide--residence:lang(ru) &__copy {
+    container-type: inline-size;
+    h2 { font-size: min(calc(52 * var(--unit)), 7.4cqi); }
+  }
   &__slide--business &__copy { max-width: calc(815 * var(--unit)); }
   &__slide--business:lang(ru) &__description { max-width: calc(800 * var(--unit)); }
   &__slide--annecy &__copy {
@@ -85,7 +89,7 @@
     --hover-ink: var(--surface);
   }
 
-  &__controls { position: absolute; bottom: calc(40 * var(--unit)); left: var(--text-x); display: flex; align-items: center; gap: calc(48 * var(--unit)); transition: left 1s ease; }
+  &__controls { position: absolute; bottom: calc(40 * var(--unit)); left: var(--text-x); display: flex; align-items: center; gap: calc(48 * var(--unit)); transition: left .5s ease-in-out; }
   &__controls button { border: 0; padding: 0; background: transparent; color: inherit; cursor: default; min-height: 44px; }
   &__play {
     display: flex; align-items: center; gap: 10px; min-width: calc(80 * var(--unit)); font-weight: 500; font-size: 14px;
@@ -159,7 +163,7 @@
         .fx-button { margin-top: 26px; }
       }
       &.hero__slide--paris h1 { width: min(calc(100% + 8px), 350px); }
-      &.hero__slide--residence h2 { width: min(calc(100% + 4px), 346px); font-size: 23px; line-height: 28px; }
+      &.hero__slide--residence h2 { font-size: min(23px, 7.4cqi); line-height: 28px; }
       &.hero__slide--annecy .hero__description { margin-top: 18px; }
     }
 

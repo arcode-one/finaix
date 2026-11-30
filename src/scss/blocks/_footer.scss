@@ -81,6 +81,10 @@
 
   @media (max-width: 767px) {
     &__invitation { font-size: 30px; line-height: 1.2; }
+    &__invitation:lang(ru) {
+      container-type: inline-size;
+      span { max-width: 13em; font-size: min(28px, 7.9cqi); }
+    }
     &__messengers .fx-button {
       min-height: 46px; padding-inline: 34px 14px; font-size: 15px;
       &::before, &::after { left: 19px; width: 10px; height: 10px; }

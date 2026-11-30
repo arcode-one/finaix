@@ -1,46 +1,82 @@
 export function playHomeSplash(splash, revealPage) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const listeners = new AbortController();
-  const { signal } = listeners;
-  const tracks = splash.querySelectorAll('.home-splash__track');
-  let revealed = false;
-  let timer;
-
-  function finish(immediate = false) {
-    if (!revealed) {
-      revealed = true;
-      clearTimeout(timer);
-      revealPage();
-    }
-    if (immediate || reduced.matches) {
-      listeners.abort();
-      splash.remove();
-    } else {
-      splash.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 300, easing: 'ease-out', fill: 'forwards',
-      }).onfinish = () => finish(true);
-    }
+  const sessionKey = 'finaix.homeIntroSeen';
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem(sessionKey) === '1';
+  } catch {
+    // The intro still works when the browser disables storage.
   }
-
-  splash.hidden = false;
-  const skip = () => finish(true);
-  splash.addEventListener('pointerdown', skip, { signal });
-  splash.addEventListener('wheel', skip, { passive: true, signal });
-  window.addEventListener('keydown', event => {
-    if (event.key === 'Escape' || event.key === 'Tab') skip();
-  }, { signal });
-  window.addEventListener('pagehide', skip, { once: true, signal });
-  reduced.addEventListener('change', skip, { signal });
-
-  if (reduced.matches) {
-    timer = setTimeout(skip, 250);
+  const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if (reduced.matches || (seen && !isReload)) {
+    splash.remove();
+    revealPage();
     return;
   }
 
-  const end = `translateY(calc(-${splash.dataset.homeSplash} * var(--row)))`;
-  const timing = { delay: 350, duration: 3700, endDelay: 250, easing: 'cubic-bezier(.38, 0, .18, 1)', fill: 'forwards' };
-  const rolls = Array.from(tracks, track => track.animate([
-    { transform: 'translateY(0)' }, { transform: end },
-  ], timing));
-  rolls[0].onfinish = () => { if (!revealed) finish(); };
+  const appearance = 1000;
+  const turn = 800;
+  const turns = 2;
+  const hold = 500;
+  const fade = 500;
+  const fadeAt = appearance + turn * turns + hold;
+  const wasInert = document.body.inert;
+  const inputLock = new AbortController();
+  let revealed = false;
+
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    revealPage();
+  }
+
+  function finish() {
+    clearTimeout(revealTimer);
+    clearTimeout(endTimer);
+    reduced.removeEventListener('change', finish);
+    window.removeEventListener('pagehide', finish);
+    inputLock.abort();
+    splash.remove();
+    document.documentElement.classList.remove('home-splash-open');
+    document.body.inert = wasInert;
+    reveal();
+  }
+
+  splash.hidden = false;
+  document.documentElement.classList.add('home-splash-open');
+  document.body.inert = true;
+
+  // Keep the native scrollbar painted while the splash owns page input.
+  window.addEventListener('wheel', event => {
+    if (!event.ctrlKey && !event.metaKey) event.preventDefault();
+  }, { capture: true, passive: false, signal: inputLock.signal });
+  window.addEventListener('keydown', event => {
+    if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      event.preventDefault();
+    }
+  }, { signal: inputLock.signal });
+
+  splash.querySelector('.home-splash__content').animate(
+    [{ opacity: 0 }, { opacity: 1 }],
+    { duration: appearance, easing: 'ease', fill: 'both' },
+  );
+  // Two identical sequences make the reset between revolutions invisible.
+  splash.querySelector('.home-splash__track').animate(
+    [{ transform: 'translateY(0)' }, { transform: 'translateY(-50%)' }],
+    { delay: appearance, duration: turn, iterations: turns, easing: 'linear', fill: 'both' },
+  );
+  splash.animate([{ opacity: 1 }, { opacity: 0 }], {
+    delay: fadeAt, duration: fade, easing: 'ease', fill: 'both',
+  });
+
+  // Unlock independently of animation events, including in background tabs.
+  const revealTimer = setTimeout(reveal, fadeAt);
+  const endTimer = setTimeout(finish, fadeAt + fade);
+  reduced.addEventListener('change', finish);
+  window.addEventListener('pagehide', finish);
+  try {
+    sessionStorage.setItem(sessionKey, '1');
+  } catch {
+    // Storage is optional.
+  }
 }

@@ -1,16 +1,12 @@
 .blog-preview {
   display: grid;
-  grid-template-columns: minmax(0, 1040fr) minmax(0, 660fr);
-  grid-template-areas: "title photo" "topics photo" "button photo";
-  grid-template-rows: 1fr auto 1fr;
-  gap: clamp(22px, 1.77vw, 34px) clamp(40px, 5.21vw, 100px);
+  grid-template-columns: minmax(0, 740fr) minmax(0, 964fr);
+  gap: clamp(40px, 5vw, 96px);
   align-items: center;
   padding: clamp(48px, 3.75vw, 72px) var(--content-inset);
   background: var(--surface-tint);
 
   h2 {
-    grid-area: title;
-    align-self: end;
     margin: 0;
     font-size: clamp(36px, 3.34vw, 64px);
     line-height: 1.125;
@@ -18,12 +14,15 @@
   }
 
   &__photo {
-    grid-area: photo;
-    aspect-ratio: 660 / 454;
+    aspect-ratio: 740 / 460;
+  }
+
+  &__content {
+    display: grid;
+    gap: clamp(24px, 1.875vw, 36px);
   }
 
   &__topics {
-    grid-area: topics;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -53,7 +52,6 @@
   }
 
   &__button {
-    grid-area: button;
     place-self: start;
     border: 0;
     cursor: pointer;
@@ -61,14 +59,12 @@
 
   @media (max-width: 959px) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "title" "photo" "topics" "button";
-    grid-template-rows: auto;
-    gap: 22px;
+    gap: 24px;
     padding-block: 40px;
 
     h2 { font-size: 32px; line-height: 38px; }
     &__photo {
-      aspect-ratio: 342 / 168;
+      aspect-ratio: 342 / 190;
     }
     &__topics li { font-size: 18px; line-height: 24px; padding-block: 13px; }
     &__button {

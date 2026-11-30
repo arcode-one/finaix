@@ -5,7 +5,8 @@ export function initHomeMotion() {
   const content = document.querySelectorAll([
     '.intro h2', '.intro p', '.directions__card > *',
     '.principles h2', '.principles p', '.about-preview__photo', '.about-preview__content :is(h2, p, .fx-button)',
-    '.consultations__header > *', '.consultations__row', '.blog-preview > :not(ul)', '.blog-preview__topics li',
+    '.consultations > h2', '.consultations > .fx-button', '.consultations__row',
+    '.blog-preview__photo', '.blog-preview h2', '.blog-preview__topics li', '.blog-preview__button',
     '.footer__invitation span', '.footer__messengers a', '.footer__columns > div',
   ].join(', '));
 
@@ -14,49 +15,23 @@ export function initHomeMotion() {
     element.dataset.homeEntry = 'entering';
   }
 
-  const pendingSlides = new Set(document.querySelectorAll('.hero__slide'));
   function revealVisible(entries, observer) {
     const orders = new Map();
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      if (pendingSlides.has(target)) {
-        if (target.inert) continue;
-        pendingSlides.delete(target);
-        target.querySelectorAll('.hero__photo, .hero__copy > *').forEach(reveal);
-      } else {
-        if (target.dataset.homeEntry !== 'waiting') continue;
-        const group = target.closest('section, footer, header, .directions');
-        const order = orders.get(group) || 0;
-        orders.set(group, order + 1);
-        reveal(target, order);
-      }
+      if (!isIntersecting || target.dataset.homeEntry !== 'waiting') continue;
+      const group = target.closest('section, footer, .directions');
+      const order = orders.get(group) || 0;
+      orders.set(group, order + 1);
+      reveal(target, order);
       observer.unobserve(target);
     }
   }
 
-  const heroObserver = new IntersectionObserver(revealVisible);
   const contentObserver = new IntersectionObserver(revealVisible, { rootMargin: '0px 0px -64px 0px' });
-  for (const element of document.querySelectorAll('.site-header__logo, .site-header__bar, .hero__controls')) {
-    element.dataset.homeEntry = 'waiting';
-    heroObserver.observe(element);
-  }
 
   for (const element of content) {
     element.dataset.homeEntry = 'waiting';
     contentObserver.observe(element);
-  }
-
-  // The slides share one grid cell. Geometry alone can't identify the selected slide.
-  const slideChanges = new MutationObserver(records => {
-    for (const { target } of records) {
-      if (!pendingSlides.has(target)) continue;
-      heroObserver.unobserve(target);
-      if (!target.inert) heroObserver.observe(target);
-    }
-  });
-  for (const slide of pendingSlides) {
-    if (!slide.inert) heroObserver.observe(slide);
-    slideChanges.observe(slide, { attributes: true, attributeFilter: ['aria-hidden'] });
   }
 
   function finish(element) {
@@ -71,15 +46,12 @@ export function initHomeMotion() {
   document.addEventListener('focusin', event => {
     const target = event.target.closest('[data-home-entry]');
     if (target) {
-      heroObserver.unobserve(target);
       contentObserver.unobserve(target);
       finish(target);
     }
   });
   reduced.addEventListener('change', () => {
-    heroObserver.disconnect();
     contentObserver.disconnect();
-    slideChanges.disconnect();
     document.querySelectorAll('[data-home-entry]').forEach(finish);
   }, { once: true });
 }
