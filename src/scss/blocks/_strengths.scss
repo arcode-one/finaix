@@ -132,6 +132,11 @@
     &__heading { margin-bottom: 24px; }
     &__photo { grid-row: calc(2 + var(--slide) * 2); img { aspect-ratio: 1.65; } }
     article { grid-column: 1; grid-row: calc(3 + var(--slide) * 2); margin-bottom: 20px; }
+    &__copy { container-type: inline-size; }
+    &__copy h3 {
+      font-size: clamp(1.125rem, 8.8cqi, 1.625rem);
+      line-height: 1.23;
+    }
     &[data-slider] {
       .strengths__stage {
         grid-template-rows: minmax(clamp(190px, 60vw, 280px), auto) auto;
@@ -143,7 +148,6 @@
       .strengths__photo::after { background: linear-gradient(#23312ea3, #2e3b3807); }
       .strengths__heading { margin: 0 var(--content-inset); }
       h2 { font-size: clamp(29px, 9.24vw, 36px); line-height: 1.139; }
-      h3 { line-height: 32px; }
       .strengths__heading .fx-button { display: none; }
       .strengths__panel {
         grid-row: 2; justify-self: stretch; width: auto; margin-inline: calc(var(--content-inset) + 6px);
