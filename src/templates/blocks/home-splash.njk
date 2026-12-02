@@ -1,4 +1,6 @@
-{% set pages = [t.home.title, t.common.about, t.common.residency, t.common.business, t.common.france, t.common.blog, t.common.contacts] %}
+{% set pages = ['home', 'about', 'residency', 'business', 'france', 'blog', 'contacts'] %}
+{% if pageKey not in pages %}{% set pages = [pageKey].concat(pages.slice(1)) %}{% endif %}
+{% set activeIndex = pages.indexOf(pageKey) %}
 <div class="home-splash" data-home-splash aria-hidden="true" hidden>
   <div class="home-splash__content">
     <div class="home-splash__logo-line">
@@ -8,7 +10,8 @@
       <div class="home-splash__track">
         {% for copy in range(2) %}
           {% for i in range(-3, pages.length - 3) %}
-            <div>{{ pages[(i + pages.length) % pages.length] }}</div>
+            {% set key = pages[(activeIndex + i + pages.length) % pages.length] %}
+            <div>{{ t.common[key] or t[key].title }}</div>
           {% endfor %}
         {% endfor %}
       </div>

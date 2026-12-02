@@ -1,0 +1,93 @@
+---
+pageKey: about
+routes:
+  en: /about/
+  ru: /ru/about/
+---
+{% from "blocks/interior-copy.njk" import paragraphs, quotation %}
+{% set about = t.about %}
+<section class="origin">
+  <div class="origin__photos">
+    <img class="origin__meeting" src="/images/about/meeting.webp"
+         srcset="/images/about/meeting-small.webp 820w, /images/about/meeting.webp 1672w"
+         sizes="(max-width: 767px) calc(100vw - 2 * clamp(16px, 6.15vw, 24px)), (max-width: 1099px) 41vw, (max-height: 740px) min(39vw, 731px), min(47vw, 888px)"
+         alt="" fetchpriority="high">
+    <div class="origin__strip" data-entry-photo>
+      <img src="/images/about/archive.webp" alt="">
+      <img src="/images/about/rooftops.webp" alt="">
+    </div>
+  </div>
+  <div class="origin__story">
+    <h1>{{ about.story.heading }}</h1>
+    <p class="origin__lead">{{ about.story.lead }}</p>
+    {{ paragraphs(about.story.paragraphs) }}
+  </div>
+</section>
+
+<section class="interior-section registers">
+  <h2>{{ about.registers.heading }}</h2>
+  <ul class="registers__grid">
+    {% for resource in site.registries %}
+    <li><a href="{{ resource.url }}"><strong>{{ about.registers.names[loop.index0] }}</strong><span>{{ resource.domain }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="interior-section founders">
+  <div class="founders__story">
+    <h2>{{ about.team.heading }}</h2>
+    {{ paragraphs(about.team.paragraphs) }}
+  </div>
+  <div class="founders__cards">
+    {% for person in site.founders %}
+    <article class="founders__card">
+      <picture>
+        <source media="(max-width: 767px)" srcset="/images/about/{{ person.id }}-mobile.svg">
+        <img src="/images/about/{{ person.id }}.svg" width="416" height="470" alt="" loading="lazy">
+      </picture>
+      <div>
+        <h3>{{ about.team.names[loop.index0] }}</h3>
+        <a href="{{ person.linkedin }}" aria-label="LinkedIn · {{ about.team.names[loop.index0] }}">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{{ quotation(about.quote, 'principles') }}
+
+<section class="family-story">
+  <picture data-entry-photo>
+    <source media="(max-width: 599px)" srcset="/images/about/terrace-mobile.webp">
+    <img src="/images/about/terrace.webp" alt="" loading="lazy" decoding="async">
+  </picture>
+  <div class="family-story__card">
+    <h2>{{ about.family.heading }}</h2>
+    {% for paragraph in about.family.paragraphs %}
+    <p>{% if loop.last %}<strong>{{ paragraph }}</strong>{% else %}{{ paragraph }}{% endif %}</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="approach">
+  <div class="approach__lead">
+    <h2>{{ about.approach.heading }}</h2>
+    <p>{{ about.approach.lead }}</p>
+  </div>
+  <div class="approach__conversation">
+    <ul>{% for question in about.approach.questions %}<li>{{ question }}</li>{% endfor %}</ul>
+    <div>{{ paragraphs(about.approach.paragraphs) }}</div>
+    <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ about.approach.cta }}</span></a>
+  </div>
+</section>
+
+{% include "blocks/strengths.njk" %}
+
+<section class="interior-section trust">
+  <h2>{{ about.trust.mobileHeading }}</h2>
+  <div class="interior-columns">
+    <div>{{ paragraphs(about.trust.intro) }}<p class="trust__highlight">{{ about.trust.highlight }}</p></div>
+    <div>{{ paragraphs(about.trust.outro) }}</div>
+  </div>
+</section>
+{% include "blocks/consultations.njk" %}

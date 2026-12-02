@@ -1,6 +1,6 @@
 export function playHomeSplash(splash, revealPage) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const sessionKey = 'finaix.homeIntroSeen';
+  const sessionKey = `finaix.${document.body.dataset.page}IntroSeen`;
   let seen = false;
   try {
     seen = sessionStorage.getItem(sessionKey) === '1';

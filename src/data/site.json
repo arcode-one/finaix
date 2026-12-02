@@ -1,6 +1,17 @@
 {
   "whatsapp": "https://wa.me/33627133740",
   "telegram": "https://t.me/anna_finaix",
+  "registries": [
+    { "domain": "infogreffe.fr", "url": "https://www.infogreffe.fr/entreprise/finaix-business-family-office/949113450/182d6547-91ec-4f3c-baa2-56966187949c" },
+    { "domain": "pappers.fr", "url": "https://www.pappers.fr/entreprise/finaix-business-family-office-949113450" },
+    { "domain": "france.dealroom.co", "url": "https://france.dealroom.co/companies/finaix_business_family_office" },
+    { "domain": "lafrenchtech-aixmarseille.fr", "url": "https://lafrenchtech-aixmarseille.fr/annuaire/finaix-business-family-office/" }
+  ],
+  "founders": [
+    { "id": "anna", "linkedin": "https://www.linkedin.com/in/anna-grinevich-finaix" },
+    { "id": "olga", "linkedin": "https://www.linkedin.com/in/olga-krit" }
+  ],
+  "permitServices": ["visiteur", "talent", "change-of-status", "renewal", "citizenship"],
   "directions": [
     { "id": "residency", "photo": "residence", "path": "residency/" },
     { "id": "business", "photo": "business", "path": "business/" },
@@ -32,6 +43,28 @@
     {
       "id": "residency",
       "path": "residency/",
+      "groupsByLanguage": {
+        "ru": [
+          {
+            "title": "mainServices",
+            "items": [
+              ["obtainingResidency", "residency/"],
+              ["renewal", "residency/renewal/"],
+              ["status", "residency/change-of-status/"],
+              ["citizenship", "residency/citizenship/"]
+            ]
+          },
+          {
+            "title": "permitTypes",
+            "items": [
+              ["visiteur", "residency/visiteur/"],
+              ["founder", "residency/talent/#founder"],
+              ["innovation", "residency/talent/#innovation"],
+              ["managersAndEmployees", "residency/talent/#managers-and-employees"]
+            ]
+          }
+        ]
+      },
       "groups": [
         {
           "title": "procedures",

@@ -9,8 +9,9 @@
       <nav class="site-nav" id="site-navigation" aria-label="{{ t.common.navigation }}">
         <ul class="site-nav__list">
           {% for item in site.menu %}
+          {% set groups = (item.groupsByLanguage and item.groupsByLanguage[lang]) or item.groups %}
           <li class="site-nav__item">
-            {% if item.groups %}
+            {% if groups %}
             <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="menu-{{ item.id }}"><span>{{ t.common[item.id] }}</span></button>
             <div class="site-nav__panel" id="menu-{{ item.id }}" inert>
               <div class="site-nav__clip">
@@ -19,10 +20,27 @@
                   <a href="{{ root }}{{ item.path }}"><span>{{ t.common.overview }}</span></a>
                 </div>
                 <div class="site-nav__columns">
-                  {% for group in item.groups %}
+                  {% for group in groups %}
                   <div>
-                    {% if group.title %}<h3>{% if group.path %}<a href="{{ root }}{{ group.path }}"><span>{{ t.common[group.title] }}</span></a>{% else %}{{ t.common[group.title] }}{% endif %}</h3>{% endif %}
-                    <ul>{% for link in group.items %}<li><a href="{{ root }}{{ link[1] }}"><span>{{ t.common[link[0]] }}</span></a></li>{% endfor %}</ul>
+                    {% if group.title %}
+                    <h3>{% if group.path %}
+                      {% set groupUrl = root + group.path %}
+                      {% if item.id == 'residency' and group.title in site.permitServices and not (groupUrl | hasPage(collections.all)) %}
+                        {% set groupUrl = root + 'residency/#' + group.title %}
+                      {% endif %}
+                      <a href="{{ groupUrl }}"><span>{{ t.common[group.title] }}</span></a>
+                    {% else %}{{ t.common[group.title] }}{% endif %}</h3>
+                    {% endif %}
+                    <ul>
+                      {% for link in group.items %}
+                      {% set destination = root + link[1] %}
+                      {% set parts = link[1].split('/') %}
+                      {% if item.id == 'residency' and parts[1] in site.permitServices and not (destination.split('#')[0] | hasPage(collections.all)) %}
+                        {% set destination = root + 'residency/#' + parts[1] %}
+                      {% endif %}
+                      <li><a href="{{ destination }}"><span>{{ t.common[link[0]] }}</span></a></li>
+                      {% endfor %}
+                    </ul>
                   </div>
                   {% endfor %}
                 </div>

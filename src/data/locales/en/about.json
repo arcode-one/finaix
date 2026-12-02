@@ -1,0 +1,77 @@
+{
+  "title": "About us",
+  "story": {
+    "heading": "From financial consulting and international trade to the FinAix ecosystem",
+    "lead": "FinAix Business Family Office is a French SAS (société par actions simplifiée) registered in Aix-en-Provence in 2023.",
+    "paragraphs": [
+      "The company is built on its founders' more than 20 years of experience in business and finance, consulting and running a range of business ventures. Over those years they learned to see the bigger picture and to account for how a decision in one area affects the business, capital and family life.",
+      "Today FinAix is a professional team and a network of specialists working in France. Instead of scattered advice, you get one coordinated strategy and a clear plan of action.",
+      "Our partnerships with the French Tech ecosystem, professional associations and specialist universities strengthen our ties with France's innovation and business community. For you, that means quick access to a professional network, local expertise and new opportunities to grow your business in France."
+    ]
+  },
+  "registers": {
+    "heading": "FIND US IN OFFICIAL REGISTERS",
+    "names": [
+      "Infogreffe",
+      "Pappers",
+      "Dealroom",
+      "La French Tech Aix-Marseille"
+    ]
+  },
+  "team": {
+    "heading": "Let's get to know each other.",
+    "paragraphs": [
+      "We're Anna Grinevich and Olga Krit, co-founders of FinAix Business Family Office.",
+      "France has been our home for more than 15 years. Our children were born and are growing up here; this is where we developed our projects, built businesses, made important family and financial decisions, and gradually learned our way around a system that was new to us.",
+      "Over the years we've learned a lot about life in France. But we remember especially well what it was like at the very beginning.",
+      "French bureaucracy, taxes, schools, property, investments, starting a business: every question took time, research and conversations with specialists. There was plenty of information, but what was often missing was the most important part, knowing how to connect it all and build a system that would work for our own family and our goals.",
+      "We realised how much it matters to have a specialist at your side who helps you see the whole picture and asks the right questions; someone who can help you avoid mistakes, tell you what to focus on today and what to plan for tomorrow.",
+      "That's where our team's working principles came from."
+    ],
+    "names": [
+      "Anna Grinevich",
+      "Olga Krit"
+    ]
+  },
+  "quote": [
+    "TRUST STARTS WITH UNDERSTANDING"
+  ],
+  "family": {
+    "heading": "Every family has its own story",
+    "paragraphs": [
+      "Some people move for their children and their future. Some want to start a business or take an existing project into the European market. Some are simply looking for a new country to live in, and others want to become part of the dynamic French Tech ecosystem.",
+      "Everyone has their own circumstances, priorities and plans. That's why we don't believe in one-size-fits-all solutions.",
+      "We want to understand what's behind your request, which goals come first and what really matters to you."
+    ]
+  },
+  "approach": {
+    "heading": "We don't just answer questions. We ask our own.",
+    "lead": "Someone might come to us with a question about a residence permit. Before we get into any procedure, though, we want to understand what's behind the decision, what the client is planning and which circumstances we need to take into account.",
+    "questions": [
+      "Will the family live in France full time, or are they weighing up several countries?",
+      "Where is the business based?",
+      "How are income and assets structured?",
+      "Are there children whose schooling needs planning?",
+      "What decisions might come up in five or ten years?"
+    ],
+    "paragraphs": [
+      "The answers bring out things that aren't always visible at the start: extra options, related issues and risks worth planning for early.",
+      "What matters to us isn't only answering the first question, but helping the client see which solution really fits their goals."
+    ],
+    "cta": "Intro call"
+  },
+  "trust": {
+    "heading": "The most important measure of our work",
+    "mobileHeading": "The most important measure of our work",
+    "intro": [
+      "We really value the fact that our relationships with clients don't end once a single question has been solved.",
+      "Clients come back to us at different stages of their lives, bring us new matters and recommend us to friends and acquaintances."
+    ],
+    "highlight": "Today, more than half of our new clients come through referrals.",
+    "outro": [
+      "To us, that's far more than a statistic. It's a sign of trust and, quite possibly, the most important measure of our work.",
+      "Trust doesn't come with the paperwork, and you can't prove it with fine words on a website. It builds up through working together, attention to detail, honest conversation and decisions that help you move forward.",
+      "Thank you for your trust!"
+    ]
+  }
+}

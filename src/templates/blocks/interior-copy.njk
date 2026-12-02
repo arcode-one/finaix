@@ -1,0 +1,19 @@
+{% macro paragraphs(items) %}
+  {% for paragraph in items %}<p>{{ paragraph }}</p>{% endfor %}
+{% endmacro %}
+
+{% macro quoteText(line, first, last) -%}
+  {% if first %}<span class="statement__mark statement__mark--open">“</span>{% endif %}{{ line }}{% if last %}<span class="statement__mark statement__mark--close">”</span>{% endif %}
+{%- endmacro %}
+
+{% macro quotation(lines, variant, mobileLines) %}
+<section class="statement statement--{{ variant }}" id="quote">
+  <blockquote>
+    {% for line in lines %}
+      <p><span class="statement__ink{% if mobileLines %} statement__desktop{% endif %}">{{ quoteText(line, loop.first, loop.last) }}</span>
+        {%- if mobileLines %}<span class="statement__ink statement__mobile">{{ quoteText(mobileLines[loop.index0], loop.first, loop.last) }}</span>{% endif -%}
+      </p>
+    {% endfor %}
+  </blockquote>
+</section>
+{% endmacro %}

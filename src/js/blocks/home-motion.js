@@ -8,6 +8,10 @@ export function initHomeMotion() {
     '.consultations > h2', '.consultations > .fx-button', '.consultations__row',
     '.blog-preview__photo', '.blog-preview h2', '.blog-preview__topics li', '.blog-preview__button',
     '.footer__invitation span', '.footer__messengers a', '.footer__columns > div',
+    '[data-entry-photo]', '.interior-section > h2', '.interior-columns p',
+    '.origin__story > *', '.registers__grid > li', '.founders__story > *', '.founders__card',
+    '.family-story__card', '.approach__lead > *', '.approach__conversation > *',
+    '.permit-overview :is(h2, p)', '.permit-service', '.france-outlook__highlight', '.permit-faq__item',
   ].join(', '));
 
   function reveal(element, order) {
@@ -19,7 +23,7 @@ export function initHomeMotion() {
     const orders = new Map();
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting || target.dataset.homeEntry !== 'waiting') continue;
-      const group = target.closest('section, footer, .directions');
+      const group = target.closest('section, footer, .directions, .permit-faq__column');
       const order = orders.get(group) || 0;
       orders.set(group, order + 1);
       reveal(target, order);
@@ -29,7 +33,14 @@ export function initHomeMotion() {
 
   const contentObserver = new IntersectionObserver(revealVisible, { rootMargin: '0px 0px -64px 0px' });
 
-  for (const element of content) {
+  // Keep the part of the About introduction already on screen visible at first paint.
+  const viewportHeight = document.documentElement.clientHeight;
+  const targets = Array.from(content).filter(element => {
+    if (!element.closest('.origin')) return true;
+    const { top, bottom } = element.getBoundingClientRect();
+    return bottom <= 0 || top >= viewportHeight;
+  });
+  for (const element of targets) {
     element.dataset.homeEntry = 'waiting';
     contentObserver.observe(element);
   }

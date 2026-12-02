@@ -19,7 +19,7 @@
   [data-home-entry='entering'] {
     animation: home-entry-text var(--entry-duration, 560ms) var(--entry-ease, cubic-bezier(.23, 1, .32, 1)) calc(var(--entry-order, 0) * var(--entry-stagger, 46ms)) backwards;
 
-    &[data-parallax] {
+    &[data-parallax], &[data-entry-photo] {
       animation-name: home-entry-photo;
       animation-duration: 1300ms;
     }

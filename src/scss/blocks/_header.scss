@@ -156,7 +156,7 @@
       visibility: visible; transform: translate3d(0, 0, 0); transition-delay: 0s;
     }
     &__bar { position: static; width: auto; min-height: auto; padding: 0; gap: 12px; background: transparent; }
-    [data-page="home"] &__bar > :is(.language-switch, .site-header__burger) {
+    &__bar > :is(.language-switch, .site-header__burger) {
       border: 1px solid #7e9690;
     }
     &__contact { display: none; }

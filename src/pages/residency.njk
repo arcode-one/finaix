@@ -1,0 +1,102 @@
+---
+pageKey: residency
+routes:
+  en: /residency/
+  ru: /ru/residency/
+---
+{% from "blocks/interior-copy.njk" import paragraphs, quotation %}
+{% set hub = t.residency %}
+{% set hero = t.home.slides.residence %}
+<section class="hero residency-hero">
+  <div class="hero__slide hero__slide--residence is-active">
+    <picture class="hero__photo">
+      <source media="(max-width: 767px)" srcset="/images/hero/residence-mobile.webp">
+      <img src="/images/hero/residence.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="hero__copy">
+      <h1>{{ hero.title }}</h1>
+      <p class="hero__subtitle">{{ hero.subtitle }}</p>
+      <p class="hero__description">{{ hero.description }}</p>
+      <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ hub.cta }}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="interior-section permit-overview">
+  <div><h2>{{ hub.overview.heading }}</h2>{{ paragraphs(hub.overview.paragraphs) }}</div>
+  <picture data-entry-photo>
+    <source media="(max-width: 767px)" srcset="/images/residency/provence-mobile.webp">
+    <img src="/images/residency/provence.webp" width="670" height="690" alt="" loading="lazy" decoding="async">
+  </picture>
+</section>
+
+<section class="interior-section permit-services" id="services">
+  <h2>{{ hub.services.heading }}</h2>
+  <div class="permit-services__grid">
+    {% for card in hub.services.cards %}
+    {% set slug = site.permitServices[loop.index0] %}
+    {% set servicePath = routes[lang] + slug + '/' %}
+    <article class="permit-service" id="{{ slug }}" tabindex="-1">
+      <a href="{{ servicePath if (servicePath | hasPage(collections.all)) else '#description-' + slug }}" aria-label="{{ card.heading }}">
+        <img src="/images/residency/{{ slug }}-{{ lang }}.svg" width="344" height="344" alt="" loading="lazy">
+      </a>
+      <div id="description-{{ slug }}" tabindex="-1">
+        <h3>{{ card.heading }}</h3>
+        <p>{{ card.paragraphs[0] }}</p>
+        {% if card.paragraphs.length > 1 %}
+        <div class="permit-service__details">
+          <div class="permit-service__detail-copy">{{ paragraphs(card.paragraphs.slice(1)) }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="interior-section permit-expertise">
+  <h2>{{ hub.expertise.heading }}</h2>
+  <div class="interior-columns">
+    <div>{{ paragraphs(hub.expertise.paragraphs.slice(0, 2)) }}</div>
+    <div>{{ paragraphs(hub.expertise.paragraphs.slice(2)) }}</div>
+  </div>
+</section>
+
+{% include "blocks/strengths.njk" %}
+{{ quotation(hub.quote, 'residency', hub.mobileQuote) }}
+
+<section class="interior-section france-outlook">
+  <h2>{{ hub.france.heading }}</h2>
+  <div class="interior-columns">
+    <div>{{ paragraphs(hub.france.paragraphs.slice(0, 2)) }}</div>
+    <div><p>{{ hub.france.paragraphs[2] }}</p></div>
+  </div>
+  <div class="france-outlook__highlight">
+    {% for paragraph in hub.france.paragraphs.slice(3) %}
+      <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "blocks/consultations.njk" %}
+{% set blogTopics = hub.topics %}
+{% include "blocks/blog-preview.njk" %}
+
+<section class="interior-section permit-faq" id="faq">
+  <h2>{{ hub.faq.heading }}</h2>
+  {% set rowCount = (hub.faq.items.length / 2) | round(0, 'ceil') %}
+  <div class="permit-faq__grid">
+    {% for column in hub.faq.items | batch(rowCount) %}
+    <div class="permit-faq__column">
+      {% set oppositeStart = rowCount if loop.first else 0 %}
+      {% for item in column %}
+      {% set opposite = hub.faq.items[oppositeStart + loop.index0] %}
+      <details class="permit-faq__item" name="permit-questions">
+        <summary{% if opposite %} data-paired-question="{{ opposite.question }}"{% endif %}><span class="permit-faq__toggle" aria-hidden="true"></span><span class="permit-faq__question">{{ item.question }}</span></summary>
+        <div>{{ paragraphs(item.answer) }}</div>
+      </details>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>

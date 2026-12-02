@@ -1,3 +1,12 @@
+// The two vector marks from the FinAix quote blocks, mapped to standard punctuation.
+@font-face {
+  font-family: "FinAix Quote Marks";
+  src: url("../fonts/finaix-quote-marks.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+201C-201D;
+}
+
 @font-face {
   font-family: "Montserrat";
   font-style: normal;

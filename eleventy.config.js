@@ -4,6 +4,7 @@ import { EleventyHtmlBasePlugin } from '@11ty/eleventy';
 
 export default function (config) {
   config.addPlugin(EleventyHtmlBasePlugin);
+  config.addFilter('hasPage', (path, pages) => pages.some(page => page.url === path));
   config.setNunjucksEnvironmentOptions({ autoescape: true, throwOnUndefined: true });
   config.addWatchTarget('src/scss/');
 

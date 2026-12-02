@@ -1,0 +1,174 @@
+$permit-expand-duration: 600ms;
+$permit-collapse-duration: 500ms;
+
+.residency-hero {
+  user-select: text;
+  .hero__slide--residence:lang(ru) h1 { font-size: min(calc(52 * var(--unit)), 7.4cqi); }
+}
+.permit-overview {
+  display: grid; grid-template-columns: minmax(0, 1044fr) minmax(0, 670fr);
+  gap: clamp(32px, 4.48vw, 86px); align-items: start;
+  padding-block: clamp(42px, 3.54vw, 68px);
+  background: var(--surface);
+  h2 {
+    margin-bottom: clamp(24px, 1.77vw, 34px);
+    font-size: clamp(30px, 2.292vw, 44px); line-height: 1.18; white-space: pre-line;
+  }
+  p + p { margin-top: clamp(14px, .89vw, 17px); }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 670 / 690; object-fit: cover; }
+}
+.permit-services {
+  > h2 { max-width: 24.6em; }
+  &__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.04vw, 20px); }
+}
+.permit-service {
+  --inset: clamp(10px, .83vw, 16px);
+  > a, img { display: block; width: 100%; height: auto; }
+  img { aspect-ratio: 1; }
+  > div { padding-block: clamp(16px, 1.25vw, 24px); }
+  h3 { margin-bottom: var(--inset); font-size: clamp(21px, 1.46vw, 28px); line-height: 1.15; }
+  p + p { margin-top: var(--inset); }
+  &__detail-copy > p:first-child { padding-top: var(--inset); }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .permit-services__grid { align-items: start; }
+  .permit-service__details { display: grid; grid-template-rows: 0fr; }
+  .permit-service__detail-copy { min-height: 0; overflow: hidden; }
+  .permit-service:is(:hover, :focus-within) .permit-service__details { grid-template-rows: 1fr; }
+  @media (prefers-reduced-motion: no-preference) {
+    .permit-service__details {
+      opacity: 0;
+      transition: grid-template-rows $permit-collapse-duration ease-in-out, opacity $permit-collapse-duration ease-in-out;
+    }
+    .permit-service:is(:hover, :focus-within) .permit-service__details {
+      opacity: 1;
+      transition-duration: $permit-expand-duration;
+    }
+  }
+}
+.permit-expertise {
+  background: var(--surface-tint);
+  h2 { max-width: 24.25em; }
+}
+.france-outlook {
+  padding-block: clamp(42px, 4.063vw, 78px);
+  > h2 {
+    margin-bottom: 0; padding-bottom: clamp(24px, 1.98vw, 38px);
+    white-space: pre-line; border-bottom: 1px solid #aabcb6;
+  }
+  .interior-columns { padding-block: clamp(24px, 1.98vw, 38px); }
+  &__highlight {
+    padding: clamp(18px, 1.25vw, 24px) clamp(18px, 1.67vw, 32px);
+    background: var(--ink-accent); color: white;
+    font-size: clamp(18px, 1.46vw, 28px); line-height: 1.36; font-weight: 500;
+    @media (min-width: 768px) { p { display: inline; } }
+    p + p { margin-top: .5em; }
+  }
+}
+.permit-faq {
+  --faq-toggle-size: clamp(38px, 2.5vw, 48px);
+  --faq-divider: 1px solid #b9c9c4;
+  padding-block: clamp(48px, 4.17vw, 80px); background: var(--surface);
+  h2 { font-size: clamp(35px, 3.854vw, 74px); line-height: 1.11; margin-bottom: clamp(32px, 2.5vw, 48px); }
+  &__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: clamp(20px, 2.08vw, 40px); }
+  &__item + &__item { border-top: var(--faq-divider); }
+  &__item {
+    summary {
+      display: flex; align-items: center; gap: clamp(12px, .94vw, 18px); padding: clamp(15px, 1.04vw, 20px) 0;
+      font-size: clamp(17px, 1.25vw, 24px); line-height: 1.34; font-weight: 500; cursor: pointer; list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    > div { font-size: clamp(16px, 1.146vw, 22px); line-height: 1.46; }
+    > div > :last-child { padding-bottom: clamp(16px, 1.15vw, 22px); }
+    p + p { margin-top: clamp(12px, .84vw, 16px); }
+  }
+  &__toggle {
+    width: var(--faq-toggle-size); aspect-ratio: 1; flex: none;
+    display: grid; place-items: center; border: 1px solid #aabbb5; color: var(--ink);
+    &::before, &::after { content: ''; grid-area: 1/1; width: 38%; height: 2px; background: currentColor; }
+    &::after { transform: rotate(90deg); }
+  }
+  @media (min-width: 768px) {
+    &__item summary { display: grid; grid-template-columns: var(--faq-toggle-size) minmax(0, 1fr); }
+    &__question, summary[data-paired-question]::after { grid-area: 1 / 2; }
+    // Measure the paired heading in the same grid cell; answers stay in their own column.
+    summary[data-paired-question]::after { content: attr(data-paired-question); visibility: hidden; }
+  }
+  summary:focus-visible &__toggle { background: var(--ink-accent); color: white; }
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover &__toggle { background: var(--ink-accent); color: white; }
+  }
+  [open] &__toggle { background: var(--ink); border-color: var(--ink); color: white; }
+  [open] &__toggle::after { transform: rotate(0); }
+  @media (prefers-reduced-motion: no-preference) {
+    &__toggle, &__toggle::after { transition: color .18s, background-color .18s, transform .18s; }
+    @supports selector(::details-content) {
+      &__item::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        // Keep the content measurable until the closing transition finishes.
+        content-visibility: visible;
+        visibility: hidden;
+        opacity: 0;
+        transition: grid-template-rows $permit-collapse-duration ease-in-out,
+                    opacity $permit-collapse-duration ease-in-out, visibility $permit-collapse-duration;
+      }
+      &__item[open]::details-content {
+        transition-duration: $permit-expand-duration;
+        grid-template-rows: 1fr;
+        visibility: visible;
+        opacity: 1;
+      }
+      &__item > div { min-height: 0; overflow: hidden; }
+    }
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .permit-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
+}
+@media (max-width: 767px) {
+  .residency-hero {
+    .hero__slide--residence {
+      display: grid;
+      // The family's feet sit at 44% of the portrait. Keep the copy below that point.
+      grid-template-rows: 44fr 56fr;
+      padding-block: 0;
+      &:lang(ru) h1 { font-size: min(23px, 7.4cqi); line-height: 28px; }
+    }
+    .hero__photo img { object-position: center 44%; }
+    .hero__copy {
+      grid-row: 2;
+      align-self: start;
+      margin-block: clamp(24px, 4svh, 36px) max(24px, env(safe-area-inset-bottom));
+    }
+  }
+  .permit-overview {
+    grid-template-columns: 1fr; gap: 24px; padding-block: 42px;
+    h2 { white-space: normal; font-size: 30px; line-height: 35px; margin-bottom: 24px; }
+    img { aspect-ratio: 342 / 216; }
+  }
+  .permit-services__grid { grid-template-columns: 1fr; gap: 40px; }
+  .permit-services, .permit-expertise {
+    container-type: inline-size;
+    > h2 { font-size: min(32px, 10.1cqi); }
+  }
+  .permit-service {
+    > div { padding: 16px 0 0; }
+    h3 { font-size: 23px; line-height: 26px; }
+    p + p { margin-top: 12px; }
+  }
+  .france-outlook {
+    padding-block: 42px;
+    > h2 { white-space: normal; font-size: 26px; line-height: 36px; margin-bottom: 0; }
+    &__highlight { font-size: 17px; line-height: 25px; }
+  }
+  .permit-faq {
+    padding-block: 48px;
+    h2 { font-size: 35px; margin-bottom: 32px; }
+    &__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    &__column + &__column { border-top: var(--faq-divider); }
+    --faq-toggle-size: 44px;
+    &__item summary { padding: 16px 0; gap: 14px; font-size: 17px; line-height: 24px; }
+    &__item > div { line-height: 25px; }
+  }
+}

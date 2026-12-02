@@ -17,12 +17,12 @@
     <div class="footer__columns">
       <div>
         <h3>{{ t.footer.services }}</h3>
-        <ul>{% for item in site.directions %}<li><a href="{{ home }}#direction-{{ item.id }}">{{ t.common[item.id] }}</a></li>{% endfor %}</ul>
+        <ul>{% for item in site.directions %}<li><a href="{{ home }}{% if item.id == 'residency' %}residency/{% else %}#direction-{{ item.id }}{% endif %}">{{ t.common[item.id] }}</a></li>{% endfor %}</ul>
       </div>
       <div>
         <h3>{{ t.footer.company }}</h3>
         <ul>
-          <li><a href="{{ home }}#about">{{ t.common.about }}</a></li>
+          <li><a href="{{ home }}about/">{{ t.common.about }}</a></li>
           <li><a href="{{ home }}#blog">{{ t.common.blog }}</a></li>
         </ul>
       </div>

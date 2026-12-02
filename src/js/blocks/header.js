@@ -92,6 +92,13 @@ export function initHeader(header) {
     if (!compact.matches && !pinned && !current?.nextElementSibling.contains(document.activeElement)) select(null);
   });
   burger.addEventListener('click', () => setMobile(!header.classList.contains('is-open')));
+  nav.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
+    setMobile(false);
+    document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+  });
   languages.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link || !header.classList.contains('is-open') || event.button !== 0 ||
