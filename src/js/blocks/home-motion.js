@@ -12,6 +12,8 @@ export function initHomeMotion() {
     '.origin__story > *', '.registers__grid > li', '.founders__story > *', '.founders__card',
     '.family-story__card', '.approach__lead > *', '.approach__conversation > *',
     '.permit-overview :is(h2, p)', '.permit-service', '.france-outlook__highlight', '.permit-faq__item',
+    '.talent-nav a span', '.talent-overview__card > *',
+    '.talent-category > :is(h3, p)', '.talent-expertise__copy > *',
   ].join(', '));
 
   function reveal(element, order) {
@@ -23,7 +25,10 @@ export function initHomeMotion() {
     const orders = new Map();
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting || target.dataset.homeEntry !== 'waiting') continue;
-      const group = target.closest('section, footer, .directions, .permit-faq__column');
+      // Stagger matching rows across the three cards, even when several rows enter together.
+      const group = target.parentElement.matches('.talent-category')
+        ? target.className || target.tagName
+        : target.closest('section, nav, footer, .directions, .permit-faq__column');
       const order = orders.get(group) || 0;
       orders.set(group, order + 1);
       reveal(target, order);
@@ -55,8 +60,12 @@ export function initHomeMotion() {
   document.addEventListener('animationend', onAnimationEnd);
   document.addEventListener('animationcancel', onAnimationEnd);
   document.addEventListener('focusin', event => {
-    const target = event.target.closest('[data-home-entry]');
-    if (target) {
+    const targets = [
+      event.target.closest('[data-home-entry]'),
+      ...event.target.querySelectorAll('[data-home-entry]'),
+    ];
+    for (const target of targets) {
+      if (!target) continue;
       contentObserver.unobserve(target);
       finish(target);
     }

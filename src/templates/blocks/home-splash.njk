@@ -1,7 +1,8 @@
-{% set pages = ['home', 'about', 'residency', 'business', 'france', 'blog', 'contacts'] %}
-{% if pageKey not in pages %}{% set pages = [pageKey].concat(pages.slice(1)) %}{% endif %}
+{% set pages = collections.all | splashPages(lang) %}
+{% set above = 4 if pages.length >= 9 else 3 %}
+{% set below = 4 if pages.length >= 8 else 3 %}
 {% set activeIndex = pages.indexOf(pageKey) %}
-<div class="home-splash" data-home-splash aria-hidden="true" hidden>
+<div class="home-splash" data-home-splash style="--above: {{ above }}; --below: {{ below }}" aria-hidden="true" hidden>
   <div class="home-splash__content">
     <div class="home-splash__logo-line">
       <span class="home-splash__baseline"><img class="home-splash__logo" src="/icons/finaix-primary-fullcolour.svg" width="1002" height="540" alt=""></span>
@@ -9,7 +10,7 @@
     <div class="home-splash__drum">
       <div class="home-splash__track">
         {% for copy in range(2) %}
-          {% for i in range(-3, pages.length - 3) %}
+          {% for i in range(0 - above, pages.length - above) %}
             {% set key = pages[(activeIndex + i + pages.length) % pages.length] %}
             <div>{{ t.common[key] or t[key].title }}</div>
           {% endfor %}

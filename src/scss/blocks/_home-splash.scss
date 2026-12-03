@@ -1,9 +1,14 @@
 .home-splash-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-behavior: auto;
   touch-action: pinch-zoom;
+  // Match the reserved scrollbar gutter to the splash without shifting the page.
+  background: var(--surface);
 }
 
 .home-splash {
-  --row: min(62px, 13svh);
+  --row: min(62px, 10.5svh);
   --axis: 48.02%;
   position: fixed;
   inset: 0;
@@ -12,7 +17,7 @@
   touch-action: pinch-zoom;
   background: var(--surface);
   color: #000;
-  font-size: min(52px, 10svh);
+  font-size: min(52px, 8.5svh);
   font-weight: 400;
 
   &__content { position: absolute; inset: 0; }
@@ -38,9 +43,8 @@
     position: absolute;
     left: var(--axis);
     right: 0;
-    top: 50%;
-    height: calc(7 * var(--row));
-    transform: translateY(-50%);
+    top: calc(50% - (var(--above) + .5) * var(--row));
+    height: calc((var(--above) + 1 + var(--below)) * var(--row));
     overflow: hidden;
 
     &::before, &::after {
@@ -48,12 +52,11 @@
       position: absolute;
       z-index: 1;
       inset-inline: 0;
-      height: calc(3 * var(--row));
       background: var(--surface);
       opacity: .8;
     }
-    &::before { top: 0; }
-    &::after { bottom: 0; }
+    &::before { top: 0; height: calc(var(--above) * var(--row)); }
+    &::after { bottom: 0; height: calc(var(--below) * var(--row)); }
   }
 
   &__track {
@@ -63,8 +66,8 @@
   }
 
   @media (max-width: 1023px) {
-    --row: min(31px, 13svh);
-    font-size: min(26px, 10svh);
+    --row: min(31px, 10.5svh);
+    font-size: min(26px, 8.5svh, 7.4vw);
     &__logo-line { width: 134px; }
   }
   @media (max-width: 600px) {

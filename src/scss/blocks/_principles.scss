@@ -33,7 +33,6 @@
 
     p:last-child {
       --callout-inset: clamp(16px, 1.25vw, 24px);
-      margin-inline-start: calc(0px - var(--callout-inset));
       padding: clamp(12px, .834vw, 16px) var(--callout-inset);
       background: var(--ink-accent);
       color: var(--surface);

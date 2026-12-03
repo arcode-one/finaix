@@ -34,6 +34,10 @@
                     <ul>
                       {% for link in group.items %}
                       {% set destination = root + link[1] %}
+                      {% if link[1].startsWith('residency/talent/#') %}
+                        {% set servicePath = destination.replace('#', '') + '/' %}
+                        {% if servicePath | hasPage(collections.all) %}{% set destination = servicePath %}{% endif %}
+                      {% endif %}
                       {% set parts = link[1].split('/') %}
                       {% if item.id == 'residency' and parts[1] in site.permitServices and not (destination.split('#')[0] | hasPage(collections.all)) %}
                         {% set destination = root + 'residency/#' + parts[1] %}

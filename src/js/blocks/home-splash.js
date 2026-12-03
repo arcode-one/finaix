@@ -30,6 +30,20 @@ export function playHomeSplash(splash, revealPage) {
     revealPage();
   }
 
+  function fadeOut() {
+    // Restore the scrollbar before the page shows through the fading overlay.
+    const root = document.documentElement;
+    const top = window.scrollY;
+    root.classList.remove('home-splash-open');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY !== top) window.scrollTo({ top, behavior: 'instant' });
+    }, { passive: true, signal: inputLock.signal });
+    reveal();
+    splash.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: fade, easing: 'ease', fill: 'both',
+    });
+  }
+
   function finish() {
     clearTimeout(revealTimer);
     clearTimeout(endTimer);
@@ -46,7 +60,7 @@ export function playHomeSplash(splash, revealPage) {
   document.documentElement.classList.add('home-splash-open');
   document.body.inert = true;
 
-  // Keep the native scrollbar painted while the splash owns page input.
+  // Also block custom wheel scrolling and keyboard navigation until the fade ends.
   window.addEventListener('wheel', event => {
     if (!event.ctrlKey && !event.metaKey) event.preventDefault();
   }, { capture: true, passive: false, signal: inputLock.signal });
@@ -65,12 +79,8 @@ export function playHomeSplash(splash, revealPage) {
     [{ transform: 'translateY(0)' }, { transform: 'translateY(-50%)' }],
     { delay: appearance, duration: turn, iterations: turns, easing: 'linear', fill: 'both' },
   );
-  splash.animate([{ opacity: 1 }, { opacity: 0 }], {
-    delay: fadeAt, duration: fade, easing: 'ease', fill: 'both',
-  });
-
   // Unlock independently of animation events, including in background tabs.
-  const revealTimer = setTimeout(reveal, fadeAt);
+  const revealTimer = setTimeout(fadeOut, fadeAt);
   const endTimer = setTimeout(finish, fadeAt + fade);
   reduced.addEventListener('change', finish);
   window.addEventListener('pagehide', finish);

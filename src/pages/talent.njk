@@ -1,0 +1,89 @@
+---
+pageKey: talent
+routes:
+  ru: /ru/residency/talent/
+pagination:
+  filter: [en]
+---
+{% from "blocks/interior-copy.njk" import paragraphs %}
+{% set talent = t.talent %}
+{% set hero = talent.hero %}
+<section class="hero talent-hero">
+  <div class="hero__slide is-active">
+    <picture class="hero__photo">
+      <source media="(max-width: 767px), (orientation: portrait)" srcset="/images/talent/hero-mobile.webp">
+      <img src="/images/talent/hero.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="hero__copy">
+      <h1>{{ hero.heading }}</h1>
+      <p class="hero__subtitle">{{ hero.subtitle }}</p>
+      <p class="hero__description">{{ hero.description }}</p>
+      <div class="talent-hero__actions">
+        <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ hero.contact }}</span></a>
+        <a class="fx-button" href="{{ site.whatsapp }}?text={{ (hero.presentation + ' «' + talent.title + '»') | urlencode }}"><span>{{ hero.presentation }}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="talent-nav" aria-label="{{ talent.title }}">
+  {% for id, label in talent.navigation %}
+  <a href="#{{ id }}"><span>{{ label }}</span></a>
+  {% endfor %}
+</nav>
+
+{% macro photo(name) %}
+  <div class="talent-photo" data-entry-photo data-parallax>
+    <img src="/images/talent/{{ name }}.webp"
+      srcset="/images/talent/{{ name }}-small.webp 780w, /images/talent/{{ name }}.webp {{ 1448 if name == 'overview' else 1254 }}w"
+      sizes="(max-width: 767px) 100vw, 50vw" alt="" loading="lazy" decoding="async">
+  </div>
+{% endmacro %}
+
+<section class="interior-section talent-overview" id="overview">
+  {{ photo('overview') }}
+  <div class="talent-overview__card">
+    <h2>{{ talent.overview.heading }}</h2>
+    {{ paragraphs(talent.overview.paragraphs) }}
+  </div>
+</section>
+
+<section class="interior-section talent-categories" id="categories">
+  <h2>{{ talent.categories.heading }}</h2>
+  <div class="talent-categories__grid">
+    {% for item in talent.categories.items %}
+    {% set servicePath = routes[lang] + item.id + '/' %}
+    <article class="talent-category" id="{{ item.id }}" tabindex="-1">
+      <div class="talent-category__media" data-entry-photo>
+        <div class="talent-category__photo" data-parallax>
+          <img src="/images/talent/{{ item.id }}.webp" width="292" height="292" alt="" loading="lazy">
+        </div>
+        <img src="/images/talent/{{ item.id }}.svg" width="292" height="292" alt="" loading="lazy">
+      </div>
+      <h3>
+        {% if servicePath | hasPage(collections.all) %}
+        <a href="{{ servicePath }}">{{ item.heading }}</a>
+        {% else %}
+        {{ item.heading }}
+        {% endif %}
+      </h3>
+      <p class="talent-category__subtitle" lang="fr">{{ item.subtitle }}</p>
+      <p>{{ item.description }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="interior-section talent-expertise">
+  {{ photo('expertise') }}
+  <div class="talent-expertise__copy">
+    <h2>{{ talent.expertise.heading }}</h2>
+    {{ paragraphs(talent.expertise.paragraphs) }}
+  </div>
+</section>
+
+{% include "blocks/consultations.njk" %}
+{% set blogTopics = t.residency.topics %}
+{% include "blocks/blog-preview.njk" %}
+{% set faq = talent.faq %}
+{% include "blocks/permit-faq.njk" %}

@@ -6,7 +6,9 @@
   {% include "blocks/font-preloads.njk" %}
   <title>{{ t[pageKey].title }} | FinAix</title>
   {% for language in languages %}
+  {% if routes[language] %}
   <link rel="alternate" hreflang="{{ language }}" href="{{ routes[language] }}">
+  {% endif %}
   {% endfor %}
   <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
   <link rel="stylesheet" href="/css/index.css">

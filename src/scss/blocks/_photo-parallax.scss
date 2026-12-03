@@ -24,6 +24,6 @@
     transition: scale .4s cubic-bezier(.23, 1, .32, 1), translate .16s ease-out;
   }
   @media (hover: hover) and (pointer: fine) {
-    [data-parallax]:hover, .directions__card:hover { --photo-scale: 1.145; }
+    [data-parallax]:hover, .directions__card:hover, .talent-category:hover { --photo-scale: 1.145; }
   }
 }

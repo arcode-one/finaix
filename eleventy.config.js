@@ -5,6 +5,17 @@ import { EleventyHtmlBasePlugin } from '@11ty/eleventy';
 export default function (config) {
   config.addPlugin(EleventyHtmlBasePlugin);
   config.addFilter('hasPage', (path, pages) => pages.some(page => page.url === path));
+  config.addFilter('splashPages', (pages, lang) => {
+    const sections = ['home', 'about', 'residency', 'business', 'france', 'blog', 'contacts'];
+    const extra = pages
+      .filter(page => page.data.lang === lang && page.data.pageKey)
+      .sort((a, b) => a.url.localeCompare(b.url))
+      .map(page => page.data.pageKey)
+      .filter(key => !sections.includes(key));
+    // Keep the planned sections and include new localized pages in the same rotation.
+    sections.splice(3, 0, ...new Set(extra));
+    return sections;
+  });
   config.setNunjucksEnvironmentOptions({ autoescape: true, throwOnUndefined: true });
   config.addWatchTarget('src/scss/');
 

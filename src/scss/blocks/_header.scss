@@ -47,7 +47,8 @@
   &__contact { align-self: center; font-size: 14px; min-height: 44px; min-width: clamp(125px, 8.34vw, 160px); }
   @media (min-width: 1100px) {
     &__logo { margin-inline-start: var(--content-inset); }
-    .site-nav { margin-inline-end: clamp(84px, 5.83333vw, 112px); }
+    // Move 50px of the space before the CTA into the five menu gaps.
+    .site-nav { margin-inline-end: clamp(34px, calc(5.83333vw - 50px), 62px); }
     &__contact {
       flex: none;
       padding-inline: 36px 15px;
@@ -81,7 +82,7 @@
       &:hover { color: var(--nav-highlight); }
     }
   }
-  &__list { display: flex; gap: 18px; }
+  &__list { display: flex; gap: 28px; }
   &__item { display: flex; }
   &__link, &__trigger {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
