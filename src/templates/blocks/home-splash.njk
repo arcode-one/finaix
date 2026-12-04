@@ -1,8 +1,9 @@
-{% set pages = collections.all | splashPages(lang) %}
-{% set above = 4 if pages.length >= 9 else 3 %}
-{% set below = 4 if pages.length >= 8 else 3 %}
-{% set activeIndex = pages.indexOf(pageKey) %}
-<div class="home-splash" data-home-splash style="--above: {{ above }}; --below: {{ below }}" aria-hidden="true" hidden>
+{% set words = t.common.splashWords %}
+{% set items = words or (collections.all | splashPages(lang)) %}
+{% set above = 4 if items.length >= 9 else 3 %}
+{% set below = 4 if items.length >= 8 else 3 %}
+{% set activeIndex = 0 if words else items.indexOf(pageKey) %}
+<div class="home-splash{% if words %} home-splash--words{% endif %}" data-home-splash style="--above: {{ above }}; --below: {{ below }}" aria-hidden="true" hidden>
   <div class="home-splash__content">
     <div class="home-splash__logo-line">
       <span class="home-splash__baseline"><img class="home-splash__logo" src="/icons/finaix-primary-fullcolour.svg" width="1002" height="540" alt=""></span>
@@ -10,9 +11,9 @@
     <div class="home-splash__drum">
       <div class="home-splash__track">
         {% for copy in range(2) %}
-          {% for i in range(0 - above, pages.length - above) %}
-            {% set key = pages[(activeIndex + i + pages.length) % pages.length] %}
-            <div>{{ t.common[key] or t[key].title }}</div>
+          {% for i in range(0 - above, items.length - above) %}
+            {% set item = items[(activeIndex + i + items.length) % items.length] %}
+            <div>{{ item if words else (t.common[item] or t[item].title) }}</div>
           {% endfor %}
         {% endfor %}
       </div>

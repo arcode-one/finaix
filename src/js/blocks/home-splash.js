@@ -15,11 +15,11 @@ export function playHomeSplash(splash, revealPage) {
   }
 
   const appearance = 1000;
-  const turn = 800;
-  const turns = 2;
+  const words = splash.classList.contains('home-splash--words');
+  const rotation = 1600;
   const hold = 500;
   const fade = 500;
-  const fadeAt = appearance + turn * turns + hold;
+  const fadeAt = appearance + rotation + hold;
   const wasInert = document.body.inert;
   const inputLock = new AbortController();
   let revealed = false;
@@ -74,10 +74,14 @@ export function playHomeSplash(splash, revealPage) {
     [{ opacity: 0 }, { opacity: 1 }],
     { duration: appearance, easing: 'ease', fill: 'both' },
   );
-  // Two identical sequences make the reset between revolutions invisible.
+  // Moving exactly one copy returns the first phrase to the centre.
+  const turns = words ? 1 : 2;
   splash.querySelector('.home-splash__track').animate(
     [{ transform: 'translateY(0)' }, { transform: 'translateY(-50%)' }],
-    { delay: appearance, duration: turn, iterations: turns, easing: 'linear', fill: 'both' },
+    {
+      delay: appearance, duration: rotation / turns, iterations: turns,
+      easing: words ? 'ease-in-out' : 'linear', fill: 'both',
+    },
   );
   // Unlock independently of animation events, including in background tabs.
   const revealTimer = setTimeout(fadeOut, fadeAt);

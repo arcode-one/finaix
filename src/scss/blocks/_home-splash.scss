@@ -74,5 +74,19 @@
     --axis: 43.08%;
     &__logo-line { right: calc(100% - var(--axis) + 10px); width: min(34.36vw, 134px); }
   }
+  &--words {
+    // Centre the logo and the longest phrase together, keeping the text axis fixed.
+    --logo-width: min(240px, 34.36vw);
+    --gap: clamp(10px, 1.4vw, 20px);
+    --axis: calc(50% + (var(--logo-width) + var(--gap) - 12.25em) / 2);
+    --row: min(clamp(26px, 2.8vw + 20px, 62px), 10.5svh);
+    font-size: min(52px, 4.36vw, 8.5svh);
+
+    .home-splash__logo-line {
+      width: var(--logo-width);
+      right: calc(100% - var(--axis) + var(--gap));
+    }
+  }
+
   @media print { display: none; }
 }
