@@ -20,3 +20,9 @@ h1 {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
+
+// Fragment navigation focuses the destination for scrolling and Tab order.
+// Keep the focus ring on interactive controls inside it.
+main :is(article, section, div)[tabindex="-1"]:target:focus {
+  outline: none;
+}

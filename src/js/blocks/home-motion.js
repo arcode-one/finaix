@@ -14,6 +14,8 @@ export function initHomeMotion() {
     '.permit-overview :is(h2, p)', '.permit-service', '.france-outlook__highlight', '.permit-faq__item',
     '.talent-nav a span', '.talent-overview__card > *',
     '.talent-category > :is(h3, p)', '.talent-expertise__copy > *',
+    '.visitor-overview__copy p', '.visitor-program__facts', '.visitor-conditions tr',
+    '.visitor-conditions__note',
   ].join(', '));
 
   function reveal(element, order) {

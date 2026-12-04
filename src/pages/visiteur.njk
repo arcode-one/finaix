@@ -1,0 +1,108 @@
+---
+pageKey: visiteur
+routes:
+  ru: /ru/residency/visiteur/
+pagination:
+  filter: [en]
+---
+{% from "blocks/interior-copy.njk" import paragraphs %}
+{% set visitor = t.visiteur %}
+{% set hero = visitor.hero %}
+<section class="hero visitor-hero">
+  <div class="hero__slide is-active">
+    <picture class="hero__photo">
+      <source media="(max-width: 767px), (orientation: portrait)" srcset="/images/visiteur/hero-mobile.webp">
+      <img src="/images/visiteur/hero.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="hero__copy">
+      <h1>{{ hero.heading }}</h1>
+      <p class="hero__subtitle">{{ hero.subtitle }}</p>
+      <p class="hero__description">{{ hero.description }}</p>
+      <div class="visitor-hero__actions">
+        <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ hero.question }}</span></a>
+        <a class="fx-button" href="{{ site.whatsapp }}?text={{ (hero.presentation + ' «' + visitor.title + '»') | urlencode }}"><span>{{ hero.presentation }}</span></a>
+        <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ hero.contact }}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="talent-nav visitor-nav" aria-label="{{ visitor.title }}">
+  {% for id, label in visitor.navigation %}
+  <a href="#{{ id }}"><span>{{ label }}</span></a>
+  {% endfor %}
+</nav>
+
+<section class="interior-section visitor-overview" id="overview">
+  <h2>{{ visitor.overview.heading }}</h2>
+  <div class="visitor-program">
+    <div class="visitor-program__photo" data-entry-photo data-parallax>
+      <img src="/images/visiteur/overview.webp" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="visitor-program__facts">
+      <h3>{{ visitor.overview.name }}</h3>
+      <ul class="visitor-list" role="list">{% for feature in visitor.overview.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  <div class="visitor-overview__copy">
+    {{ paragraphs(visitor.overview.paragraphs) }}
+    <p class="visitor-overview__highlight">{{ visitor.overview.highlight }}</p>
+  </div>
+</section>
+
+<section class="interior-section visitor-conditions" id="conditions">
+  <h2 id="conditions-heading">{{ visitor.conditions.heading }}</h2>
+  <div class="visitor-conditions__grid">
+    <table aria-labelledby="conditions-heading">
+      <thead><tr>{% for label in visitor.conditions.labels %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in visitor.conditions.rows %}
+        <tr>
+          <th scope="row">{{ row[0] }}</th>
+          <td><span class="visitor-conditions__label" aria-hidden="true">{{ visitor.conditions.labels[1] }}</span>{{ row[1] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <aside>
+      <div class="visitor-conditions__photo" data-entry-photo data-parallax>
+        <img src="/images/visiteur/conditions.webp" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="visitor-conditions__note">{{ paragraphs(visitor.conditions.note) }}</div>
+    </aside>
+  </div>
+</section>
+
+<div class="visitor-ticker">
+  <input type="checkbox" id="pause-ticker" aria-label="Приостановить бегущую строку">
+  <label for="pause-ticker" title="Приостановить или продолжить">
+    {% for copy in range(2) %}
+    <span class="visitor-ticker__group"{% if copy %} aria-hidden="true"{% endif %}>
+      {% for i in range(3) %}<span{% if i %} aria-hidden="true"{% endif %}>{{ visitor.ticker }}</span>{% endfor %}
+    </span>
+    {% endfor %}
+  </label>
+</div>
+
+<section class="interior-section visitor-steps" id="steps">
+  <h2>{{ visitor.steps.heading }}</h2>
+  <div class="permit-faq visitor-steps__list">
+    {% for step in visitor.steps.items %}
+    <details class="permit-faq__item" name="visitor-steps"{% if loop.first %} open{% endif %}>
+      <summary><span class="permit-faq__toggle" aria-hidden="true"></span><span>{{ step.title }}</span></summary>
+      <div>
+        {% if step.lead %}<p>{{ step.lead }}</p>{% endif %}
+        <ul class="visitor-list" role="list">{% for item in step.items %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+{% set presentationDescription = visitor.presentationDescription %}
+{% include "blocks/consultations.njk" %}
+{% set blogTopics = visitor.topics %}
+{% set blogPhoto = '/images/visiteur/blog.webp' %}
+{% include "blocks/blog-preview.njk" %}
+{% set faq = visitor.faq %}
+{% include "blocks/permit-faq.njk" %}
