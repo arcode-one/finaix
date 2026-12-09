@@ -9,7 +9,7 @@
 
   h2, h3, p, ul { margin: 0; }
   h2, h3 { font-weight: 500; }
-  h2 { grid-area: title; font-size: clamp(36px, 3.125vw, 60px); line-height: 1.1333; }
+  h2 { grid-area: title; }
   h3 { font-size: clamp(22px, 1.823vw, 35px); line-height: 1.2; }
 
   > .fx-button { grid-area: action; place-self: start; }
@@ -97,7 +97,7 @@
     grid-template-areas: "title" "action" "cards";
     row-gap: 20px;
     padding-block: 52px;
-    h2 { font-size: 30px; line-height: 36px; }
+
     h3 { font-size: 21px; line-height: 27px; }
     > .fx-button {
       min-height: 46px;

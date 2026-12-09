@@ -28,7 +28,12 @@ routes:
   <h2>{{ about.registers.heading }}</h2>
   <ul class="registers__grid">
     {% for resource in site.registries %}
-    <li><a href="{{ resource.url }}"><strong>{{ about.registers.names[loop.index0] }}</strong><span>{{ resource.domain }}</span></a></li>
+    <li>
+      <a href="{{ resource.url }}">
+        <strong>{{ about.registers.names[loop.index0] }}</strong>
+        <span>{{ resource.domain }}</span>
+      </a>
+    </li>
     {% endfor %}
   </ul>
 </section>
@@ -47,7 +52,7 @@ routes:
       </picture>
       <div>
         <h3>{{ about.team.names[loop.index0] }}</h3>
-        <a href="{{ person.linkedin }}" aria-label="LinkedIn · {{ about.team.names[loop.index0] }}">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="{{ person.linkedin }}" aria-label="LinkedIn · {{ about.team.names[loop.index0] }}">LinkedIn</a>
       </div>
     </article>
     {% endfor %}

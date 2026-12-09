@@ -1,7 +1,7 @@
 .strengths {
   background: var(--surface-tint);
   h2, h3, p { margin: 0; }
-  h2 { max-width: 11em; font-size: clamp(36px, 4.33vw, 83px); font-weight: 500; line-height: 1.08; }
+  h2 { max-width: 11em; }
   h3 { font-size: clamp(26px, 2.24vw, 43px); font-weight: 500; line-height: 1.16; }
   p { margin-top: .9em; font-size: clamp(16px, 1.2vw, 23px); line-height: 1.48; }
   &__stage {
@@ -111,7 +111,7 @@
         padding-block-start: clamp(160px, 14.69vw, 282px);
         --heading-inset: calc(var(--content-inset) + min(.834vw, 16px));
       }
-      h2 { line-height: 1.0964; }
+
       .strengths__heading .fx-button {
         margin-top: clamp(24px, 2.14vw, 41px);
         min-height: 56px;
@@ -147,7 +147,7 @@
       .strengths__photo--handshake img { width: 145%; }
       .strengths__photo::after { background: linear-gradient(#23312ea3, #2e3b3807); }
       .strengths__heading { margin: 0 var(--content-inset); }
-      h2 { font-size: clamp(29px, 9.24vw, 36px); line-height: 1.139; }
+
       .strengths__heading .fx-button { display: none; }
       .strengths__panel {
         grid-row: 2; justify-self: stretch; width: auto; margin-inline: calc(var(--content-inset) + 6px);

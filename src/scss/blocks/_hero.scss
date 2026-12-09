@@ -165,7 +165,11 @@
         .hero__description { margin-top: 16px; white-space: pre-line; }
         .fx-button { margin-top: 26px; }
       }
-      &.hero__slide--paris h1 { width: min(calc(100% + 8px), 350px); }
+      &.hero__slide--paris {
+        h1 { width: min(calc(100% + 8px), 350px); font-size: clamp(22px, 7vw, 29px); line-height: 1.21; }
+        .hero__subtitle { font-size: clamp(18px, 5.75vw, 23px); line-height: 1.22; }
+      }
+      &.hero__slide--annecy h2 { font-size: clamp(23px, 7vw, 29px); line-height: 1.21; }
       &.hero__slide--residence h2 { font-size: min(23px, 7.4cqi); line-height: 28px; }
       &.hero__slide--annecy .hero__description { margin-top: 18px; }
     }

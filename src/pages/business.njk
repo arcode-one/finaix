@@ -1,0 +1,103 @@
+---
+pageKey: business
+routes:
+  ru: /ru/business/
+pagination:
+  filter: [en]
+---
+{% from "blocks/interior-copy.njk" import paragraphs %}
+{% set business = t.business %}
+<section class="hero business-hero">
+  <div class="hero__slide hero__slide--business is-active">
+    <picture class="hero__photo">
+      <source media="(max-width: 767px), (orientation: portrait)" srcset="/images/hero/business-mobile.webp">
+      <img src="/images/hero/business.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="hero__copy">
+      <h1>{{ business.hero.heading }}</h1>
+      <p class="hero__subtitle">{{ business.hero.subtitle }}</p>
+      <p class="hero__description">{{ business.hero.description }}</p>
+      <a class="fx-button" href="#footer"><span>{{ business.hero.cta }}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="interior-section business-story">
+  <div class="business-story__lead">
+    <h2>{{ business.story.heading }}</h2>
+    <div class="business-story__photo" data-entry-photo data-parallax>
+      <img src="/images/business/story-street.webp" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <div class="business-copy">
+    {{ paragraphs(business.story.paragraphs) }}
+    <p class="business-story__highlight">{{ business.story.highlight }}</p>
+  </div>
+</section>
+
+<section class="interior-section business-questions">
+  <div class="business-copy">
+    <h2>{{ business.questions.heading }}</h2>
+    <p>{{ business.questions.subtitle }}</p>
+  </div>
+  <div class="business-questions__list">
+    {% for item in business.questions.items %}
+    <details class="permit-faq__item" name="business-questions"{% if loop.first %} open{% endif %}>
+      <summary><span class="permit-faq__toggle" aria-hidden="true"></span><span>{{ item.question }}</span></summary>
+      <div>{{ paragraphs(item.answer) }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="interior-section business-services" id="services">
+  <h2>{{ business.services.heading }}</h2>
+  <div class="business-services__grid">
+    {% for item in business.services.items %}
+    {% set path = routes[lang] + item.id + '/' %}
+    <article class="business-card" id="{{ item.id }}" tabindex="-1">
+      <div class="business-card__media" data-entry-photo>
+        <div data-parallax><img src="/images/{{ item.photo }}.webp" alt="" loading="lazy" decoding="async"></div>
+        <img src="/images/business/{{ item.cover }}-ru.svg" alt="" loading="lazy">
+      </div>
+      <h3>{{ item.heading }}</h3>
+      <p class="business-card__subtitle">{{ item.subtitle }}</p>
+      <p>{{ item.description }}</p>
+      <a class="fx-button" href="{{ path if (path | hasPage(collections.all)) else '#' }}"><span>{{ item.cta }}</span></a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="interior-section business-expertise">
+  <div class="business-copy">
+    <h2>{{ business.expertise.heading }}</h2>
+    {{ paragraphs(business.expertise.paragraphs) }}
+  </div>
+  <div class="business-expertise__panel">
+    <p>{{ business.expertise.highlight }}</p>
+    <a class="fx-button" href="/ru/about/"><span>{{ business.expertise.cta }}</span></a>
+  </div>
+</section>
+
+{% set strengths = business.strengths %}
+{% include "blocks/strengths.njk" %}
+
+<section class="interior-section business-steps" id="steps">
+  <h2>{{ business.steps.heading }}</h2>
+  <div class="business-steps__photo" data-entry-photo data-parallax>
+    <img src="/images/business/consultation.webp" alt="" loading="lazy" decoding="async">
+  </div>
+  <ol role="list">
+    {% for step in business.steps.items %}
+    <li><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% include "blocks/consultations.njk" %}
+{% set blogIntro = business.blog %}
+{% set blogTopics = business.blog.topics %}
+{% include "blocks/blog-preview.njk" %}
+{% set faq = business.faq %}
+{% include "blocks/permit-faq.njk" %}

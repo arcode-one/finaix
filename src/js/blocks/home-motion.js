@@ -15,7 +15,11 @@ export function initHomeMotion() {
     '.talent-nav a span', '.talent-overview__card > *',
     '.talent-category > :is(h3, p)', '.talent-expertise__copy > *',
     '.visitor-overview__copy p', '.visitor-program__facts', '.visitor-conditions tr',
-    '.visitor-conditions__note',
+    '.visitor-conditions__note', '.visitor-steps__intro > *',
+    '.service-categories article', '.service-expertise__copy p',
+    '.france-story__copy > *', '.france-topic', '.france-journal__all', '.france-help > div > *',
+    '.business-story h2', '.business-copy > *', '.business-card > :is(h3, p, a)',
+    '.business-expertise__panel', '.business-steps li', '.blog-preview__content > p',
   ].join(', '));
 
   function reveal(element, order) {

@@ -1,0 +1,169 @@
+.france-hero {
+  user-select: text;
+  .hero__slide--annecy:lang(ru) {
+    --start: 29.17svh;
+    padding-bottom: 8svh;
+    .hero__copy { max-width: 852px; }
+    h1 { max-width: 13.27em; font-size: min(4vw, calc(52 * var(--unit))); }
+    .hero__subtitle { max-width: 14.8em; margin-top: 16px; }
+    .fx-button { min-width: 0; }
+  }
+}
+
+.france-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(50% - var(--gutter));
+  padding: 0;
+  background: var(--surface-tint);
+
+  &__copy {
+    padding: clamp(48px, 4.58vw, 88px) var(--gutter);
+    max-width: calc(900px + 2 * var(--gutter));
+    justify-self: end;
+  }
+  h2 { margin-bottom: clamp(24px, 1.67vw, 32px); }
+  p + p { margin-top: clamp(16px, 1.04vw, 20px); }
+  p + &__highlight {
+    margin-top: clamp(20px, 1.46vw, 28px);
+    padding: clamp(14px, 1.04vw, 20px) clamp(16px, 1.46vw, 28px);
+    background: var(--ink-accent);
+    color: white;
+    font-weight: 500;
+  }
+}
+
+.france-journal {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(32px, 2.6vw, 50px);
+  padding-block: clamp(48px, 4.8vw, 92px);
+  > h2 { margin: 0; }
+  &__all { grid-area: 1 / 2; align-self: center; }
+  &__group {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 860fr 892fr;
+    gap: clamp(28px, 2.5vw, 48px);
+    + .france-journal__group {
+      margin-top: .75em;
+      grid-template-columns: 892fr 860fr;
+      .france-topic--featured { order: 1; }
+    }
+  }
+  &__list { display: grid; gap: clamp(26px, 1.875vw, 36px); }
+
+  // Keep the suitcase at the bottom of the first cover in view during parallax.
+  @media (prefers-reduced-motion: no-preference) {
+    &__group:first-of-type .france-topic--featured img {
+      transform-origin: bottom;
+      translate: 0 max(-2.7%, var(--photo-offset, 0%));
+    }
+  }
+}
+
+.france-topic {
+  display: grid;
+  grid-template-columns: 28.5% minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(12px, .73vw, 14px) clamp(18px, 1.88vw, 36px);
+  font-size: clamp(16px, 1.042vw, 20px);
+  line-height: 1.45;
+  &__photo { grid-row: 1 / 4; }
+  h3 { font-size: clamp(20px, 1.51vw, 29px); line-height: 1.24; text-wrap: pretty; }
+  .fx-button {
+    --fill: var(--surface-tint);
+    --label: var(--ink);
+    --hover-fill: var(--ink-accent);
+    --hover-ink: white;
+    justify-self: start;
+    min-height: 40px;
+    padding: 8px 16px 8px 34px;
+    border: 0;
+    font-size: 15px;
+    &::before, &::after { left: 21px; width: 10px; height: 10px; }
+  }
+  &--featured {
+    --pad: clamp(22px, 1.98vw, 38px);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 var(--pad) var(--pad);
+    background: var(--ink);
+    color: white;
+    font-size: clamp(17px, 1.198vw, 23px);
+    line-height: 1.48;
+    .france-topic__photo {
+      flex: 1 0 auto;
+      min-height: clamp(280px, 22vw, 440px);
+      margin: 0 calc(-1 * var(--pad)) var(--pad);
+    }
+    img { object-position: center bottom; }
+    h3 { font-size: clamp(25px, 2.083vw, 40px); line-height: 1.2; text-wrap: balance; }
+    p { margin-block: 18px 28px; }
+    .fx-button { --fill: var(--sand); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { --photo-scale: 1.145; }
+  }
+}
+
+.france-help {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  background: var(--surface);
+  > h2 { margin: 0; max-width: 17em; align-self: start; }
+  > div { max-width: 858px; }
+  .fx-button { margin-top: clamp(20px, 1.46vw, 28px); }
+}
+
+@media (max-width: 1199px) {
+  .france-journal__group, .france-journal__group + .france-journal__group {
+    grid-template-columns: minmax(0, 1fr);
+    .france-topic--featured { order: 0; }
+  }
+  .france-topic--featured .france-topic__photo { aspect-ratio: 2; }
+}
+
+@media (max-width: 767px) {
+  .france-hero .hero__slide--annecy:lang(ru) {
+    padding-block: 112px max(36px, 9.5svh);
+    justify-content: flex-end;
+    h1 { font-size: clamp(24px, 7.44vw, 29px); line-height: 1.21; }
+    .hero__copy .hero__subtitle { margin-top: 16px; }
+    .hero__copy .hero__description { margin-top: 18px; }
+  }
+  .france-story {
+    grid-template-columns: 1fr;
+    &__photo { order: -1; aspect-ratio: 390 / 282; }
+    &__copy { padding-block: 44px 48px; }
+  }
+  .france-journal {
+    grid-template-columns: minmax(0, 1fr);
+    &__all { grid-area: auto; justify-self: start; }
+    &__list, &__group { gap: 32px; }
+  }
+  .france-topic {
+    grid-template-columns: min(29.24%, 136px) minmax(0, 1fr);
+    gap: 16px 18px;
+    line-height: 1.5;
+    &__photo { grid-row: auto; aspect-ratio: 1; }
+    h3 { align-self: center; font-size: clamp(18px, 5.38vw, 21px); text-wrap: balance; }
+    p, .fx-button { grid-column: 1 / -1; }
+    .fx-button { min-height: 44px; }
+    &--featured {
+      gap: 0;
+      font-size: 16px;
+      .france-topic__photo { min-height: 0; aspect-ratio: 342 / 260; }
+      h3 { align-self: start; font-size: 25px; }
+      p { margin-bottom: 22px; }
+    }
+  }
+  .france-help {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 48px;
+    > h2 { letter-spacing: -.025em; }
+  }
+}

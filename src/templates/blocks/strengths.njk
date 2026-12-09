@@ -1,9 +1,10 @@
 {% set photos = ['01-paris-study-rooftops', '02-village-bakery', '03-courtyard-roundtable', '04-handshake-walnut'] %}
+{% set strengths = strengths or t.strengths %}
 <section class="strengths" id="strengths" aria-labelledby="strengths-heading">
   <div class="strengths__stage">
     <div class="strengths__heading">
-      <h2 id="strengths-heading">{{ t.strengths.title }}</h2>
-      <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.strengths.contact }}</span></a>
+      <h2 id="strengths-heading">{{ strengths.title }}</h2>
+      <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ strengths.contact }}</span></a>
     </div>
     <div class="strengths__photos">
       {% for photo in photos %}
@@ -15,16 +16,16 @@
     </div>
     <div class="strengths__panel">
       <div class="strengths__copies">
-        {% for item in t.strengths.items %}
+        {% for item in strengths.items %}
         <article class="strengths__copy" id="strength-{{ loop.index }}" style="--slide: {{ loop.index0 }}">
           <h3>{{ item.title }}</h3>
           <p>{{ item.text }}</p>
         </article>
         {% endfor %}
       </div>
-      <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.strengths.contact }}</span></a>
+      <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ strengths.contact }}</span></a>
       <div class="strengths__steps">
-        {% for item in t.strengths.items %}
+        {% for item in strengths.items %}
         <button type="button" data-step="{{ loop.index0 }}" aria-label="{{ item.title }}" aria-controls="strength-{{ loop.index }}"><span class="strengths__progress" aria-hidden="true"></span></button>
         {% endfor %}
       </div>

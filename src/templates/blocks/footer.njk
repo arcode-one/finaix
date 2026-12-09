@@ -17,7 +17,12 @@
     <div class="footer__columns">
       <div>
         <h3>{{ t.footer.services }}</h3>
-        <ul>{% for item in site.directions %}<li><a href="{{ home }}{% if item.id == 'residency' %}residency/{% else %}#direction-{{ item.id }}{% endif %}">{{ t.common[item.id] }}</a></li>{% endfor %}</ul>
+        <ul>
+          {% for item in site.directions %}
+          {% set path = home + item.path %}
+          <li><a href="{{ path if (path | hasPage(collections.all)) else home + '#direction-' + item.id }}">{{ t.common[item.id] }}</a></li>
+          {% endfor %}
+        </ul>
       </div>
       <div>
         <h3>{{ t.footer.company }}</h3>

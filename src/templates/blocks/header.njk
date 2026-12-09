@@ -15,10 +15,7 @@
             <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="menu-{{ item.id }}"><span>{{ t.common[item.id] }}</span></button>
             <div class="site-nav__panel" id="menu-{{ item.id }}" inert>
               <div class="site-nav__clip">
-                <div class="site-nav__intro">
-                  <h2>{{ t.common[item.id + 'Title'] }}</h2>
-                  <a href="{{ root }}{{ item.path }}"><span>{{ t.common.overview }}</span></a>
-                </div>
+                <h2 class="site-nav__intro">{{ t.common[item.id + 'Title'] }}</h2>
                 <div class="site-nav__columns">
                   {% for group in groups %}
                   <div>
@@ -39,6 +36,9 @@
                         {% if servicePath | hasPage(collections.all) %}{% set destination = servicePath %}{% endif %}
                       {% endif %}
                       {% set parts = link[1].split('/') %}
+                      {% if item.id == 'business' and ((root + item.path) | hasPage(collections.all)) and not (destination | hasPage(collections.all)) %}
+                        {% set destination = root + item.path + '#' + parts[1] %}
+                      {% endif %}
                       {% if item.id == 'residency' and parts[1] in site.permitServices and not (destination.split('#')[0] | hasPage(collections.all)) %}
                         {% set destination = root + 'residency/#' + parts[1] %}
                       {% endif %}
@@ -51,7 +51,11 @@
               </div>
             </div>
             {% else %}
-            <a class="site-nav__link" href="{{ root }}{{ item.path }}"><span>{{ t.common[item.id] }}</span></a>
+            {% set destination = root + item.path %}
+            {% if item.id == 'blog' and not (destination | hasPage(collections.all)) %}
+              {% set destination = root + '#blog' %}
+            {% endif %}
+            <a class="site-nav__link" href="{{ destination }}"><span>{{ t.common[item.id] }}</span></a>
             {% endif %}
           </li>
           {% endfor %}

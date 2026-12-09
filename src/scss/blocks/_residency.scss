@@ -10,9 +10,15 @@ $permit-collapse-duration: 500ms;
   gap: clamp(32px, 4.48vw, 86px); align-items: start;
   padding-block: clamp(42px, 3.54vw, 68px);
   background: var(--surface);
-  h2 {
-    margin-bottom: clamp(24px, 1.77vw, 34px);
-    font-size: clamp(30px, 2.292vw, 44px); line-height: 1.18; white-space: pre-line;
+  h2 { margin-bottom: clamp(24px, 1.77vw, 34px); white-space: normal; }
+  @media (min-width: 1440px) {
+    h2:lang(ru) { white-space: pre-line; }
+  }
+  @media (max-width: 959px) {
+    h2:lang(en) { letter-spacing: -.035em; }
+  }
+  @media (min-width: 768px) and (max-width: 959px) {
+    &:lang(en) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   }
   p + p { margin-top: clamp(14px, .89vw, 17px); }
   img { display: block; width: 100%; height: auto; aspect-ratio: 670 / 690; object-fit: cover; }
@@ -54,7 +60,7 @@ $permit-collapse-duration: 500ms;
   padding-block: clamp(42px, 4.063vw, 78px);
   > h2 {
     margin-bottom: 0; padding-bottom: clamp(24px, 1.98vw, 38px);
-    white-space: pre-line; border-bottom: 1px solid #aabcb6;
+     border-bottom: 1px solid #aabcb6;
   }
   .interior-columns { padding-block: clamp(24px, 1.98vw, 38px); }
   &__highlight {
@@ -69,7 +75,7 @@ $permit-collapse-duration: 500ms;
   --faq-toggle-size: clamp(38px, 2.5vw, 48px);
   --faq-divider: 1px solid #b9c9c4;
   padding-block: clamp(48px, 4.17vw, 80px); background: var(--surface);
-  h2 { font-size: clamp(35px, 3.854vw, 74px); line-height: 1.11; margin-bottom: clamp(32px, 2.5vw, 48px); }
+  h2 { margin-bottom: clamp(32px, 2.5vw, 48px); }
   &__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: clamp(20px, 2.08vw, 40px); }
   &__item + &__item { border-top: var(--faq-divider); }
   &__item {
@@ -144,14 +150,11 @@ $permit-collapse-duration: 500ms;
   }
   .permit-overview {
     grid-template-columns: 1fr; gap: 24px; padding-block: 42px;
-    h2 { white-space: normal; font-size: 30px; line-height: 35px; margin-bottom: 24px; }
+    h2 { margin-bottom: 24px; }
     img { aspect-ratio: 342 / 216; }
   }
   .permit-services__grid { grid-template-columns: 1fr; gap: 40px; }
-  .permit-services, .permit-expertise {
-    container-type: inline-size;
-    > h2 { font-size: min(32px, 10.1cqi); }
-  }
+  .permit-expertise > h2 { letter-spacing: -.015em; }
   .permit-service {
     > div { padding: 16px 0 0; }
     h3 { font-size: 23px; line-height: 26px; }
@@ -159,12 +162,12 @@ $permit-collapse-duration: 500ms;
   }
   .france-outlook {
     padding-block: 42px;
-    > h2 { white-space: normal; font-size: 26px; line-height: 36px; margin-bottom: 0; }
+    > h2 { margin-bottom: 0; }
     &__highlight { font-size: 17px; line-height: 25px; }
   }
   .permit-faq {
     padding-block: 48px;
-    h2 { font-size: 35px; margin-bottom: 32px; }
+    h2 { margin-bottom: 32px; }
     &__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
     &__column + &__column { border-top: var(--faq-divider); }
     --faq-toggle-size: 44px;

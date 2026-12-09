@@ -1,0 +1,70 @@
+---
+pageKey: france
+routes:
+  ru: /ru/france/
+pagination:
+  filter: [en]
+---
+{% from "blocks/interior-copy.njk" import paragraphs %}
+{% set france = t.france %}
+{% set journal = france.journal %}
+{% set blogPath = '/ru/blog/' %}
+{% set blogUrl = blogPath if (blogPath | hasPage(collections.all)) else '/ru/#blog' %}
+
+<section class="hero france-hero">
+  <div class="hero__slide hero__slide--annecy is-active">
+    <picture class="hero__photo">
+      <source media="(max-width: 767px)" srcset="/images/hero/annecy-mobile.webp">
+      <img src="/images/hero/annecy.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="hero__copy">
+      <h1>{{ france.hero.heading }}</h1>
+      <p class="hero__subtitle">{{ france.hero.subtitle }}</p>
+      <p class="hero__description">{{ france.hero.description }}</p>
+      <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.common.contact }}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="interior-section france-story">
+  <div class="france-story__copy">
+    <h2>{{ france.story.heading }}</h2>
+    {{ paragraphs(france.story.paragraphs) }}
+    <p class="france-story__highlight">{{ france.story.highlight }}</p>
+  </div>
+  <div class="france-story__photo" data-parallax data-entry-photo>
+    <img src="/images/france/story.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+  </div>
+</section>
+
+{% macro topicCard(topic, featured) %}
+<article class="france-topic{% if featured %} france-topic--featured{% endif %}">
+  <div class="france-topic__photo" data-parallax>
+    <img src="/images/france/{{ topic.photo }}.webp" width="614" height="614" alt="" loading="lazy" decoding="async">
+  </div>
+  <h3>{{ topic.heading }}</h3>
+  <p>{{ topic.description }}</p>
+  <a class="fx-button" href="{{ topic.url or '#' }}" aria-label="{{ journal.read }} · {{ topic.heading }}"><span>{{ journal.read }}</span></a>
+</article>
+{% endmacro %}
+
+<section class="interior-section france-journal" aria-labelledby="france-topics">
+  <h2 id="france-topics">{{ journal.heading }}</h2>
+  {% for group in journal.topics | batch(4) %}
+  <div class="france-journal__group">
+    {{ topicCard(group[0], true) }}
+    <div class="france-journal__list">
+      {% for topic in group.slice(1) %}{{ topicCard(topic, false) }}{% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <a class="fx-button france-journal__all" href="{{ blogUrl }}"><span>{{ journal.cta }}</span></a>
+</section>
+
+<section class="interior-section france-help">
+  <h2>{{ france.help.heading }}</h2>
+  <div>
+    {{ paragraphs(france.help.paragraphs) }}
+    <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.common.contact }}</span></a>
+  </div>
+</section>

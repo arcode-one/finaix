@@ -3,7 +3,7 @@
   font-size: clamp(16px, 1.198vw, 23px);
   line-height: 1.52;
   :where(h2, h3, p, ul) { margin: 0; }
-  h2 { font-size: clamp(34px, 3.177vw, 61px); font-weight: 500; line-height: 1.13; }
+
   h3 { font-weight: 500; }
   p + p { margin-top: clamp(14px, 1.15vw, 22px); }
 }
@@ -52,7 +52,7 @@
 @media (max-width: 767px) {
   .interior-section, .family-story, .approach {
     font-size: 16px; line-height: 1.5625;
-    h2 { font-size: 32px; line-height: 1.125; }
+
     p + p { margin-top: 16px; }
   }
   .interior-section { padding-block: 52px; }

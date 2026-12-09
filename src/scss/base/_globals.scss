@@ -11,6 +11,27 @@ body {
   line-height: 1.5;
 }
 
+main :where(h1, h2, .hero__subtitle) {
+  text-wrap: balance;
+}
+
+// Section headings share one scale across the site.
+main {
+  --section-heading-size: clamp(24px, 18px + 1.5625vw, 48px);
+  @media (max-width: 767px) {
+    --section-heading-size: clamp(20px, 6.16vw, 24px);
+  }
+}
+
+main h2:not(:where(.hero h2, .directions__title)) {
+  font-size: var(--section-heading-size);
+  font-weight: 500;
+  line-height: 1.17;
+  @media (max-width: 767px) {
+    line-height: 1.21;
+  }
+}
+
 h1 {
   font-weight: 300;
   line-height: 1.08;

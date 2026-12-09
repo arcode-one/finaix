@@ -1,0 +1,135 @@
+{% from "blocks/interior-copy.njk" import paragraphs %}
+{% set service = t[pageKey] %}
+{% set hero = service.hero %}
+<section class="hero visitor-hero{% if hero.french %} visitor-hero--translated{% endif %}">
+  <div class="hero__slide is-active">
+    <picture class="hero__photo">
+      <source media="(max-width: 767px), (orientation: portrait)" srcset="/images/{{ pageKey }}/hero-mobile.webp">
+      <img src="/images/{{ pageKey }}/hero.webp" alt="" fetchpriority="high">
+    </picture>
+    <div class="hero__copy">
+      <h1>{{ hero.heading }}</h1>
+      {% if hero.french %}<p class="visitor-hero__french" lang="fr">{{ hero.french }}</p>{% endif %}
+      <p class="hero__subtitle">{{ hero.subtitle }}</p>
+      <p class="hero__description">{{ hero.description }}</p>
+      <div class="visitor-hero__actions">
+        <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ hero.question }}</span></a>
+        <a class="fx-button" href="{{ site.whatsapp }}?text={{ (hero.presentation + ' · ' + service.title) | urlencode }}"><span>{{ hero.presentation }}</span></a>
+        <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ hero.contact }}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="talent-nav visitor-nav" aria-label="{{ service.title }}">
+  {% for id, label in service.navigation %}
+  <a href="#{{ id }}"><span>{{ label }}</span></a>
+  {% endfor %}
+</nav>
+
+<section class="interior-section visitor-overview{% if service.conditions.style in ['wide','aside'] %} visitor-overview--program-first{% endif %}" id="overview">
+  <h2>{{ service.overview.heading }}</h2>
+  <div class="visitor-program">
+    <div class="visitor-program__photo" data-entry-photo data-parallax>
+      <img src="/images/{{ pageKey }}/overview.webp" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="visitor-program__facts">
+      <h3>{{ service.overview.name }}</h3>
+      <ul class="visitor-list" role="list">{% for feature in service.overview.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  <div class="visitor-overview__copy">
+    {{ paragraphs(service.overview.paragraphs) }}
+    {% if service.overview.highlight %}<p class="visitor-overview__highlight">{{ service.overview.highlight }}</p>{% endif %}
+  </div>
+</section>
+
+{% if service.categories %}
+<section class="interior-section service-categories" id="categories">
+  <h2>{{ service.categories.heading }}</h2>
+  <div class="service-categories__grid">
+    {% for category in service.categories.items %}
+    <article>
+      <p lang="fr">{{ category[0] }}</p>
+      <h3>{{ category[1] }}</h3>
+      <p>{{ category[2] }}</p>
+    </article>
+    {% endfor %}
+    <div data-entry-photo data-parallax>
+      <img src="/images/{{ pageKey }}/categories.webp" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="interior-section visitor-conditions visitor-conditions--{{ service.conditions.style or 'panel' }}" id="conditions">
+  <h2 id="conditions-heading">{{ service.conditions.heading }}</h2>
+  <div class="visitor-conditions__grid">
+    <table aria-labelledby="conditions-heading">
+      <thead><tr>{% for label in service.conditions.labels %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in service.conditions.rows %}
+        <tr>
+          <th scope="row">{{ row[0] }}</th>
+          {% for value in row.slice(1) %}
+          <td>{% if loop.index > 1 %}<span class="visitor-conditions__field" aria-hidden="true">{{ service.conditions.labels[loop.index] }}</span>{% endif %}{{ value }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <aside>
+      {% if service.conditions.style != 'wide' %}
+      <div class="visitor-conditions__photo" data-entry-photo data-parallax>
+        <img src="/images/{{ pageKey }}/conditions.webp" loading="lazy" decoding="async" alt="">
+      </div>
+      {% endif %}
+      <div class="visitor-conditions__note">{{ paragraphs(service.conditions.note) }}</div>
+    </aside>
+  </div>
+</section>
+
+<div class="visitor-ticker">
+  <div class="visitor-ticker__track">
+    {% for copy in range(2) %}
+    <span class="visitor-ticker__group"{% if copy %} aria-hidden="true"{% endif %}>
+      {% for i in range(3) %}<span{% if i %} aria-hidden="true"{% endif %}>{{ service.ticker }}</span>{% endfor %}
+    </span>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="interior-section visitor-steps" id="steps">
+  <div class="visitor-steps__intro">
+    <h2>{{ service.steps.heading }}</h2>
+    {% if service.steps.intro %}{{ paragraphs(service.steps.intro) }}{% endif %}
+  </div>
+  <div class="permit-faq visitor-steps__list">
+    {% for step in service.steps.items %}
+    <details class="permit-faq__item" name="visitor-steps"{% if loop.first %} open{% endif %}>
+      <summary><span class="permit-faq__toggle" aria-hidden="true"></span><span>{{ step.title }}</span></summary>
+      <div>
+        {% if step.lead %}<p>{{ step.lead }}</p>{% endif %}
+        <ul class="visitor-list" role="list">{% for item in step.items %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+{% if service.expertise %}
+<section class="interior-section service-expertise">
+  <h2>{{ service.expertise.heading }}</h2>
+  <div class="service-expertise__copy">
+    {{ paragraphs(service.expertise.paragraphs) }}
+    {% if service.expertise.highlight %}<p class="visitor-overview__highlight">{{ service.expertise.highlight }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% set presentationDescription = service.presentationDescription %}
+{% include "blocks/consultations.njk" %}
+{% set blogTopics = service.topics %}
+{% include "blocks/blog-preview.njk" %}
+{% set faq = service.faq %}
+{% include "blocks/permit-faq.njk" %}

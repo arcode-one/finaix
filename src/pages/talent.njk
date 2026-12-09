@@ -53,6 +53,7 @@ pagination:
   <div class="talent-categories__grid">
     {% for item in talent.categories.items %}
     {% set servicePath = routes[lang] + item.id + '/' %}
+    {% set hasServicePage = servicePath | hasPage(collections.all) %}
     <article class="talent-category" id="{{ item.id }}" tabindex="-1">
       <div class="talent-category__media" data-entry-photo>
         <div class="talent-category__photo" data-parallax>
@@ -61,11 +62,9 @@ pagination:
         <img src="/images/talent/{{ item.id }}.svg" width="292" height="292" alt="" loading="lazy">
       </div>
       <h3>
-        {% if servicePath | hasPage(collections.all) %}
-        <a href="{{ servicePath }}">{{ item.heading }}</a>
-        {% else %}
-        {{ item.heading }}
-        {% endif %}
+        {% if hasServicePage %}<a href="{{ servicePath }}">{% endif %}
+        <span class="talent-category__program">{{ talent.categories.program }}</span> <span class="talent-category__name">{{ item.heading }}</span>
+        {% if hasServicePage %}</a>{% endif %}
       </h3>
       <p class="talent-category__subtitle" lang="fr">{{ item.subtitle }}</p>
       <p>{{ item.description }}</p>
