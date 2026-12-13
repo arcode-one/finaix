@@ -49,7 +49,7 @@
     }
     .strengths__photo {
       position: absolute; inset: 0; grid-area: auto;
-      &::after { content: ''; position: absolute; inset: 0; background: rgb(46 59 56 / 18%); }
+      &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, #100f0e52, transparent 70%); }
     }
     .strengths__photo--handshake {
       overflow: clip;
@@ -145,7 +145,7 @@
       }
       .strengths__photos { bottom: auto; height: clamp(310px, 95.4vw, 440px); }
       .strengths__photo--handshake img { width: 145%; }
-      .strengths__photo::after { background: linear-gradient(#23312ea3, #2e3b3807); }
+      .strengths__photo::after { background: linear-gradient(#100f0e99, transparent); }
       .strengths__heading { margin: 0 var(--content-inset); }
 
       .strengths__heading .fx-button { display: none; }

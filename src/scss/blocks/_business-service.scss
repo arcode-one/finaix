@@ -1,0 +1,98 @@
+// Each cover has its own area of light behind the text.
+[data-page='company-formation'] {
+  --service-photo-shade: linear-gradient(to right,
+    #100f0e88, #100f0e99 48%, #100f0e99 59%, #100f0e8a 62%, #100f0e36 69%, transparent 78%);
+  @media (min-width: 1300px) {
+    .visitor-hero .hero__slide:lang(ru) .hero__copy { width: calc(1136 * var(--unit)); }
+  }
+}
+[data-page='support'] {
+  --service-photo-shade: linear-gradient(to right,
+    #100f0ea1, #100f0eab 16%, #100f0eac 35%, #100f0ea4 49%, #100f0e8d 55%,
+    #100f0e56 61%, #100f0e23 68%, #100f0e0b 74%, transparent 82%);
+}
+[data-page='relocation'] {
+  --service-photo-shade: linear-gradient(to right,
+    #100f0eb8, #100f0ead 13%, #100f0ea1 35%, #100f0ea3 50%, #100f0e99 56%,
+    #100f0e7a 61%, #100f0e32 69%, #100f0e09 76%, transparent 82%);
+}
+[data-page='jei'] {
+  --service-photo-shade: linear-gradient(to right,
+    #100f0e98, #100f0e99 33%, #100f0ea1 48%, #100f0e96 57%, #100f0e49 62%, transparent 68%);
+}
+
+.business-service {
+  .visitor-hero { color: white; }
+  .hero__description, .visitor-conditions tbody th { white-space: pre-line; }
+  .visitor-overview :is(h2, p) { max-width: none; }
+  .visitor-conditions__photo { aspect-ratio: 708 / 276; }
+  .permit-faq { overflow-wrap: anywhere; }
+  @media (min-width: 768px) and (orientation: landscape) {
+    .visitor-hero .hero__slide:lang(ru) .hero__copy { max-width: 63.5%; }
+    .hero__photo img { object-position: 70% center; }
+  }
+  @media (min-width: 768px) and (max-width: 1299px) and (orientation: landscape) {
+    .hero__photo::after {
+      background: linear-gradient(to right, #100f0e00 28%, #100f0e40 60%, transparent 85%), var(--shade);
+    }
+    .visitor-hero__actions .fx-button {
+      padding-inline: 32px 12px;
+      font-size: 14px;
+      min-height: 48px;
+      &::before, &::after { left: 18px; width: 10px; height: 10px; }
+    }
+  }
+}
+
+.service-team {
+  background: var(--surface-tint);
+  .interior-columns { column-gap: clamp(36px, 5.42vw, 104px); }
+  .fx-button { margin-top: clamp(20px, 1.56vw, 30px); }
+}
+
+.service-nav {
+  &__short { display: none; }
+  &--related {
+    background: white;
+    color: var(--ink-accent);
+    gap: clamp(20px, 2.3vw, 44px);
+    a { min-height: clamp(60px, 4.48vw, 86px); }
+  }
+  @media (max-width: 1099px) {
+    &--related { justify-content: space-between; }
+    &--related &__short { display: block; }
+    &--related &__full { display: none; }
+  }
+}
+
+@media (max-width: 767px) {
+  .business-service {
+    .visitor-hero .hero__slide { padding-bottom: clamp(20px, 3.8svh, 36px); }
+    .visitor-hero .hero__slide:lang(ru) h1 {
+      font-size: min(25px, 7.36cqi);
+      line-height: 1.2;
+      white-space: normal;
+      text-wrap: wrap;
+    }
+    :is(.visitor-overview, .visitor-conditions, .visitor-steps, .service-team) h2 {
+      font-size: clamp(20px, 5.64vw, 24px);
+      line-height: 1.23;
+      letter-spacing: -.016em;
+    }
+    .visitor-program__photo { aspect-ratio: 342 / 185; }
+    .visitor-program__facts { font-size: 16px; line-height: 1.44; }
+    .visitor-program h3 { font-size: 21px; line-height: 1.29; }
+    .visitor-conditions tbody th { font-size: 18px; line-height: 1.33; }
+    .visitor-conditions__photo { aspect-ratio: 342 / 170; }
+  }
+  .service-team .fx-button { min-height: 46px; font-size: 14px; }
+  .service-nav {
+    container-type: inline-size;
+    gap: 4px;
+    white-space: nowrap;
+    &__short { display: block; }
+    &__full { display: none; }
+    a { font-size: min(15px, 3.8cqi); }
+    &--related a { font-size: min(15px, 3.5cqi); }
+  }
+}

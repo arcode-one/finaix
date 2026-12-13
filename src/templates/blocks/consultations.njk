@@ -3,7 +3,7 @@
   <ul class="consultations__list" role="list">
     {% for item in t.consultations.options %}
     <li class="consultations__row">
-      <h3>{{ item.title }}</h3>
+      <h3>{{ presentationTitle if loop.last and presentationTitle else item.title }}</h3>
       {% if item.terms %}<p class="consultations__terms">{{ item.terms }}</p>{% endif %}
       <p class="consultations__description">{{ presentationDescription if loop.last and presentationDescription else item.description }}</p>
     </li>

@@ -38,7 +38,11 @@
     &--business {
       --start: 38.02svh;
       &:lang(ru) { --start: 33.0208svh; }
-      --shade: url('../images/hero/business-logo-shade.webp') left top / 26.56% auto no-repeat, linear-gradient(#23312e46, #172622df);
+      --shade: linear-gradient(to right, #100f0e99, #100f0e85 32%, #100f0e70 max(44%, 590px), transparent 90%);
+      @media (max-width: 767px), (orientation: portrait) {
+        --shade: linear-gradient(#100f0e55, #100f0e26 10%,
+          #100f0e94 clamp(118px, 100svh - var(--remaining, 0px), 34%), #100f0eb3 75%, #100f0e80);
+      }
     }
     &--annecy {
       --start: 22.71svh; --left: 51.5625%;
@@ -135,7 +139,7 @@
       padding-bottom: 78px;
       &--paris { --mobile-top: 39.34svh; --remaining: 512px; --shade: linear-gradient(#2e3b3875,#2e3b3875); }
       &--residence { --mobile-top: 43.48svh; --remaining: 477px; --shade: url('../images/hero/residence-mobile-shade.webp') center / 100% 100% no-repeat; }
-      &--business { --mobile-top: 41.59svh; --remaining: 493px; --shade: linear-gradient(#212c2852,#192622df); }
+      &--business { --mobile-top: 41.59svh; --remaining: 493px; }
       &--annecy { --mobile-top: 49.88svh; --remaining: 423px; --shade: linear-gradient(#20312d55,#172723de); }
     }
     &__slide &__copy {

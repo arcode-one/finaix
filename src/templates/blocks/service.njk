@@ -1,4 +1,7 @@
 {% from "blocks/interior-copy.njk" import paragraphs %}
+{% macro navLabel(label, short) -%}
+  {% if short %}<span class="service-nav__full">{{ label }}</span><span class="service-nav__short">{{ short }}</span>{% else %}<span>{{ label }}</span>{% endif %}
+{%- endmacro %}
 {% set service = t[pageKey] %}
 {% set hero = service.hero %}
 <section class="hero visitor-hero{% if hero.french %} visitor-hero--translated{% endif %}">
@@ -21,13 +24,13 @@
   </div>
 </section>
 
-<nav class="talent-nav visitor-nav" aria-label="{{ service.title }}">
+<nav class="talent-nav visitor-nav{% if businessService %} service-nav{% endif %}" aria-label="{{ service.title }}">
   {% for id, label in service.navigation %}
-  <a href="#{{ id }}"><span>{{ label }}</span></a>
+  <a href="#{{ id }}">{{ navLabel(label, service.shortNavigation[id]) }}</a>
   {% endfor %}
 </nav>
 
-<section class="interior-section visitor-overview{% if service.conditions.style in ['wide','aside'] %} visitor-overview--program-first{% endif %}" id="overview">
+<section class="interior-section visitor-overview{% if businessService or service.conditions.style in ['wide','aside'] %} visitor-overview--program-first{% endif %}" id="overview">
   <h2>{{ service.overview.heading }}</h2>
   <div class="visitor-program">
     <div class="visitor-program__photo" data-entry-photo data-parallax>
@@ -117,7 +120,21 @@
   </div>
 </section>
 
-{% if service.expertise %}
+{% if service.expertise.columns %}
+<section class="interior-section service-team">
+  <h2>{{ service.expertise.heading }}</h2>
+  <div class="interior-columns">
+    {% for column in service.expertise.columns %}
+    <div>
+      {% if loop.last and service.expertise.highlight %}<p class="visitor-overview__highlight">{{ service.expertise.highlight }}</p>{% endif %}
+      {{ paragraphs(column) }}
+      {% if loop.last and service.expertise.closingHighlight %}<p class="visitor-overview__highlight">{{ service.expertise.closingHighlight }}</p>{% endif %}
+      {% if loop.last %}<a class="fx-button" href="/ru/about/"><span>{{ service.expertise.cta }}</span></a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% elif service.expertise %}
 <section class="interior-section service-expertise">
   <h2>{{ service.expertise.heading }}</h2>
   <div class="service-expertise__copy">
@@ -127,9 +144,18 @@
 </section>
 {% endif %}
 
+{% set presentationTitle = service.presentationTitle %}
 {% set presentationDescription = service.presentationDescription %}
 {% include "blocks/consultations.njk" %}
 {% set blogTopics = service.topics %}
 {% include "blocks/blog-preview.njk" %}
 {% set faq = service.faq %}
 {% include "blocks/permit-faq.njk" %}
+
+{% if service.related %}
+<nav class="talent-nav service-nav service-nav--related" aria-label="{{ t.common.related }}">
+  {% for link in service.related %}
+  <a href="{{ link.path }}">{{ navLabel(link.label, link.short) }}</a>
+  {% endfor %}
+</nav>
+{% endif %}

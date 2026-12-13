@@ -17,7 +17,7 @@
 <body data-page="{{ pageKey }}">
   {% include "blocks/home-splash.njk" %}
   {% include "blocks/header.njk" %}
-  <main>
+  <main{% if businessService %} class="business-service"{% endif %}>
     {{ content | safe }}
   </main>
   {% include "blocks/footer.njk" %}

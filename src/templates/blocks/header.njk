@@ -15,7 +15,10 @@
             <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="menu-{{ item.id }}"><span>{{ t.common[item.id] }}</span></button>
             <div class="site-nav__panel" id="menu-{{ item.id }}" inert>
               <div class="site-nav__clip">
-                <h2 class="site-nav__intro">{{ t.common[item.id + 'Title'] }}</h2>
+                {% set sectionUrl = root + item.path %}
+                <h2 class="site-nav__intro">
+                  <a href="{{ sectionUrl if (sectionUrl | hasPage(collections.all)) else root + '#direction-' + item.id }}"><span>{{ t.common[item.id + 'Title'] }}</span></a>
+                </h2>
                 <div class="site-nav__columns">
                   {% for group in groups %}
                   <div>
@@ -54,6 +57,8 @@
             {% set destination = root + item.path %}
             {% if item.id == 'blog' and not (destination | hasPage(collections.all)) %}
               {% set destination = root + '#blog' %}
+            {% elif item.id == 'contacts' and not (destination | hasPage(collections.all)) %}
+              {% set destination = '#footer' %}
             {% endif %}
             <a class="site-nav__link" href="{{ destination }}"><span>{{ t.common[item.id] }}</span></a>
             {% endif %}

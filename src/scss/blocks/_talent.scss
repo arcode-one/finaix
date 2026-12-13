@@ -1,5 +1,8 @@
 .talent-hero {
-  --shade: linear-gradient(#1727238a, #1727238a);
+  --shade: linear-gradient(to right, #100f0e99, #100f0e8a 44%, #100f0e1a 92%);
+  @media (orientation: portrait), (max-width: 767px) {
+    --shade: linear-gradient(#100f0e70, #100f0e26 14%, #100f0e85 33%, #100f0e99 80%);
+  }
   color: white;
   user-select: text;
   .hero__slide {

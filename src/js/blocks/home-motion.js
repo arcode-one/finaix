@@ -16,7 +16,7 @@ export function initHomeMotion() {
     '.talent-category > :is(h3, p)', '.talent-expertise__copy > *',
     '.visitor-overview__copy p', '.visitor-program__facts', '.visitor-conditions tr',
     '.visitor-conditions__note', '.visitor-steps__intro > *',
-    '.service-categories article', '.service-expertise__copy p',
+    '.service-categories article', '.service-expertise__copy p', '.service-team .fx-button',
     '.france-story__copy > *', '.france-topic', '.france-journal__all', '.france-help > div > *',
     '.business-story h2', '.business-copy > *', '.business-card > :is(h3, p, a)',
     '.business-expertise__panel', '.business-steps li', '.blog-preview__content > p',
