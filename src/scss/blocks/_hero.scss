@@ -97,6 +97,10 @@
   &__controls button { border: 0; padding: 0; background: transparent; color: inherit; cursor: default; min-height: 44px; }
   &__play {
     display: flex; align-items: center; gap: 10px; min-width: calc(80 * var(--unit)); font-weight: 500; font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    // Keep Safari from repainting the counter in the animated progress bars' layer.
+    transform: translateZ(0);
   }
   &__dots { display: flex; gap: 8px; }
   &__dots button {

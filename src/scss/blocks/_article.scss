@@ -364,9 +364,12 @@
     &:hover { text-decoration: underline; }
     &:focus-visible { outline-offset: -2px; }
   }
-  @media (max-width: 767px) {
-    grid-template-columns: minmax(0, 1fr);
-    &__controls { grid-row: 3; }
+  @media (max-width: 767px) { column-gap: 12px; }
+  @media (max-width: 359px) {
+    // Keep «и официальные» together beside the arrows on narrow screens.
+    column-gap: 8px;
+    h2 { letter-spacing: -.04em; }
+    &__controls button { width: 36px; }
   }
   @media print { &__controls { display: none; } }
 }

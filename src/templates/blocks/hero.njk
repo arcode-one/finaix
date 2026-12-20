@@ -18,7 +18,9 @@
   {% endfor %}
   </div>
   <div class="hero__controls">
-    <button class="hero__play" type="button" aria-label="{{ t.home.pause }}" data-pause="{{ t.home.pause }}" data-play="{{ t.home.play }}"><span data-counter>01 / 04</span></button>
+    <button class="hero__play" type="button" aria-label="{{ t.home.pause }}" data-pause="{{ t.home.pause }}" data-play="{{ t.home.play }}">
+      <span data-counter><span data-current>01</span> / {{ '0' if site.slides.length < 10 else '' }}{{ site.slides.length }}</span>
+    </button>
     <div class="hero__dots">
       {% for item in site.slides %}
       <button type="button" aria-controls="slide-{{ item.id }}" aria-label="{{ t.home.slides[item.id].title }}"{% if loop.first %} aria-current="true"{% endif %}><span class="hero__progress" aria-hidden="true"></span></button>

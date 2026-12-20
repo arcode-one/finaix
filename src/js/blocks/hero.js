@@ -5,7 +5,7 @@ export function initHero(hero) {
   const slides = [...hero.querySelectorAll('.hero__slide')];
   const dots = [...hero.querySelectorAll('.hero__dots button')];
   const play = hero.querySelector('.hero__play');
-  const counter = play.querySelector('[data-counter]');
+  const current = play.querySelector('[data-current]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
   let paused = reduced.matches;
@@ -46,7 +46,8 @@ export function initHero(hero) {
       else dots[i].removeAttribute('aria-current');
     }
     hero.dataset.active = slides[index].id.slice('slide-'.length);
-    counter.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    const number = String(index + 1).padStart(2, '0');
+    if (current.textContent !== number) current.textContent = number;
 
     restartAutoplay();
   }
