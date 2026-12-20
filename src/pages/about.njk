@@ -47,7 +47,7 @@ routes:
     {% for person in site.founders %}
     <article class="founders__card">
       <picture>
-        <source media="(max-width: 767px)" srcset="/images/about/{{ person.id }}-mobile.svg">
+        <source media="(max-width: 767px)" srcset="/images/about/{{ person.id }}-mobile.svg" width="342" height="254">
         <img src="/images/about/{{ person.id }}.svg" width="416" height="470" alt="" loading="lazy">
       </picture>
       <div>

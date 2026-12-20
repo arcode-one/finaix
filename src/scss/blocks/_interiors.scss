@@ -42,6 +42,13 @@
     // One continuous gradient follows the inline text across all its wrapped lines.
     --quote-fill: 100%;
     background-image: linear-gradient(to right, white var(--quote-fill), #637c75 var(--quote-fill));
+    @media (pointer: coarse) {
+      // Feather the leading edge across letter gaps without leaving a tint at either end.
+      background-image: linear-gradient(to right, white calc(50% - .5em), #637c75 calc(50% + .5em));
+      background-size: calc(200% + 1em) 100%;
+      background-position: calc(100% - var(--quote-fill)) 0;
+      background-repeat: no-repeat;
+    }
     -webkit-box-decoration-break: slice;
     box-decoration-break: slice;
     -webkit-background-clip: text;
