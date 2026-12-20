@@ -131,7 +131,6 @@
 }
 @media (max-width: 767px) {
   .hero {
-    &__phrase { white-space: nowrap; }
     &[data-active] { --text-x: var(--gutter); }
     &__slide {
       --left: var(--gutter);

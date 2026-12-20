@@ -1,0 +1,46 @@
+---
+pageKey: blog
+routes:
+  ru: /ru/blog/
+pagination:
+  filter: [en]
+---
+{% from "blocks/blog-card.njk" import card, metadata with context %}
+{% set blog = t.blog %}
+{% set lead = t.posts[blog.featured] %}
+<div class="journal">
+  <div class="journal__top">
+    <h1>{{ blog.title }}</h1>
+    <a class="journal-lead" href="/ru/blog/{{ blog.featured }}/" aria-label="{{ blog.read }} · {{ lead.title }}">
+      <div class="journal-lead__photo" data-entry-photo>
+        <img src="{{ lead.cover }}" alt="" fetchpriority="high">
+      </div>
+      <div class="journal-lead__copy">
+        {{ metadata(blog.categories[lead.category], lead.minutes) }}
+        <h2>{{ lead.title | blogText }}</h2>
+        <p>{{ lead.description | blogText }}</p>
+        <span class="fx-button"><span>{{ blog.read }}</span></span>
+      </div>
+    </a>
+  </div>
+  <section class="journal-list" data-journal aria-labelledby="publications">
+    <div class="journal-list__heading">
+      <h2 id="publications">{{ blog.all }}</h2>
+      <button type="button" class="journal-list__toggle" aria-expanded="false" aria-controls="topics" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/>
+        </svg>
+        {{ blog.filter }}
+      </button>
+    </div>
+    <div id="topics" class="journal-list__topics" role="group" aria-label="{{ blog.filter }}" hidden>
+      <button type="button" data-filter="" aria-pressed="true"><span data-label="{{ blog.all }}">{{ blog.all }}</span></button>
+      {% for key, label in blog.categories %}
+      <button type="button" data-filter="{{ key }}" aria-pressed="false"><span data-label="{{ label }}">{{ label }}</span></button>
+      {% endfor %}
+    </div>
+    <div class="journal-list__cards" data-featured="{{ blog.featured }}" aria-live="polite">
+      {% for item in t.posts | postList %}{{ card(item) }}{% endfor %}
+    </div>
+  </section>
+</div>

@@ -1,0 +1,18 @@
+{% macro metadata(label, minutes) %}
+<div class="journal-meta">
+  <span>{{ label }}</span>
+  <time datetime="PT{{ minutes }}M">{{ minutes | readingTime }}</time>
+</div>
+{% endmacro %}
+
+{% macro card(item, related=false) %}
+{% set target = '/ru/blog/' + item.slug + '/' if item.sections.length else '/ru/blog/#' + item.slug %}
+<article class="journal-card"{% if not related %} id="{{ item.slug }}" data-topic="{{ item.category }}"{% if item.slug == t.blog.featured %} hidden{% endif %}{% endif %}>
+  <div class="journal-card__photo">
+    <img src="{{ item.cover }}"{% if item.coverPosition %} style="object-position: {{ item.coverPosition }}"{% endif %} loading="lazy" decoding="async" alt="">
+  </div>
+  {% if not related %}{{ metadata(t.blog.categories[item.category], item.minutes) }}{% endif %}
+  <h3>{% if related or item.sections.length %}<a href="{{ target }}">{{ item.title | blogText }}</a>{% else %}{{ item.title | blogText }}{% endif %}</h3>
+  {% if not related %}<p>{{ item.description | blogText }}</p>{% endif %}
+</article>
+{% endmacro %}

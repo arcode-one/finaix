@@ -9,6 +9,11 @@
     <ul class="blog-preview__topics">
       {% for topic in (blogTopics or t.blogPreview.topics) %}<li><span>{{ topic }}</span></li>{% endfor %}
     </ul>
+    {% set archive = '/ru/blog/' if lang == 'ru' else '/blog/' %}
+    {% if archive | hasPage(collections.all) %}
+    <a class="fx-button blog-preview__button" href="{{ archive }}"><span>{{ blogIntro.cta or t.blogPreview.cta }}</span></a>
+    {% else %}
     <button type="button" class="fx-button blog-preview__button" disabled><span>{{ blogIntro.cta or t.blogPreview.cta }}</span></button>
+    {% endif %}
   </div>
 </section>

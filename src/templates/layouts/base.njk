@@ -4,7 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include "blocks/font-preloads.njk" %}
-  <title>{{ t[pageKey].title }} | FinAix</title>
+  {% set post = t.posts[postSlug] if postSlug else null %}
+  <title>{{ post.title if post else t[pageKey].title }} | FinAix</title>
+  {% if post %}
+  <meta name="description" content="{{ post.description }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ post.title }}">
+  <meta property="og:description" content="{{ post.description }}">
+  {% endif %}
   {% for language in languages %}
   {% if routes[language] %}
   <link rel="alternate" hreflang="{{ language }}" href="{{ routes[language] }}">

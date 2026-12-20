@@ -20,6 +20,11 @@ export function initHomeMotion() {
     '.france-story__copy > *', '.france-topic', '.france-journal__all', '.france-help > div > *',
     '.business-story h2', '.business-copy > *', '.business-card > :is(h3, p, a)',
     '.business-expertise__panel', '.business-steps li', '.blog-preview__content > p',
+    '.journal__top > h1', '.journal-lead__copy > *', '.journal-list__heading',
+    '.journal-list__topics', '.journal-card', '.story-hero__copy > *',
+    '.story-contents', '.story h2', '.story-copy > :not(.chapter--flow ul)', '.story-note h3',
+    '.chapter--flow li', '.story-resources__notice',
+    '.story-ending__message', '.story-contact > *', '.story-related h2',
   ].join(', '));
 
   function reveal(element, order) {

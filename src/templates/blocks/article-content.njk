@@ -1,0 +1,96 @@
+{% macro photo(src, className, position) %}
+<div class="story-photo {{ className }}" data-parallax data-entry-photo>
+  <img src="{{ src }}"{% if position %} style="object-position: {{ position }}"{% endif %} alt="" loading="lazy" decoding="async">
+</div>
+{% endmacro %}
+
+{% macro inline(value) -%}
+  {% if value.term %}<strong>{{ value.term | blogText }}</strong>{{ value.rest | blogText }}{% else %}{{ value | blogText }}{% endif %}
+{%- endmacro %}
+
+{% macro copy(blocks) %}
+{% for block in blocks %}
+  {% if block.items %}
+  <ul>{% for point in block.items %}<li>{{ inline(point) }}</li>{% endfor %}</ul>
+  {% elif block.term %}
+  <p>{{ inline(block) }}</p>
+  {% elif block.subheading %}
+  <h3>{% if block.url %}<a href="{{ block.url }}">{% endif %}{{ block.subheading | blogHeading }}{% if block.url %}</a>{% endif %}</h3>
+  {% elif block.text and block.url %}
+  <p><a href="{{ block.url }}">{{ block.text | blogText }}</a></p>
+  {% elif block.lead %}
+  <p class="story-copy__lead">{{ block.lead | blogText }}</p>
+  {% elif block.emphasis %}
+  <p class="story-copy__accent">{{ block.emphasis | blogText }}</p>
+  {% elif block.text and block.link %}
+  <p>{{ block.text | blogText }} <a href="{{ block.link }}">{{ block.link }}</a></p>
+  {% else %}
+  <p>{{ block | blogText }}</p>
+  {% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% macro chapter(section) %}
+<section id="{{ section.id }}" tabindex="-1" class="chapter chapter--{{ section.layout or 'plain' }}{% if section.tone %} chapter--{{ section.tone }}{% endif %}{% if section.image %} chapter--photo{% endif %}">
+  <h2>{{ section.heading | blogHeading }}</h2>
+  {% if section.image and section.layout != 'aside' %}{{ photo(section.image, 'chapter__photo', section.imagePosition) }}{% endif %}
+  <div class="story-copy chapter__body">{{ copy(section.body) }}</div>
+  {% if section.continuation %}
+  <div class="story-copy chapter__more">{{ copy(section.continuation) }}</div>
+  {% endif %}
+  {% if section.layout == 'aside' %}
+  <div class="chapter__side">
+    {% if section.image %}{{ photo(section.image, 'chapter__photo', section.imagePosition) }}{% endif %}
+  {% endif %}
+  {% if section.note %}
+  {% set note = section.note %}
+  <aside class="story-note story-note--{{ note.style or 'sage' }}">
+    <h3>{{ note.heading | blogHeading }}</h3>
+    <div class="story-copy">{{ copy(note.body) }}</div>
+  </aside>
+  {% endif %}
+  {% if section.layout == 'aside' %}</div>{% endif %}
+</section>
+{% endmacro %}
+
+{% macro resources(group, blog) %}
+<section id="{{ group.id }}" class="story-resources" tabindex="-1" aria-labelledby="{{ group.id }}-title" data-resources>
+  <h2 id="{{ group.id }}-title">{{ group.heading | blogHeading }}</h2>
+  <div class="story-resources__controls" hidden>
+    {% for label in [blog.previousResource, blog.nextResource] %}
+    <button type="button" aria-label="{{ label }}" aria-controls="{{ group.id }}-list">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M3 12h17m-7-7 7 7-7 7"/>
+      </svg>
+    </button>
+    {% endfor %}
+  </div>
+  <ul id="{{ group.id }}-list">
+    {% for item in group.links %}
+    <li>
+      {% set label = item.label | blogHeading %}
+      <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" draggable="false">
+        {%- for part in label.split('.') %}{{ part }}{% if not loop.last %}.<wbr>{% endif %}{% endfor -%}
+        {{ group.labelSuffix or '' -}}
+      </a>
+      <span>{{ item.description | blogText }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if group.notice %}<p class="story-resources__notice">{{ group.notice | blogText }}</p>{% endif %}
+</section>
+{% endmacro %}
+
+{% macro ending(closing) %}
+<section class="story-ending"{% if closing.id %} id="{{ closing.id }}" tabindex="-1"{% endif %}>
+  <h2>{{ closing.heading | blogHeading }}</h2>
+  {% if closing.image %}{{ photo(closing.image, 'story-ending__photo', closing.imagePosition) }}{% endif %}
+  <div class="story-copy">{{ copy(closing.body) }}</div>
+  {% if closing.message %}
+  <div class="story-ending__message">
+    {% for line in closing.message %}<p>{{ line | blogText }}</p>{% endfor %}
+    {% if closing.signature %}<p class="story-ending__signature">{{ closing.signature }}</p>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endmacro %}

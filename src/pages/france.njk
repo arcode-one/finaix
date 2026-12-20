@@ -38,13 +38,14 @@ pagination:
 </section>
 
 {% macro topicCard(topic, featured) %}
+{% set postUrl = blogPath + topic.post + '/' if topic.post and t.posts[topic.post].sections.length else '#' %}
 <article class="france-topic{% if featured %} france-topic--featured{% endif %}">
   <div class="france-topic__photo" data-parallax>
     <img src="/images/france/{{ topic.photo }}.webp" width="614" height="614" alt="" loading="lazy" decoding="async">
   </div>
   <h3>{{ topic.heading }}</h3>
   <p>{{ topic.description }}</p>
-  <a class="fx-button" href="{{ topic.url or '#' }}" aria-label="{{ journal.read }} · {{ topic.heading }}"><span>{{ journal.read }}</span></a>
+  <a class="fx-button" href="{{ topic.url or postUrl }}" aria-label="{{ journal.read }} · {{ topic.heading }}"><span>{{ journal.read }}</span></a>
 </article>
 {% endmacro %}
 

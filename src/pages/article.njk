@@ -1,0 +1,60 @@
+{% from "blocks/blog-card.njk" import card, metadata with context %}
+{% from "blocks/article-content.njk" import chapter, copy, resources, ending, photo %}
+{% set post = t.posts[postSlug] %}
+{% set blog = t.blog %}
+<article class="story" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="story-hero">
+    <picture class="story-hero__photo" data-entry-photo>
+      {% if post.coverDesktop %}<source media="(min-width: 768px)" srcset="{{ post.coverDesktop }}">{% endif %}
+      <img src="{{ post.cover }}" itemprop="image" alt="" fetchpriority="high">
+    </picture>
+    <div class="story-hero__copy">
+      <nav class="story-hero__trail" aria-label="{{ t.common.navigation }}">
+        <a href="/ru/blog/">{{ blog.title }}</a>
+        <span aria-hidden="true">/</span>
+        <span itemprop="articleSection">{{ post.section or blog.categories[post.category] }}</span>
+      </nav>
+      <h1 itemprop="headline"{% if post.title.length > 50 %} class="story-hero__title--long"{% elif post.title.length > 40 %} class="story-hero__title--medium"{% endif %}>{{ post.title | blogHeading }}</h1>
+      <p itemprop="description">{{ post.description | blogText }}</p>
+      {{ metadata(post.author or blog.author, post.minutes) }}
+      <meta itemprop="author" content="{{ post.author or blog.author }}">
+    </div>
+  </header>
+  <div itemprop="articleBody">
+    <div class="story-intro">
+      <nav class="story-contents" aria-label="{{ blog.contents }}" data-contents>
+        <button type="button" aria-controls="contents" aria-expanded="true">{{ blog.contents }}</button>
+        <ul id="contents">
+          {% for section in post.sections %}
+          <li><a href="#{{ section.id }}"><span>{{ section.heading | blogHeading }}</span></a></li>
+          {% endfor %}
+          {% if post.experience %}<li><a href="#{{ post.experience.id }}"><span>{{ post.experience.heading | blogHeading }}</span></a></li>{% endif %}
+          {% if post.resources %}<li><a href="#{{ post.resources.id }}"><span>{{ post.resources.heading | blogHeading }}</span></a></li>{% endif %}
+        </ul>
+      </nav>
+      <div class="story-copy">
+        {{ copy(post.intro) }}
+        {% if post.introImage %}{{ photo(post.introImage, 'story-intro__photo', post.introImagePosition) }}{% endif %}
+      </div>
+    </div>
+    {% for section in post.sections %}{{ chapter(section) }}{% endfor %}
+    {% if post.experience %}{{ ending(post.experience) }}{% endif %}
+    {% if post.resources %}{{ resources(post.resources, blog) }}{% endif %}
+    {% if post.closing %}{{ ending(post.closing) }}{% endif %}
+  </div>
+  {% if post.cta %}
+  <div class="story-contact">
+    <p>{{ post.cta | blogText }}</p>
+    <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.common.contact }}</span></a>
+  </div>
+  {% endif %}
+</article>
+{% set others = t.posts | postList(postSlug) %}
+{% if others.length %}
+<section class="story-related">
+  <h2>{{ blog.related }}</h2>
+  <div class="story-related__cards">
+    {% for item in others.slice(0, 3) %}{{ card(item, true) }}{% endfor %}
+  </div>
+</section>
+{% endif %}

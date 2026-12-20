@@ -1,17 +1,3 @@
-{# Nonbreaking groups in the RU mobile copy can wrap normally on desktop. #}
-{% macro heroText(value) -%}
-  {%- for line in value.split('\n') -%}
-    {%- if not loop.first -%}{{ '\n' }}{%- endif -%}
-    {%- for word in line.split(' ') -%}
-      {%- if not loop.first -%}{{ ' ' }}{%- endif -%}
-      {%- if ' ' in word -%}
-        <span class="hero__phrase">{{ word | replace(' ', ' ') }}</span>
-      {%- else -%}
-        {{ word }}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endfor -%}
-{%- endmacro %}
 {% set root = '/ru/' if lang == 'ru' else '/' %}
 <section class="hero" data-hero data-active="paris" aria-label="{{ t.home.slider }}" tabindex="0">
   <div class="hero__track">
@@ -23,9 +9,9 @@
       <img draggable="false" src="/images/hero/{{ item.id }}.webp" alt="" {% if loop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}>
     </picture>
     <div class="hero__copy">
-      {% if loop.first %}<h1>{{ heroText(slide.title) }}</h1>{% else %}<h2>{{ heroText(slide.title) }}</h2>{% endif %}
-      {% if slide.subtitle %}<p class="hero__subtitle">{{ heroText(slide.subtitle) }}</p>{% endif %}
-      <p class="hero__description">{{ heroText(slide.description) }}</p>
+      {% if loop.first %}<h1>{{ slide.title }}</h1>{% else %}<h2>{{ slide.title }}</h2>{% endif %}
+      {% if slide.subtitle %}<p class="hero__subtitle">{{ slide.subtitle }}</p>{% endif %}
+      <p class="hero__description">{{ slide.description }}</p>
       <a class="fx-button" href="{% if not item.external %}{{ root }}{% endif %}{{ item.path }}"><span>{{ slide.cta }}</span></a>
     </div>
   </article>

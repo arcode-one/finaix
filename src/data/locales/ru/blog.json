@@ -1,0 +1,18 @@
+{
+  "title": "Блог",
+  "featured": "moving-to-france",
+  "author": "FinAix Business Family Office",
+  "read": "Почитать подробнее",
+  "all": "Все публикации",
+  "filter": "Рубрики",
+  "categories": {
+    "moving": "Переезд",
+    "education": "Образование",
+    "health": "Медицина",
+    "finance": "Финансы и налоги"
+  },
+  "contents": "Содержание",
+  "previousResource": "Предыдущий ресурс",
+  "nextResource": "Следующий ресурс",
+  "related": "Читайте также"
+}

@@ -6,8 +6,12 @@ import { initHomeMotion } from './blocks/home-motion.js';
 import { playHomeSplash } from './blocks/home-splash.js';
 import { initStrengths } from './blocks/strengths.js';
 import { initQuoteFill } from './blocks/quote-fill.js';
+import { initJournal, initContents, initResources } from './blocks/blog.js';
 
 document.querySelectorAll('[data-header]').forEach(initHeader);
+document.querySelectorAll('[data-journal]').forEach(initJournal);
+document.querySelectorAll('[data-contents]').forEach(initContents);
+document.querySelectorAll('[data-resources]').forEach(initResources);
 
 initScrollParallax();
 initWheelScroll();
