@@ -20,17 +20,6 @@ export default function (config) {
   const blogText = text => text.replace(/ ([-—]) /g, '\u00a0$1 ');
   config.addFilter('blogText', blogText);
   config.addFilter('blogHeading', text => blogText(text).replace(/[ \u00a0]([–—]) /g, '\u00a0$1\u00a0'));
-  config.addFilter('splashPages', (pages, lang) => {
-    const sections = ['home', 'about', 'residency', 'business', 'france', 'blog', 'contacts'];
-    const extra = pages
-      .filter(page => page.data.lang === lang && page.data.pageKey)
-      .sort((a, b) => a.url.localeCompare(b.url))
-      .map(page => page.data.pageKey)
-      .filter(key => !sections.includes(key));
-    // Keep the planned sections and include new localized pages in the same rotation.
-    sections.splice(3, 0, ...new Set(extra));
-    return sections;
-  });
   config.setNunjucksEnvironmentOptions({ autoescape: true, throwOnUndefined: true });
   config.addWatchTarget('src/scss/');
 

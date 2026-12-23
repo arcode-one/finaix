@@ -55,7 +55,9 @@
             </div>
             {% else %}
             {% set destination = root + item.path %}
-            {% if item.id == 'blog' and not (destination | hasPage(collections.all)) %}
+            {% if item.id == 'france' and not (destination | hasPage(collections.all)) %}
+              {% set destination = root + '#direction-france' %}
+            {% elif item.id == 'blog' and not (destination | hasPage(collections.all)) %}
               {% set destination = root + '#blog' %}
             {% elif item.id == 'contacts' and not (destination | hasPage(collections.all)) %}
               {% set destination = '#footer' %}

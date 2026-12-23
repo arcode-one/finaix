@@ -78,8 +78,10 @@ routes:
   </div>
 </section>
 
+{% set presentationTitle = hub.presentationTitle %}
+{% set presentationDescription = hub.presentationDescription %}
 {% include "blocks/consultations.njk" %}
-{% set blogTopics = hub.topics %}
+{% set blogTopics = hub.topics or t['managers-and-employees'].topics %}
 {% include "blocks/blog-preview.njk" %}
 
 {% set faq = hub.faq %}

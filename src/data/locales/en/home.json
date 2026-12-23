@@ -1,32 +1,33 @@
 {
   "title": "Home",
+  "footerCompany": "About us",
   "slider": "Explore FinAix",
   "pause": "Pause slideshow",
   "play": "Play slideshow",
   "slides": {
     "paris": {
-      "title": "Residency, life and business in France.",
-      "subtitle": "One strategy for you and your family.",
-      "cta": "Ask a question",
-      "description": "Major international decisions call for more than expertise. They need an approach that takes everything into account, which is why we look past individual tasks and focus on the full picture of your future in France."
+      "title": "Relocation, life and business in France.",
+      "subtitle": "A clear plan for you and your family.",
+      "description": "From residence permits to business decisions, we help you find the best way to move to France and build your life here.",
+      "cta": "Talk to us"
     },
     "residence": {
-      "title": "From your first residence permit to citizenship.",
-      "subtitle": "We're with you at every step.",
-      "cta": "Read more",
-      "description": "Financial independence, an employment contract or a business of your own: we find the residence route that fits you and your family. We help with the first application, renewals and changes of status, and we prepare you for citizenship when the time comes."
+      "title": "Residence permits and citizenship.",
+      "subtitle": "We'll guide you through all the steps.",
+      "description": "Whether you’re financially independent, employed or running your own business, find the right residence option for you and your family.",
+      "cta": "Residence permits"
     },
     "business": {
       "title": "Your business in France.",
-      "subtitle": "From forming the company to full ongoing support.",
-      "cta": "Read more",
-      "description": "Setting up as a sole trader or registering a company, accounting, paperwork, and dealing with banks, the tax authorities and other specialists. Everything from the first formalities to the day-to-day running of your business."
+      "subtitle": "From registration to ongoing support.",
+      "description": "Formalities for companies and sole traders, administrative support, coordination with accountants, tax authorities and professionnel advisers.",
+      "cta": "Business support"
     },
     "annecy": {
-      "title": "The France you'll want to live in.",
+      "title": "Feel at home in France.",
       "subtitle": "",
-      "cta": "Read more",
-      "description": "Schools for your children, healthcare, culture and the French art de vivre. The practical side of life here and how to enjoy it, for those choosing France and for those who already call it home."
+      "description": "Education, healthcare, culture and the pleasures of everyday life. Practical guidance to help you settle in and enjoy France.",
+      "cta": "Open France"
     }
   }
 }

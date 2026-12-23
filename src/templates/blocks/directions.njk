@@ -11,7 +11,11 @@
     <h2 class="directions__title">{{ card.title }}</h2>
     {% if card.subtitle %}<p class="directions__subtitle">{{ card.subtitle }}</p>{% endif %}
     <p class="directions__description">{{ card.description }}</p>
-    <a class="fx-button" href="{{ root }}{{ item.path }}"><span>{{ card.cta }}</span></a>
+    {% set destination = root + item.path %}
+    {% if not (destination | hasPage(collections.all)) %}
+      {% set destination = '#blog' if item.id == 'france' else root + 'business/support/' %}
+    {% endif %}
+    <a class="fx-button" href="{{ destination }}"><span>{{ card.cta }}</span></a>
   </article>
   {% endfor %}
 </div>

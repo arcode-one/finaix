@@ -1,0 +1,247 @@
+{
+  "title": "BUSINESS SUPPORT IN FRANCE",
+  "hero": {
+    "heading": "BUSINESS SUPPORT IN FRANCE.",
+    "subtitle": "You grow your business. We help organise its day-to-day operations.",
+    "description": "Administrative formalities, document management and communication with your accountant, banks and public authorities.\nAdministrative assistance and financial guidance tailored to your business and its stage of development.",
+    "question": "Ask a question",
+    "presentation": "Request our fees",
+    "contact": "Discuss your support needs"
+  },
+  "navigation": {
+    "overview": "About the service",
+    "conditions": "Services",
+    "steps": "Process",
+    "blog": "Blog",
+    "faq": "FAQ"
+  },
+  "overview": {
+    "name": "Administrative support and financial guidance for your business",
+    "features": [
+      "Registration with the relevant authorities and setup of online administrative accounts.",
+      "Organisation of document flows and monitoring of deadlines.",
+      "Communication with your French accountant.",
+      "Administrative correspondence with the tax authorities, social security bodies and banks.",
+      "Coordination of lawyers and other professional advisers.",
+      "Support with changes to the company’s structure and activities.",
+      "Financial planning and management guidance."
+    ],
+    "heading": "An administrative team for your business",
+    "paragraphs": [
+      "Once your company has been registered, day-to-day responsibilities begin: issuing invoices, responding to requests from the tax authorities and banks, working with your accountant and meeting reporting obligations. These tasks require attention even when the business is still at an early stage.",
+      "You can entrust this work to our team and free up your time.",
+      "You choose the services and working arrangement that suit you: automated solutions, personal support from our team or a combination of the two. You remain in full control of every key decision."
+    ]
+  },
+  "conditions": {
+    "heading": "Which tasks can you entrust to FinAix?",
+    "labels": [
+      "Area",
+      "What the service includes"
+    ],
+    "rows": [
+      [
+        "Administrative setup",
+        "After registration: assistance with setting up the required services, appointing an accounting firm and organising document flows."
+      ],
+      [
+        "Accounting and reporting coordination",
+        "Management of document flows with the accountant, tax authorities and social security bodies; coordination of requests and agreed deadlines; explanations of the relevant procedures."
+      ],
+      [
+        "Financial guidance",
+        "Explanation of balance sheet and financial performance figures, budget and cash-flow planning, and guidance on financial matters."
+      ],
+      [
+        "Business development",
+        "Individual support with entering the French market, identifying partners and attending trade fairs and negotiations."
+      ],
+      [
+        "Changes to structure and activities",
+        "Coordination of the relevant professionals when changing the registered office, director, shareholders, activities, legal form or other company details."
+      ]
+    ],
+    "note": [
+      "The scope of support is tailored to each business. All regulated services are provided by appropriately qualified and authorised professionals."
+    ]
+  },
+  "ticker": "Your time is one of your business’s most valuable resources",
+  "steps": {
+    "heading": "How we organise ongoing support for your company",
+    "items": [
+      {
+        "title": "Understanding your business",
+        "items": [
+          "Review of the current administrative position and ongoing obligations.",
+          "Clarification of the respective roles of the director, accountant and FinAix team.",
+          "Agreement on the scope of support, working arrangements and fees."
+        ]
+      },
+      {
+        "title": "Organising administrative processes",
+        "items": [
+          "Selection of communication channels and procedures for sharing documents.",
+          "Setup of the required access rights and authorisations.",
+          "Agreement on a schedule for recurring tasks and communication with the accountant."
+        ]
+      },
+      {
+        "title": "Ongoing support",
+        "items": [
+          "Handling of administrative correspondence.",
+          "Organisation and transmission of documents to the accountant.",
+          "Monitoring of reporting deadlines and matters requiring your decision.",
+          "Explanation of the annual accounts, including the balance sheet and the company’s financial performance.",
+          "Financial guidance, including performance analysis, budgeting and cash-flow planning."
+        ]
+      },
+      {
+        "title": "Support as your business develops",
+        "items": [
+          "Coordination of specialists for recruitment and changes to the company’s structure or activities.",
+          "Review of new administrative and financial requirements.",
+          "Adjustment of the scope of support as the needs of the business change.",
+          "Alignment of the business strategy with your plans to renew your residence permit, change immigration status or apply for French citizenship."
+        ],
+        "lead": "We adapt the way we work as your company’s needs evolve."
+      }
+    ]
+  },
+  "expertise": {
+    "columns": [
+      [
+        "Our own entrepreneurial experience helps us understand the business implications behind every administrative question. We know the importance of having timely information, understanding financial management in France, planning expenditure and retaining control over the company’s operations."
+      ],
+      [
+        "Over the years, we have built our own team and a network of trusted specialists in France. We coordinate communication between you, your accountant, the tax authorities, banks, lawyers and other partners, so that each matter is handled consistently and on time."
+      ]
+    ],
+    "closingHighlight": "Our guidance is shaped by years of our own business decisions, achievements and mistakes. We put that experience to work for your business.",
+    "heading": "We understand the day-to-day responsibilities of running a business",
+    "cta": "Meet FinAix"
+  },
+  "consultations": {
+    "title": "Where should you start?",
+    "cta": "Contact us",
+    "options": [
+      {
+        "title": "Ask a question",
+        "description": "Send us a message. We will help you understand your options and suggest the best way forward."
+      },
+      {
+        "title": "Introductory call",
+        "terms": "15 minutes · Free",
+        "description": "A short conversation to get to know each other, answer your first questions and see how we can assist you."
+      },
+      {
+        "title": "Expert consultation",
+        "terms": "60 minutes · €150",
+        "description": "We review your situation in detail, discuss the available options and define the next steps."
+      },
+      {
+        "title": "Request our fees",
+        "description": "We will send you the available support packages and details of the services included."
+      }
+    ]
+  },
+  "topics": [
+    "An accountant or an online accounting service: which should you choose?",
+    "What obligations remain when a company is inactive?",
+    "Your first employee: what does the company need to organise?"
+  ],
+  "faq": {
+    "heading": "FAQ",
+    "items": [
+      {
+        "question": "Which expenses can be paid from the company’s bank account?",
+        "answer": [
+          "A company may pay expenses connected with its business activities, such as rent, equipment, transport, business travel, training, contractor fees and other necessary costs. It is important to understand which expenses are tax-deductible, when VAT may be recovered and which supporting documents must be retained."
+        ]
+      },
+      {
+        "question": "Can I pay company expenses from my personal bank account?",
+        "answer": [
+          "Yes. A director or shareholder may pay business expenses from personal funds and subsequently be reimbursed by the company. These transactions must be properly documented, and all supporting documents should be sent to the accountant."
+        ]
+      },
+      {
+        "question": "How can I receive income from my own company in France?",
+        "answer": [
+          "Depending on the company’s legal structure and your position within it, the options may include directors’ remuneration, salary, dividends or a combination of these. The choice should take account of tax, social contributions, pension rights, the company’s financial position and, for foreign entrepreneurs, the conditions of their current residence permit and any future citizenship plans."
+        ]
+      },
+      {
+        "question": "How can I invest additional personal funds in my company?",
+        "answer": [
+          "In addition to increasing the share capital, a company in France may be financed through a shareholder’s current account, known as a compte courant d’associé. This allows a shareholder to advance personal funds to the company, with repayment on agreed terms and, where applicable, interest."
+        ]
+      },
+      {
+        "question": "How does VAT differ when working with French and foreign clients?",
+        "answer": [
+          "The VAT treatment depends on the nature of the activity, the company’s tax regime, the client’s country and whether the client is an individual or a business. International transactions may also create additional reporting obligations. The applicable rules should be established before an invoice is issued, including the correct reference to any VAT exemption where relevant."
+        ]
+      },
+      {
+        "question": "What should businesses know about the transition to electronic invoicing in France?",
+        "answer": [
+          "France is introducing electronic invoicing in stages. From 1 September 2026, businesses covered by the reform must be able to receive electronic invoices through an approved platform registered with the French tax authorities. From 1 September 2027, small businesses and sole traders will also need to use the new system to send invoices. We help you choose the right approved platform or compatible software and adapt your document processes to the new rules."
+        ]
+      },
+      {
+        "question": "Which documents should be sent to the accountant regularly?",
+        "answer": [
+          "Client invoices, supplier documents, evidence of business expenses, bank statements, contracts and other records relating to the company’s activities. Well-organised document flows reduce the time spent communicating with the accountant and help ensure that current financial information is available when needed."
+        ]
+      },
+      {
+        "question": "How can I anticipate the company’s tax liabilities?",
+        "answer": [
+          "This requires regular monitoring of the company’s financial performance and upcoming tax and social contribution payments. As part of our financial guidance, we help you prepare budgets and assess the company’s cash requirements."
+        ]
+      },
+      {
+        "question": "What obligations remain if the company is temporarily inactive?",
+        "answer": [
+          "A lack of turnover does not release a company from its accounting, tax and legal obligations.",
+          "Even when there is no commercial activity, the company must:",
+          "Maintain accounting records and prepare annual accounts.",
+          "File tax returns, including nil VAT returns where the company is required to submit them.",
+          "Approve the annual accounts through the appropriate shareholder decision and file them with the relevant register.",
+          "Pay the applicable taxes and charges, including CFE where no exemption applies.",
+          "Pay mandatory URSSAF social contributions where required by the director’s status. For example, the sole shareholder-manager of an EURL or a majority manager of a SARL remains liable for minimum contributions even when no remuneration is paid.",
+          "The company will also continue to incur running costs, such as its registered office, banking, accounting, insurance and other ongoing contracts.",
+          "Depending on your plans, we can help assess ways to reduce costs, formally suspend the company’s activity through a mise en sommeil or proceed with its liquidation."
+        ]
+      },
+      {
+        "question": "What do an accountant’s services include, and why might additional support be useful?",
+        "answer": [
+          "A standard expert-comptable package generally includes bookkeeping, preparation and filing of tax returns, including VAT returns, and preparation of the annual balance sheet and profit and loss account. Payroll, social security filings and annual corporate formalities are usually charged separately.",
+          "The accounting firm covers only part of the work involved in running a company. Organising documents, communicating with banks and public authorities, and using French online services all require time and familiarity with local procedures.",
+          "Our team provides the link between you, your accountant and the other professionals involved in your company. We coordinate ongoing work, help address questions as they arise, explain the company’s financial performance, anticipate expenditure and support informed management decisions.",
+          "You receive coordinated support that keeps you in control of your business while giving you more time to focus on its development."
+        ]
+      },
+      {
+        "question": "Can you support my company if it already has an accountant?",
+        "answer": [
+          "Yes. We can work with your existing accounting firm, organise communication with them and take responsibility for the agreed administrative tasks. The service can also include regular guidance on financial matters and business development."
+        ]
+      }
+    ]
+  },
+  "invitation": [
+    "Find out how we can support your business. Contact us."
+  ],
+  "related": [
+    {
+      "label": "Business registration",
+      "path": "/business/company-formation/"
+    },
+    {
+      "label": "Innovation support",
+      "path": "/business/jei/"
+    }
+  ]
+}

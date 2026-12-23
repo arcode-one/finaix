@@ -12,7 +12,11 @@
       {% if loop.first %}<h1>{{ slide.title }}</h1>{% else %}<h2>{{ slide.title }}</h2>{% endif %}
       {% if slide.subtitle %}<p class="hero__subtitle">{{ slide.subtitle }}</p>{% endif %}
       <p class="hero__description">{{ slide.description }}</p>
-      <a class="fx-button" href="{% if not item.external %}{{ root }}{% endif %}{{ item.path }}"><span>{{ slide.cta }}</span></a>
+      {% set destination = item.path if item.external else root + item.path %}
+      {% if not item.external and not (destination | hasPage(collections.all)) %}
+        {% set destination = '#direction-france' if item.id == 'annecy' else root + 'business/support/' %}
+      {% endif %}
+      <a class="fx-button" href="{{ destination }}"><span>{{ slide.cta }}</span></a>
     </div>
   </article>
   {% endfor %}

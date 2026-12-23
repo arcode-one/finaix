@@ -8,8 +8,9 @@
 }
 
 .home-splash {
-  --row: min(62px, 10.5svh);
-  --axis: 48.02%;
+  container-type: inline-size;
+  --gap: clamp(10px, 1.4vw, 20px);
+  --row: min(clamp(26px, 2.8vw + 20px, 62px), 10.5svh);
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -17,16 +18,26 @@
   touch-action: pinch-zoom;
   background: var(--surface);
   color: #000;
-  font-size: min(52px, 8.5svh);
   font-weight: 400;
 
-  &__content { position: absolute; inset: 0; }
-  &__logo-line {
+  &__content {
+    // Fit the English labels to the available width, excluding the scrollbar.
+    --unit: 1cqi;
+    --logo-width: min(240px, 34.36 * var(--unit));
+    font-size: min(52px, 4.36 * var(--unit), 8.5svh);
     position: absolute;
-    right: calc(100% - var(--axis) + 20px);
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    gap: var(--gap);
+  }
+  &__logo-line {
+    position: relative;
+    flex: none;
     top: calc(50% - var(--row) / 2);
     line-height: var(--row);
-    width: 240px;
+    width: var(--logo-width);
+    height: var(--row);
   }
   &__baseline { position: relative; display: inline-block; width: 100%; height: 0; }
   &__logo {
@@ -40,9 +51,10 @@
   }
 
   &__drum {
-    position: absolute;
-    left: var(--axis);
-    right: 0;
+    // The widest label fixes the centre for the whole rotation.
+    position: relative;
+    flex: none;
+    width: max-content;
     top: calc(50% - (var(--above) + .5) * var(--row));
     height: calc((var(--above) + 1 + var(--below)) * var(--row));
     overflow: hidden;
@@ -65,27 +77,15 @@
     will-change: transform;
   }
 
-  @media (max-width: 1023px) {
-    --row: min(31px, 10.5svh);
-    font-size: min(26px, 8.5svh, 7.4vw);
-    &__logo-line { width: 134px; }
-  }
-  @media (max-width: 600px) {
-    --axis: 43.08%;
-    &__logo-line { right: calc(100% - var(--axis) + 10px); width: min(34.36vw, 134px); }
-  }
-  &--words {
-    // Centre the logo and the longest phrase together, keeping the text axis fixed.
-    --logo-width: min(240px, 34.36vw);
-    --gap: clamp(10px, 1.4vw, 20px);
+  &:lang(ru) &__content {
+    // Preserve the fixed axis of the approved Russian word sequence.
+    --unit: 1vw;
     --axis: calc(50% + (var(--logo-width) + var(--gap) - 12.25em) / 2);
-    --row: min(clamp(26px, 2.8vw + 20px, 62px), 10.5svh);
-    font-size: min(52px, 4.36vw, 8.5svh);
-
     .home-splash__logo-line {
-      width: var(--logo-width);
+      position: absolute;
       right: calc(100% - var(--axis) + var(--gap));
     }
+    .home-splash__drum { position: absolute; left: var(--axis); right: 0; width: auto; }
   }
 
   @media print { display: none; }

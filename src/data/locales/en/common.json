@@ -1,4 +1,13 @@
 {
+  "splashWords": [
+    "Business Family Office",
+    "French residence permits",
+    "Startups and innovation",
+    "Entrepreneurship",
+    "Company registration",
+    "Finance and taxes",
+    "Citizenship"
+  ],
   "language": "Language",
   "navigation": "Navigation",
   "contact": "Contact us",
@@ -22,8 +31,9 @@
   "innovation": "Innovative project",
   "director": "Company director",
   "employee": "Employee",
-  "register": "Company formation",
+  "register": "Business registration",
   "support": "Business support",
   "relocate": "Business relocation",
-  "jei": "Innovative company status (JEI)"
+  "jei": "Innovation support",
+  "related": "Services"
 }

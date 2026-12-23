@@ -1,8 +1,19 @@
 {
-  "title": "WE SEE THE WHOLE PICTURE, NOT JUST THE PIECES",
+  "title": "A team in France you can rely on.",
   "paragraphs": [
-    "We bring more than 20 years of experience in business and finance, a professional team and a network of trusted specialists working in France. Rather than piecing together advice from different consultants, you get one coordinated strategy and a clear plan of action.",
-    "Our partnerships with the French Tech ecosystem and professional associations give you access to French expertise, business contacts and new opportunities."
+    "We bring to you more than 20 years of experience in business and finance, a dedicated team and trusted specialists across France. We coordinate their advice so you have a clear plan and know what to do next.",
+    "Our work with the French Tech community and professional associations helps you build connections and explore new opportunities in France."
   ],
-  "cta": "Learn more"
+  "cta": "About FinAix",
+  "approach": {
+    "heading": "Good decision starts with the right questions.",
+    "lead": "A question about a residence permit is often the starting point. Before discussing the paperwork, we take time to understand your plans and the circumstances that matter.",
+    "questions": [
+      "Will you live in France full-time, or are you considering several countries? What practical or financial considerations would you like us to take into account? Do you need to plan your children’s schooling? What might change in the next five or ten years?"
+    ],
+    "paragraphs": [
+      "These conversations often reveal options and issues that weren’t obvious at first. They help  anticipate risks and recommend an approach that fits your goals."
+    ],
+    "cta": "Book a free call"
+  }
 }

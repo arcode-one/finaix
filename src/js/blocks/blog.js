@@ -60,7 +60,8 @@ export function initResources(section) {
   }
 
   list.addEventListener('pointerdown', event => {
-    if (controls.hidden || !event.isPrimary || event.button !== 0) return;
+    // Let the browser handle touch swipes, momentum and snapping. Only drag manually with a mouse.
+    if (event.pointerType !== 'mouse' || controls.hidden || !event.isPrimary || event.button !== 0) return;
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, start: list.scrollLeft, dragging: false };
   });
   list.addEventListener('pointermove', event => {

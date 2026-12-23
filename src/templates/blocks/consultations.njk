@@ -1,7 +1,8 @@
+{% set consultations = t[pageKey].consultations or t.consultations %}
 <section class="consultations" id="consultations" aria-labelledby="consultations-heading">
-  <h2 id="consultations-heading">{{ t.consultations.title }}</h2>
+  <h2 id="consultations-heading">{{ consultations.title }}</h2>
   <ul class="consultations__list" role="list">
-    {% for item in t.consultations.options %}
+    {% for item in consultations.options %}
     <li class="consultations__row">
       <h3>{{ presentationTitle if loop.last and presentationTitle else item.title }}</h3>
       {% if item.terms %}<p class="consultations__terms">{{ item.terms }}</p>{% endif %}
@@ -9,5 +10,5 @@
     </li>
     {% endfor %}
   </ul>
-  <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ t.consultations.cta }}</span></a>
+  <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ consultations.cta }}</span></a>
 </section>

@@ -1,0 +1,127 @@
+{
+  "title": "Talent residence permit",
+  "hero": {
+    "heading": "TALENT RESIDENCE PERMIT.",
+    "subtitle": "Build your career or business in France. Bring your family with you.",
+    "description": "The Talent programme offers multi-year residence permits for entrepreneurs, company directors, highly qualified professionals, startup founders, artists and athletes who want to develop their careers or businesses in France.",
+    "contact": "Discuss your situation",
+    "presentation": "Request a Road Map"
+  },
+  "navigation": {
+    "categories": "Talent categories",
+    "consultations": "Where shall we start?",
+    "faq": "FAQ"
+  },
+  "overview": {
+    "heading": "TALENT RESIDENCE PERMIT: \nBUILD YOUR FUTURE IN FRANCE",
+    "paragraphs": [
+      "The Talent residence permit is designed for entrepreneurs, investors, company directors, highly qualified professionals, artists and other talented individuals who want to build their future in France.",
+      "It offers a residence permit valid for up to four years, the right to work in France and a simplified procedure for bringing your family. Spouses can also work in France.",
+      "The programme covers several categories, including business creation, innovative projects, investment, company management, highly qualified employment, research, arts and sports. Each category has its own eligibility requirements."
+    ]
+  },
+  "categories": {
+    "program": "TALENT:",
+    "heading": "Choose the Talent programme that matches your situation and your goals",
+    "items": [
+      {
+        "id": "founder",
+        "image": "founder",
+        "heading": "BUSINESS CREATION",
+        "subtitle": "Talent Création d'entreprise",
+        "description": "For entrepreneurs who want to start and grow their own business in France. Build your company and bring your family with you."
+      },
+      {
+        "id": "innovation",
+        "image": "innovation",
+        "heading": "INNOVATIVE PROJECT",
+        "subtitle": "Talent Projet économique innovant",
+        "description": "For startup founders and entrepreneurs developing innovative projects in France. Bring your ideas to life within the French innovation ecosystem."
+      },
+      {
+        "id": "director",
+        "image": "managers-and-employees",
+        "heading": "COMPANY DIRECTOR",
+        "subtitle": "Talent Mandataire social",
+        "description": "For executives appointed to lead French companies. Manage your company's operations and develop your business in France."
+      },
+      {
+        "id": "employee",
+        "image": "employee",
+        "heading": "EMPLOYEE",
+        "subtitle": "Talent - Carte bleue européenne, Salarié en mission, Salarié d'une jeune entreprise innovante",
+        "description": "For highly qualified professionals and employees of international groups or innovative companies who want to build their careers in France."
+      }
+    ]
+  },
+  "expertise": {
+    "heading": "More than immigration. A long-term partner in France.",
+    "paragraphs": [
+      "FinAix was founded by professionals with over 20 years of experience in business and finance, including more than 15 years of living and working in France.",
+      "Moving to France is about much more than securing a residence permit. Your family, business, finances and long-term ambitions all need to work together.",
+      "We help you identify the right Talent pathway, prepare your application and plan what comes next, from setting up your business to building your life in France.",
+      "Our support goes beyond the residence permit, giving you a strong foundation for a successful future in France."
+    ]
+  },
+  "faq": {
+    "heading": "FAQ",
+    "items": [
+      {
+        "question": "Who is the Talent residence permit for?",
+        "answer": [
+          "The Talent programme is designed for entrepreneurs, investors, company directors, highly qualified professionals, researchers, artists and athletes.",
+          "Each category has its own requirements, depending on your qualifications, professional activity and plans in France."
+        ]
+      },
+      {
+        "question": "How long is the Talent permit valid?",
+        "answer": [
+          "Talent residence permits can be valid for up to four years and may be renewed if you continue to meet the requirements.",
+          "After five years of qualifying residence in France, you may be eligible to apply for a long-term residence card or French citizenship, subject to the relevant conditions."
+        ]
+      },
+      {
+        "question": "Can my whole family move to France with me?",
+        "answer": [
+          "Yes. The simplified Talent famille procedure allows spouses and children to join the main applicant without going through the standard family reunification process.",
+          "Your spouse can obtain a residence permit that also allows to work in France."
+        ]
+      },
+      {
+        "question": "Can I work in France with a Talent permit?",
+        "answer": [
+          "Yes, within the scope of your permit category.",
+          "Depending on your status, you may be authorised to run a company, develop your own business or work as an employee. A change in your professional activity may require a change of residence status."
+        ]
+      },
+      {
+        "question": "Do I need to start a company to qualify for a Talent permit?",
+        "answer": [
+          "It depends on the Talent category. The business creation and innovative project routes normally require you to set up a legal entity in France through which you will develop your activity.",
+          "Other routes, such as company management, highly qualified employment, investment, research or artistic activity, do not require you to start your own company."
+        ]
+      },
+      {
+        "question": "Can I apply for a Talent permit from outside France?",
+        "answer": [
+          "Yes. In most cases, the process begins with a long-stay visa application at the French consulate in your country of residence.",
+          "Depending on your Talent category, additional approvals or supporting documents may be required before applying for the visa. After arrival, you complete the relevant residence permit formalities in France."
+        ]
+      },
+      {
+        "question": "Can I switch to a Talent permit without leaving France?",
+        "answer": [
+          "Yes, in many cases you can apply for a change of status while living legally in France.",
+          "You must meet the requirements of your chosen Talent category and follow the appropriate application procedure."
+        ]
+      },
+      {
+        "question": "Can a Talent permit lead to French citizenship?",
+        "answer": [
+          "Yes. Time spent living in France with a Talent permit can count towards the residence period required for naturalisation.",
+          "Citizenship is not automatic. You must meet the legal requirements, including those relating to residence, integration, French language skills and financial stability."
+        ]
+      }
+    ]
+  }
+}

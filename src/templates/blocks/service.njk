@@ -26,7 +26,7 @@
 
 <nav class="talent-nav visitor-nav{% if businessService %} service-nav{% endif %}" aria-label="{{ service.title }}">
   {% for id, label in service.navigation %}
-  <a href="#{{ id }}">{{ navLabel(label, service.shortNavigation[id]) }}</a>
+  <a href="#{{ id }}">{{ navLabel(label | replace(' ', ' ') if lang == 'en' else label, service.shortNavigation[id]) }}</a>
   {% endfor %}
 </nav>
 
@@ -129,7 +129,7 @@
       {% if loop.last and service.expertise.highlight %}<p class="visitor-overview__highlight">{{ service.expertise.highlight }}</p>{% endif %}
       {{ paragraphs(column) }}
       {% if loop.last and service.expertise.closingHighlight %}<p class="visitor-overview__highlight">{{ service.expertise.closingHighlight }}</p>{% endif %}
-      {% if loop.last %}<a class="fx-button" href="/ru/about/"><span>{{ service.expertise.cta }}</span></a>{% endif %}
+      {% if loop.last %}<a class="fx-button" href="{{ '/ru/' if lang == 'ru' else '/' }}about/"><span>{{ service.expertise.cta }}</span></a>{% endif %}
     </div>
     {% endfor %}
   </div>

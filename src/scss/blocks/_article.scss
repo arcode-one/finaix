@@ -340,7 +340,7 @@
       overflow-x: auto;
       scrollbar-width: none;
       scroll-snap-type: x mandatory;
-      touch-action: pan-y pinch-zoom;
+      overscroll-behavior-x: contain;
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
@@ -352,7 +352,7 @@
       }
     }
   }
-  li { scroll-snap-align: start; padding-left: 1.3em; }
+  li { scroll-snap-align: start; scroll-snap-stop: always; padding-left: 1.3em; }
   a {
     display: block;
     margin-bottom: 6px;

@@ -1,0 +1,299 @@
+{
+  "title": "TALENT RESIDENCE PERMIT: CORPORATE EXECUTIVES AND QUALIFIED PROFESSIONALS",
+  "hero": {
+    "heading": "TALENT RESIDENCE PERMIT: CORPORATE EXECUTIVES AND QUALIFIED PROFESSIONALS.",
+    "subtitle": "Your professional experience. New opportunities in France.",
+    "description": "A multi-year residence permit for business executives, highly qualified professionals, employees of innovative companies and international groups who plan to continue their careers in France and move with their families.",
+    "question": "Ask a question",
+    "presentation": "Request a Road Map",
+    "contact": "Discuss your situation",
+    "french": "Carte bleue européenne (EU Blue Card), Salarié qualifié, Mandataire social"
+  },
+  "navigation": {
+    "overview": "About the programme",
+    "conditions": "Eligibility",
+    "steps": "Process",
+    "blog": "Blog",
+    "faq": "FAQ"
+  },
+  "overview": {
+    "name": "Carte bleue européenne (EU Blue Card), Salarié qualifié, Mandataire social",
+    "features": [
+      "A multi-year residence permit valid for up to four years.",
+      "The right to work in France.",
+      "Simplified relocation procedure for the whole family.",
+      "The right to work for your spouse.",
+      "A pathway towards permanent residence and French citizenship."
+    ],
+    "heading": "An international career. A future in France.",
+    "paragraphs": [
+      "France seeks to attract qualified professionals and experienced executives who can contribute to its economy.",
+      "The Talent programme offers several residence permit categories for professionals who have received a job offer from a French company, are relocating within an international group or have been appointed to lead a company in France.",
+      "The right residence status depends on your professional experience, qualifications, the nature of your work and the terms of your contract.",
+      "One of the main advantages of the Talent permit is the opportunity to relocate with your family under a simplified procedure. Your spouse can also work in France."
+    ],
+    "highlight": "A new step in your career can mark the beginning of a new chapter for your whole family."
+  },
+  "categories": {
+    "heading": "Choose the Talent category that matches your professional situation",
+    "items": [
+      [
+        "Talent Carte bleue européenne (EU Blue Card)",
+        "EU Blue Card",
+        "For highly qualified professionals with a higher education qualification or relevant professional experience who have received a job offer in France."
+      ],
+      [
+        "Talent Salarié en mission",
+        "Intra-group employee transfer",
+        "For employees of international companies relocating to France within the same corporate group."
+      ],
+      [
+        "Talent Mandataire social",
+        "Company director",
+        "For executives appointed as legal representatives of a French company or a French entity within an international group."
+      ],
+      [
+        "Talent Salarié d'une entreprise innovante",
+        "Employee of an innovative company",
+        "For professionals recruited by innovative French companies to work on research and development projects."
+      ],
+      [
+        "Talent Salarié qualifié",
+        "Qualified employee with a French degree",
+        "For graduates of French higher education institutions who hold the relevant qualification and have received a job offer in France."
+      ]
+    ]
+  },
+  "conditions": {
+    "heading": "Eligibility requirements",
+    "labels": [
+      "Category",
+      "Main eligibility requirements",
+      "Minimum gross annual remuneration"
+    ],
+    "rows": [
+      [
+        "Carte bleue européenne",
+        "Higher education qualification or more than five years of professional experience",
+        "€59,373"
+      ],
+      [
+        "Salarié en mission",
+        "Intra-group transfer and employment contract in France",
+        "€39,582"
+      ],
+      [
+        "Mandataire social",
+        "Appointment as legal representative of a company. The applicant must have held a management position within the same corporate group for at least three months before the appointment.",
+        "€67,212.60"
+      ],
+      [
+        "Salarié d'une entreprise innovante",
+        "Employment contract with an innovative company and involvement in its research and development activities",
+        "€39,582"
+      ],
+      [
+        "Salarié qualifié",
+        "Relevant French master’s degree",
+        "€39,582"
+      ]
+    ],
+    "note": [
+      "The right residence permit depends on several factors, including your qualifications, professional experience, remuneration, contract terms and company structure.",
+      "We help you align your immigration strategy with your professional plans and organise your smooth transition to France."
+    ],
+    "style": "wide"
+  },
+  "ticker": "New horizons for your talent",
+  "steps": {
+    "heading": "Our process",
+    "items": [
+      {
+        "title": "Assessing your professional situation and choosing a residence permit",
+        "items": [
+          "Review of your education, qualifications and professional experience.",
+          "Assessment of eligibility for the different Talent categories.",
+          "Review of your employment contract terms.",
+          "Development of an immigration strategy for the whole family.",
+          "Preparation of a tailored action plan."
+        ],
+        "lead": "We identify the right status based on your experience, contract terms and plans in France."
+      },
+      {
+        "title": "Preparing documents with the employer",
+        "items": [
+          "Preparing the documents required from your employer.",
+          "Liaising with company management or the HR team.",
+          "Assistance with the necessary forms and supporting documents.",
+          "Arranging translations of diplomas and other applicant documents.",
+          "Preparation of the professional component of your application."
+        ],
+        "lead": "We help coordinate the professional and immigration aspects of your relocation."
+      },
+      {
+        "title": "Application to the Talent visa",
+        "items": [
+          "Preparation of a personalised document checklist.",
+          "Assistance with booking appointments to submit applications.",
+          "Completion of visa application forms and preparation of cover letters.",
+          "Preparation of applications for family members under the Talent famille category.",
+          "Guidance through the key stages of the immigration procedure."
+        ],
+        "lead": "We guide you and your family through the application process."
+      },
+      {
+        "title": "Administrative support after relocation",
+        "items": [
+          "Visa validation or residence permit application.",
+          "Registration with the French public health insurance system.",
+          "Applications for children's travel documents (DCEM).",
+          "Assistance with exchanging your driving licence, where eligible.",
+          "Guidance on administrative and tax matters."
+        ],
+        "lead": "We help you settle into everyday life in France so you can focus on your career."
+      },
+      {
+        "title": "Residence permit renewal and long-term immigration plans",
+        "items": [
+          "Residence permit renewal and liaising with the prefecture.",
+          "Review of your options if you change employer or professional activity.",
+          "Support with a change of residence status.",
+          "Assistance with preparing permanent residence or French citizenship applications."
+        ],
+        "lead": "We continue to support you as your career progresses and your plans evolve."
+      }
+    ],
+    "intro": [
+      "Moving to France for a new job or a management appointment means coordinating many important decisions, from the terms of your professional activity to the practical arrangements for your family.",
+      "We support you at every stage, liaising with your employer, HR team and relevant specialists as needed."
+    ]
+  },
+  "expertise": {
+    "heading": "Expertise that connects your career and relocation plans",
+    "paragraphs": [
+      "We draw on over 20 years of experience in business, finance and international consulting. We understand the corporate environment, the challenges of international employee mobility and the responsibilities of company directors.",
+      "More than 15 years of living and working in France have given us insight into relocation from both a professional and a personal perspective.",
+      "We understand that a new contract or management appointment involves important decisions for the entire family: your children's education, your spouse's career, finances and long-term plans."
+    ],
+    "highlight": "We help you build the next chapter of your professional and personal life in France."
+  },
+  "consultations": {
+    "title": "Where should you start?",
+    "cta": "Contact us",
+    "options": [
+      {
+        "title": "Ask a question",
+        "description": "Send us a message. We will help you understand your options and suggest the best way forward."
+      },
+      {
+        "title": "Introductory call",
+        "terms": "15 minutes · Free",
+        "description": "A short conversation to get to know each other, answer your initial questions and see how we can assist you."
+      },
+      {
+        "title": "Expert consultation",
+        "terms": "60 minutes · €150",
+        "description": "We review your situation in detail, discuss the available options and define the next steps."
+      },
+      {
+        "title": "Request a Road Map",
+        "description": "We will send you a detailed guide to the Talent residence permit for business executives and qualified professionals."
+      }
+    ]
+  },
+  "topics": [
+    "EU Blue Card: opportunities for an international career",
+    "Building an international career and relocating with your family",
+    "Your first year in France: what to remember after you move"
+  ],
+  "faq": {
+    "heading": "FAQ",
+    "items": [
+      {
+        "question": "Who can apply for a Talent residence permit as a qualified professional or executive?",
+        "answer": [
+          "It is designed for professionals with a job offer in France, employees of international groups and innovative companies, and executives appointed to management positions.",
+          "The appropriate category depends on your qualifications, professional experience, the nature of your work and your remuneration."
+        ]
+      },
+      {
+        "question": "How is the EU Blue Card different from other Talent categories?",
+        "answer": [
+          "The EU Blue Card (Carte bleue européenne) is a residence permit for highly qualified professionals established under European Union law.",
+          "As well as the right to live and work in France, it offers additional opportunities for professional mobility between EU countries, provided the relevant requirements are met."
+        ]
+      },
+      {
+        "question": "Do I need a higher education qualification to obtain an EU Blue Card?",
+        "answer": [
+          "Not necessarily. In certain cases, relevant professional experience can be accepted in place of a higher education qualification.",
+          "The assessment takes into account the applicant's level of qualification and its relevance to the proposed position."
+        ]
+      },
+      {
+        "question": "Does my employer need to obtain a separate work permit?",
+        "answer": [
+          "A separate work permit is generally not required for employment covered by the relevant Talent category.",
+          "However, your employer must provide documents showing that the requirements of your chosen category are met."
+        ]
+      },
+      {
+        "question": "Can a foreign company transfer an employee to France?",
+        "answer": [
+          "Yes. The Talent Salarié en mission category is designed for international employee mobility.",
+          "It allows employees to continue working for a French company or entity in the same international group, provided they meet the programme requirements."
+        ]
+      },
+      {
+        "question": "Can my family move to France with me?",
+        "answer": [
+          "Yes. One of the main advantages of the Talent programme is that your whole family can relocate under the simplified Talent famille procedure.",
+          "The main applicant's spouse can obtain a residence permit allowing them to work as an employee or run their own business in France."
+        ]
+      },
+      {
+        "question": "How long is a Talent residence permit valid?",
+        "answer": [
+          "The programme offers a multi-year residence permit valid for up to four years, with the possibility of renewal.",
+          "When renewing, you must demonstrate that you are continuing your professional activity and still meet the requirements of your Talent category."
+        ]
+      },
+      {
+        "question": "Can I change employer after obtaining a Talent residence permit?",
+        "answer": [
+          "Yes, but you need to take the conditions of your existing residence status into account.",
+          "If you change employer, position or remuneration, it is important to check whether you still meet the requirements of your Talent category. In some cases, additional administrative procedures or a change of residence status may be necessary."
+        ]
+      },
+      {
+        "question": "What happens to my residence permit if my employment ends?",
+        "answer": [
+          "The end of an employment contract does not always mean an immediate loss of the right to live in France.",
+          "Your options depend on your residence permit category, the circumstances in which your employment ended and your future career plans.",
+          "It is important to explore the options for retaining or changing your residence status in good time."
+        ]
+      },
+      {
+        "question": "Can I move to France with an EU Blue Card issued by another EU country?",
+        "answer": [
+          "Yes. The EU Blue Card allows for professional mobility between participating EU member states.",
+          "To continue living and working in France, however, you must meet the requirements of French law and obtain the appropriate French residence status."
+        ]
+      },
+      {
+        "question": "Can I switch to a different residence status without leaving France?",
+        "answer": [
+          "Yes. If you meet the requirements of your chosen category, you can apply for a change of residence status directly in France."
+        ]
+      },
+      {
+        "question": "Can I eventually obtain permanent residence and French citizenship?",
+        "answer": [
+          "After five years of lawful and continuous residence in France, you may be eligible to apply for permanent residence or French citizenship, provided you meet the applicable requirements.",
+          "When assessing citizenship applications, particular attention is paid to professional, economic and social integration, stable income in France, compliance with tax obligations, income declarations and proficiency in French.",
+          "If French citizenship is part of your long-term plans, it is worth considering these requirements from your first years in France."
+        ]
+      }
+    ]
+  }
+}

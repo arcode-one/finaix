@@ -1,0 +1,243 @@
+{
+  "title": "SUPPORT FOR INNOVATIVE BUSINESS IN FRANCE",
+  "hero": {
+    "heading": "SUPPORT FOR INNOVATIVE BUSINESS IN FRANCE.",
+    "subtitle": "Resources to bring your ideas to life.",
+    "description": "We assess your project and its potential eligibility for JEI status and CIR/CII tax credits, coordinate applications and help you connect with investors and specialists.",
+    "question": "Ask a question",
+    "presentation": "Request our fees",
+    "contact": "Discuss your project"
+  },
+  "navigation": {
+    "overview": "About the service",
+    "conditions": "Funding and support",
+    "steps": "Process",
+    "blog": "Blog",
+    "faq": "FAQ"
+  },
+  "overview": {
+    "name": "Benefits and opportunities",
+    "features": [
+      "Tax incentives and reduced social security contributions.",
+      "Partial recovery of eligible research and innovation costs (CIR/CII).",
+      "National and regional innovation funding programmes.",
+      "Access to incubation and acceleration programmes.",
+      "Opportunities to attract private investment.",
+      "Integration into the French and European innovation ecosystem."
+    ],
+    "heading": "An environment where innovation can thrive",
+    "paragraphs": [
+      "Developing an innovative product takes time, financial resources, professional connections and access to local expertise.",
+      "France actively encourages innovative entrepreneurship. Tax incentives, public funding programmes and an extensive network of incubators, research centres and investors offer a wide range of opportunities for technology companies.",
+      "Your needs evolve at every stage of your project, from funding early development and product testing to entering the market and scaling internationally.",
+      "We help you navigate this ecosystem, find the resources you need and make the most of the opportunities available, with your project's specific requirements and your team's ambitions in mind."
+    ]
+  },
+  "conditions": {
+    "heading": "What opportunities are available to startups in France?",
+    "labels": [
+      "Option",
+      "Opportunities for innovative businesses"
+    ],
+    "rows": [
+      [
+        "JEI \nJeune entreprise innovante",
+        "Status for young innovative companies that provides exemptions from certain social security contributions where the relevant conditions are met."
+      ],
+      [
+        "CIR \nCrédit d’impôt recherche",
+        "A tax credit for eligible research and development (R&D) expenditure."
+      ],
+      [
+        "CII \nCrédit d’impôt innovation",
+        "A tax credit for certain costs incurred by small and medium-sized enterprises in designing prototypes and pilot installations for new products."
+      ],
+      [
+        "Public funding",
+        "Grants, subsidies, subsidised loans, repayable advances and national and regional innovation funding programmes."
+      ],
+      [
+        "Incubators and accelerators",
+        "Startup development programmes, mentoring, specialist expertise and professional networking."
+      ],
+      [
+        "Private funding",
+        "Investment from business angels, venture capital funds and other private investors."
+      ]
+    ],
+    "note": [
+      "This list is not exhaustive. The options available to your business depend on the nature and development stage of your project, the company's structure and the activities to be financed.",
+      "The eligibility criteria for each programme and for the qualifying expenses are reviewed separately with the relevant specialists. Funding decisions are made by the respective organisations or investors."
+    ]
+  },
+  "ticker": "Innovation without borders",
+  "steps": {
+    "heading": "From assessing your project to identifying the resources for its growth",
+    "items": [
+      {
+        "title": "Project review and development prospects",
+        "items": [
+          "Discussion of the project concept, development stage and target market.",
+          "Review of the financial model, team and resource needs.",
+          "Identification of the available funding and support options."
+        ]
+      },
+      {
+        "title": "Identifying relevant programmes and funding opportunities",
+        "items": [
+          "Initial study of eligibility for incentives and potential levels of funding.",
+          "Selection of technical, tax and accounting specialists to prepare and submit applications.",
+          "Search for suitable funding programmes, including a review of their requirements and deadlines."
+        ]
+      },
+      {
+        "title": "Application preparation",
+        "items": [
+          "Organisation of the technical, financial and administrative materials.",
+          "Coordination of supporting evidence and documentation.",
+          "Guidance through the procedures and communication with the relevant organisations."
+        ]
+      },
+      {
+        "title": "Innovation ecosystem and investment opportunities",
+        "items": [
+          "Preparation for presenting your project to potential partners and investors.",
+          "Identification of relevant ecosystem contacts, introductions and coordination of next steps.",
+          "Connections to incubation, acceleration and mentoring programmes."
+        ]
+      }
+    ]
+  },
+  "expertise": {
+    "columns": [
+      [
+        "The success of an innovative project depends largely on the team's ability to secure the resources it needs, attract the right specialists, build professional relationships and make the most of new opportunities as they arise.",
+        "Our experience in business and finance allows us to assess innovative projects from the perspective of their economic potential, funding needs and long-term growth prospects."
+      ],
+      [
+        "Our involvement in French Tech, mentoring activities and collaboration with incubators, specialists and entrepreneurial networks keep us closely connected to France's innovation ecosystem."
+      ]
+    ],
+    "closingHighlight": "Our role is to help your team become part of this community and turn your innovative idea into a sustainable business.",
+    "heading": "Innovative ideas need the right environment to grow",
+    "cta": "Meet FinAix"
+  },
+  "consultations": {
+    "title": "Where should you start?",
+    "cta": "Contact us",
+    "options": [
+      {
+        "title": "Ask a question",
+        "description": "Send us a message. We will help you understand your options and suggest the best way forward."
+      },
+      {
+        "title": "Introductory call",
+        "terms": "15 minutes · Free",
+        "description": "A short conversation to get to know each other, answer your first questions and see how we can assist you."
+      },
+      {
+        "title": "Expert consultation",
+        "terms": "60 minutes · €150",
+        "description": "We review your situation in detail, discuss the available options and define the next steps."
+      },
+      {
+        "title": "Explore your options",
+        "description": "Let’s identify the right funding and support opportunities for your project."
+      }
+    ]
+  },
+  "topics": [
+    "JEI: what are the benefits of young innovative company status?",
+    "CIR and CII: how can you recover part of your product development costs?",
+    "Incubators and accelerators: how do you choose the right programme?"
+  ],
+  "faq": {
+    "heading": "FAQ",
+    "items": [
+      {
+        "question": "What public funding is available to startups in France?",
+        "answer": [
+          "Innovative companies may be eligible for grants, subsidies, subsidised loans and repayable advances. Key sources include Bpifrance, France 2030, and regional and European programmes. The right option depends on your project's development stage, industry and funding objectives."
+        ]
+      },
+      {
+        "question": "Do I need to develop a technologically new product to qualify for JEI status?",
+        "answer": [
+          "Developing a new product is not enough on its own to qualify for JEI status. Eligibility depends on the company's research activities and the proportion of qualifying expenditure, its age, size, ownership structure and whether it is carrying out a genuinely new business activity. Companies that are still at the research stage may also qualify."
+        ]
+      },
+      {
+        "question": "What expenses are eligible for the CIR and CII tax credits?",
+        "answer": [
+          "CIR covers certain research and development expenditure, while CII covers the design of prototypes and pilot installations for new products by SMEs. Depending on the applicable criteria, eligible costs may include specialist staff costs, depreciation of equipment and services provided by qualified subcontractors. Standard product or software development does not necessarily meet these criteria."
+        ]
+      },
+      {
+        "question": "Can my company claim a tax credit if it is not yet profitable?",
+        "answer": [
+          "Yes. Eligibility for CIR and CII does not depend on profitability, provided the company meets the relevant conditions. Where there is no corporate tax to pay, the companies may request a refund of the tax credit without waiting until they become profitable."
+        ]
+      },
+      {
+        "question": "Can I benefit from several schemes at the same time?",
+        "answer": [
+          "Yes, provided the rules of each scheme and any restrictions on combining aid are respected. For example, JEI status can be combined with CIR or CII. The same expenditure cannot be claimed under both CIR and CII, and public subsidies received in respect of these costs must be accounted for when calculating the tax credit, in accordance with the applicable rules."
+        ]
+      },
+      {
+        "question": "Can a startup with foreign founders obtain funding in France?",
+        "answer": [
+          "Yes, if it meets the criteria of the selected programme. The nationality of the founders is generally not the determining factor. What matters is the company's structure, the nature of its activities and the specific programme requirements."
+        ]
+      },
+      {
+        "question": "Can I access French innovation schemes if my project is already under development abroad?",
+        "answer": [
+          "Eligibility depends on which activities will be carried out in France, how the French entity is structured and which expenses are to be financed. For JEI status, the requirement for a new business activity is particularly important: transferring or continuing an existing activity may rule out eligibility."
+        ]
+      },
+      {
+        "question": "When should I approach an incubator or accelerator?",
+        "answer": [
+          "Incubators often work with teams at the idea, development and early product testing stages. Accelerators tend to focus on projects that already have a product, their first customers or proven market interest. The right programme depends on the team's objectives, not just the age of the company."
+        ]
+      },
+      {
+        "question": "Can I obtain public funding at the idea stage?",
+        "answer": [
+          "Yes. Some programmes focus on assessing a project's feasibility, conducting market research and funding early development. For example, Bourse French Tech is designed for early-stage innovative projects that meet its criteria. It is worth reviewing eligibility requirements and application deadlines before incurring costs, as some programmes do not finance expenditure already incurred."
+        ]
+      },
+      {
+        "question": "How can I find investors for my project in France?",
+        "answer": [
+          "Start by defining your funding needs, preparing a financial model and developing a pitch deck. Depending on your stage of development, you can approach business angels, venture capital funds and specialist investor networks. Incubators, accelerators and French Tech events can also help you connect with potential investors."
+        ]
+      },
+      {
+        "question": "Does recognition of my project as innovative for a Talent residence permit give me access to tax incentives?",
+        "answer": [
+          "No. Recognition of your project as innovative for a Talent residence permit does not automatically qualify your company for JEI status or the CIR/CII tax credits. Each scheme has its own eligibility criteria. We recommend assessing these opportunities separately from the early stages of setting up and developing your company."
+        ]
+      }
+    ]
+  },
+  "invitation": [
+    "Let's explore the opportunities for your innovative project.",
+    "Contact us."
+  ],
+  "related": [
+    {
+      "label": "Talent Projet innovant",
+      "path": "/residency/talent/#innovation"
+    },
+    {
+      "label": "Business registration",
+      "path": "/business/company-formation/"
+    },
+    {
+      "label": "Business support",
+      "path": "/business/support/"
+    }
+  ]
+}

@@ -191,7 +191,7 @@
 @media (max-width: 767px) {
   .talent-hero {
     .hero__slide { padding-block: max(130px, 32svh) clamp(32px, 6.17svh, 60px); justify-content: end; }
-    .hero__slide:lang(ru) .hero__copy {
+    .hero__slide .hero__copy {
       gap: 18px;
       .hero__subtitle { font-size: clamp(18px, 4.65vw, 23px); line-height: 1.22; }
       :is(.hero__subtitle, .hero__description, .fx-button) { margin-top: 0; }
@@ -243,7 +243,7 @@
 @media (max-width: 767px) and (max-height: 650px) {
   .talent-hero .hero__slide {
     padding-block: calc(var(--header-height) + 16px) 20px;
-    &:lang(ru) .hero__copy {
+    .hero__copy {
       gap: 12px;
       .hero__description { font-size: 15px; line-height: 20px; }
     }
@@ -253,4 +253,33 @@
 @media (min-width: 768px) {
   // Keep the unpaired seventh question as tall as the two-line rows.
   [data-page='talent'] .permit-faq summary { min-height: clamp(76px, 5.42vw, 104px); }
+}
+
+// The English edition presents directors and employees separately.
+@media (min-width: 1100px) {
+  .talent-categories__grid:lang(en) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+}
+.talent-category__media:has(.talent-category__cover) {
+  container-type: inline-size;
+  margin-bottom: 0;
+}
+.talent-category__cover {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1;
+  padding: 4cqi;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 3.2cqi;
+  line-height: 1.24;
+  span:first-child { color: var(--sand); font-size: 2cqi; font-weight: 600; letter-spacing: .14em; }
+  strong { margin-block: 2cqi; font-weight: 600; font-size: 3.7cqi; }
+  img { margin-top: auto; align-self: end; width: 10cqi; height: auto; }
+}
+.talent-category:nth-child(2n) .talent-category__cover {
+  background: var(--ink-accent);
+  span:first-child { color: white; }
 }

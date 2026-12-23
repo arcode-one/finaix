@@ -1,0 +1,210 @@
+{
+  "title": "BUSINESS RELOCATION TO FRANCE",
+  "hero": {
+    "heading": "BUSINESS RELOCATION TO FRANCE.",
+    "subtitle": "A new location. New opportunities.",
+    "description": "We help you relocate or expand your activities to France and coordinate the relocation of directors, employees and their families.",
+    "question": "Ask a question",
+    "presentation": "Request our fees",
+    "contact": "Discuss your project"
+  },
+  "navigation": {
+    "overview": "About the service",
+    "conditions": "Relocation options",
+    "steps": "Process",
+    "blog": "Blog",
+    "faq": "FAQ"
+  },
+  "overview": {
+    "name": "Relocating your business and team: new opportunities",
+    "features": [
+      "Continuity and development of your existing business.",
+      "Access to the French and European markets.",
+      "Relocation opportunities for directors and key employees.",
+      "A multi-year Talent residence permit for directors and key employees.",
+      "Family relocation under the simplified Talent famille procedure.",
+      "Access to the French business and innovation ecosystem."
+    ],
+    "heading": "Continue your business journey in France",
+    "paragraphs": [
+      "You already run a business in another country, with a team and established business processes. A move to France requires careful coordination between your future residence status, professional activities and sources of income.",
+      "Relocation can also mark a new stage in the development of your business: entry into the European market, the creation of a new division or the transfer of part of your activities to France.",
+      "It is important to decide in advance how the French structure will operate, which functions will remain with the existing company, how financial arrangements between the entities will be organised and how your team will work across them.",
+      "We take an integrated approach to business relocation, taking into account the needs of your existing business, its development prospects in France and your personal long-term plans."
+    ]
+  },
+  "conditions": {
+    "heading": "How can your business establish a presence in France?",
+    "labels": [
+      "Option",
+      "Main features and possible residence permit categories"
+    ],
+    "rows": [
+      [
+        "Independent French company",
+        "Creation of an independent company in France while retaining or transferring the existing business activities.\nFor founders: Talent Création d’entreprise or Talent Projet innovant.\nFor employees: Talent Blue Card, Salarié qualifié or Salarié d’une entreprise innovante."
+      ],
+      [
+        "Subsidiary\nFiliale",
+        "Establishment of a separate French legal entity controlled by the foreign company.\nFor the director: Talent Mandataire social.\nFor employees: Talent Salarié en mission, Talent Blue Card, Salarié qualifié or Salarié d’une entreprise innovante."
+      ],
+      [
+        "Branch or representative office\nSuccursale / bureau de liaison",
+        "Creation of a French establishment without a separate legal entity, either to conduct commercial activities through a branch or to develop business contacts and study the market through a representative office. For the director: Talent Mandataire social.\nFor employees: Talent Salarié en mission, Talent Blue Card, Salarié qualifié or Salarié d’une entreprise innovante."
+      ],
+      [
+        "Acquisition of an existing business\nReprise d’entreprise",
+        "Acquisition of an existing French business or a shareholding that provides effective control of the company.\nFor the director: Talent Création d’entreprise or Talent Mandataire social within an international group.\nFor employees: Talent Blue Card, Salarié qualifié or Salarié d’une entreprise innovante."
+      ]
+    ],
+    "note": [
+      "This list of relocation options and residence permit categories is not exhaustive. The right solution depends on the structure of the existing business, its objectives in France and the professional profiles of its directors and employees.",
+      "The legal and tax implications of an international structure are assessed with the involvement of appropriately qualified professionals."
+    ]
+  },
+  "ticker": "New markets. New horizons",
+  "steps": {
+    "heading": "From planning your relocation to running your business in France",
+    "items": [
+      {
+        "title": "Business review and relocation strategy",
+        "items": [
+          "Review of the company’s structure, objectives and team.",
+          "Comparison of French structures suitable for the business and the relocation of key professionals.",
+          "Initial budget estimate.",
+          "Identification of the appropriate residence permit categories for directors and employees."
+        ]
+      },
+      {
+        "title": "Establishing the French structure",
+        "items": [
+          "Coordination of the legal and banking aspects of the project.",
+          "Preparation of the administrative documents and support throughout the registration process.",
+          "Coordination with specialists in international tax and contractual matters."
+        ],
+        "lead": "We coordinate the preparation and registration of the French entity."
+      },
+      {
+        "title": "Relocating directors and employees",
+        "items": [
+          "Preparation of the documents required for the relevant residence permit categories.",
+          "Assistance with booking visa appointments for applicants and their families.",
+          "Support with the main post-arrival administrative procedures for the whole family."
+        ],
+        "lead": "We coordinate the immigration process for the project."
+      },
+      {
+        "title": "Starting operations in France",
+        "items": [
+          "Organisation of the company’s activities after registration.",
+          "Selection of an appropriate accounting firm and setup of administrative processes.",
+          "Coordination with specialists on day-to-day business matters.",
+          "Ongoing support as the business develops and the team’s plans evolve."
+        ]
+      }
+    ]
+  },
+  "expertise": {
+    "columns": [
+      [
+        "We bring more than 20 years of experience in building and managing businesses across several countries, from international trade and production in Europe to a chain of shops in Paris and an online school in France. We have been through every stage of the entrepreneurial journey, from developing an idea and building a business to growing it and, sometimes, knowing when it is time to move on.",
+        "Moving to another country changes many familiar aspects of professional life. A new business environment and evolving rules require flexibility, time and resources. A team that understands both the French system and your objectives can help you adapt more quickly and focus on developing your business."
+      ],
+      [
+        "The personal side of relocation is equally important: each partner’s professional prospects, the children’s education, financial considerations and the family’s future plans in France."
+      ]
+    ],
+    "closingHighlight": "We see business relocation as part of a broader life strategy in which your professional ambitions and your family’s priorities carry equal weight.",
+    "heading": "Relocation as the next stage of your professional journey",
+    "cta": "Meet FinAix"
+  },
+  "consultations": {
+    "title": "Where should you start?",
+    "cta": "Contact us",
+    "options": [
+      {
+        "title": "Ask a question",
+        "description": "Send us a message. We will help you understand your options and suggest the best way forward."
+      },
+      {
+        "title": "Introductory call",
+        "terms": "15 minutes · Free",
+        "description": "A short conversation to get to know each other, answer your initial questions and see how we can assist you."
+      },
+      {
+        "title": "Expert consultation",
+        "terms": "60 minutes · €150",
+        "description": "We review your situation in detail, discuss the available options and define the next steps."
+      },
+      {
+        "title": "Request the roadmap",
+        "description": "We will send you a presentation outlining the main stages of business relocation."
+      }
+    ]
+  },
+  "topics": [
+    "Ways for a foreign business to establish a presence in France",
+    "Talent residence permits for directors of international companies",
+    "Salaries for employees of an international company’s French branch"
+  ],
+  "faq": {
+    "heading": "FAQ",
+    "items": [
+      {
+        "question": "Is it better to set up a new company or open a branch of the existing business?",
+        "answer": [
+          "The answer depends on the nature of the activity and your objectives. Often, the foreign company continues to operate while a separate structure is created in France. The right model will depend on your plans, available resources and the relevant legal, tax and banking considerations.",
+          "We compare the available options with you, estimate the budget and identify the solution best suited to your project."
+        ]
+      },
+      {
+        "question": "Can I set up a French company before moving to France?",
+        "answer": [
+          "In many cases, yes. The registration process depends on the status of the founders and director, the bank’s requirements and the nature of the intended activities."
+        ]
+      },
+      {
+        "question": "Can employees relocate at the same time as the director?",
+        "answer": [
+          "The appropriate status must be determined for each employee based on their qualifications, employment contract, salary and the relationship between the companies. Different Talent categories may be available where the relevant conditions are met."
+        ]
+      },
+      {
+        "question": "Can future employees be paid the minimum wage?",
+        "answer": [
+          "If a future employee does not already have the right to work in France, the minimum salary threshold for the relevant Talent category must be taken into account. Current requirements are available on our page ‘Talent residence permits for directors and employees’."
+        ]
+      },
+      {
+        "question": "Can I manage the French structure before obtaining a residence permit?",
+        "answer": [
+          "French law allows a foreign director who lives outside France to be appointed. In practice, however, the absence of a French residence permit can make it considerably more difficult for a non-EU national to open a bank account and start operations.",
+          "One possible solution is to appoint an interim director in France and transfer the role to you once the appropriate residence permit has been obtained."
+        ]
+      },
+      {
+        "question": "Can the French entity of a foreign innovative company qualify for JEI status and the CIR/CII tax incentives?",
+        "answer": [
+          "Eligibility for French innovation schemes depends on the legal structure, ownership, nature of the research activities and development history of the project. Each scheme has its own criteria. We assess whether your business could benefit from these incentives from the earliest stages of planning its presence in France."
+        ]
+      }
+    ]
+  },
+  "invitation": [
+    "Let's discuss how we can help you with your business relocation."
+  ],
+  "related": [
+    {
+      "label": "Business registration",
+      "path": "/business/company-formation/"
+    },
+    {
+      "label": "Talent for directors and highly qualified employees",
+      "path": "/residency/talent/managers-and-employees/"
+    },
+    {
+      "label": "Business support",
+      "path": "/business/support/"
+    }
+  ]
+}

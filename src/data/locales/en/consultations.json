@@ -4,21 +4,21 @@
   "options": [
     {
       "title": "Ask a question",
-      "description": "Got a question? We'll help you work out where to start and which format suits you."
+      "description": "Send us a message. We’ll help you work out the best next step."
     },
     {
-      "title": "Intro call",
-      "terms": "15 minutes - free",
-      "description": "We get to know each other, talk through your situation and see how we can help."
+      "title": "Short call",
+      "terms": "15 minutes · Free",
+      "description": "Let’s get to know each other, talk through your plans and see how we can help."
     },
     {
       "title": "Expert consultation",
-      "terms": "60 minutes - €150",
-      "description": "A one-to-one session to go through your situation in detail, look at the options and agree on next steps."
+      "terms": "60 minutes · €150",
+      "description": "A one-to-one session to discuss your situation, explore your options and plan your next steps."
     },
     {
-      "title": "Request a presentation",
-      "description": "Ask for a detailed presentation on residence permit options, business registration, changes of status and our other services."
+      "title": "Request a Road map",
+      "description": "Get a detailed overview of our services: residence permits, company registration and other formalities."
     }
   ]
 }

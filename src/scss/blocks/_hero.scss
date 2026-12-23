@@ -45,7 +45,7 @@
       }
     }
     &--annecy {
-      --start: 22.71svh; --left: 51.5625%;
+      --start: 37svh; --left: 51.5625%;
       &:lang(ru) { --start: 32.0833svh; }
       --shade: linear-gradient(to left, #24322fd5, #2939352b);
     }
@@ -153,7 +153,7 @@
       .fx-button { margin-top: 31px; }
     }
     &__slide--paris &__copy {
-      h1 { width: min(calc(100% + 4px), 346px); }
+      h1 { width: min(100%, 346px); }
       .hero__subtitle { margin-top: 14px; max-width: 300px; }
       .hero__description { max-width: 295px; margin-top: 25px; }
       .fx-button { margin-top: 34px; }

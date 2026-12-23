@@ -1,0 +1,12 @@
+{% from "blocks/interior-copy.njk" import paragraphs %}
+<section class="approach">
+  <div class="approach__lead">
+    <h2>{{ approach.heading }}</h2>
+    <p>{{ approach.lead }}</p>
+  </div>
+  <div class="approach__conversation">
+    <ul>{% for question in approach.questions %}<li>{{ question }}</li>{% endfor %}</ul>
+    <div>{{ paragraphs(approach.paragraphs) }}</div>
+    <a class="fx-button" href="{{ site.whatsapp }}"><span>{{ approach.cta }}</span></a>
+  </div>
+</section>

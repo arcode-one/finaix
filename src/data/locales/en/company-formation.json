@@ -1,0 +1,212 @@
+{
+  "title": "BUSINESS REGISTRATION IN FRANCE",
+  "hero": {
+    "heading": "BUSINESS REGISTRATION IN FRANCE.",
+    "subtitle": "Start with the right decisions.",
+    "description": "From choosing the right business structure and estimating your initial costs to completing the registration process. We help you understand the French administrative system and start your business with a clear view of what comes next.",
+    "question": "Ask a question",
+    "presentation": "Request our fees",
+    "contact": "Discuss your business project"
+  },
+  "navigation": {
+    "overview": "About the service",
+    "conditions": "Business structures",
+    "steps": "Process",
+    "blog": "Blog",
+    "faq": "FAQ"
+  },
+  "overview": {
+    "name": "Starting a business: decisions that matter",
+    "features": [
+      "Choice of legal structure and tax regime.",
+      "Initial estimate of costs and social contributions.",
+      "Preparation of the corporate documents.",
+      "Arrangement of a registered office address.",
+      "Opening an account to deposit the share capital.",
+      "Registration of the legal entity.",
+      "Setting up day-to-day operations after registration."
+    ],
+    "heading": "A well-designed business structure provides a strong foundation for future growth.",
+    "paragraphs": [
+      "You may be starting your first business, setting up a company with partners or moving from sole trader status to a structure better suited to growth. In every case, the right choice depends on how you intend to operate and develop your business.",
+      "In France, your choice of legal structure affects how directors are paid, their social protection, the company’s taxation and the relationship between its shareholders or partners. The ongoing cost of running the company should also be assessed in advance.",
+      "We work closely with French lawyers throughout the process, combining their legal expertise with our strategic approach to your business, personal circumstances and long-term plans."
+    ]
+  },
+  "conditions": {
+    "heading": "Business structures",
+    "labels": [
+      "Structure",
+      "Main features and advantages"
+    ],
+    "rows": [
+      [
+        "Entreprise individuelle (EI)",
+        "Sole trader status, with a simplified tax and social regime where the relevant conditions are met."
+      ],
+      [
+        "EURL / SARL",
+        "A limited liability company with one or more shareholders. Suitable for projects that benefit from clearly defined management rules and flexible options for directors’ remuneration."
+      ],
+      [
+        "SASU/SAS",
+        "A simplified joint stock company with one or more shareholders. Its flexible structure is well suited to joint ventures, business growth and projects that may seek external investment."
+      ],
+      [
+        "SA",
+        "A public limited company with a formally regulated governance structure. Designed for larger businesses, raising substantial capital and a potential stock market listing."
+      ],
+      [
+        "Holding",
+        "A company that holds shares in other businesses. It can be used to centralise the management of a group, organise financial flows and reinvest profits."
+      ]
+    ],
+    "note": [
+      "The table presents the principal legal forms and business structures in France. Other specialised forms are available for particular activities and circumstances.",
+      "The legal structure and tax regime are separate choices. We compare the available options in light of expected revenue and costs, directors’ remuneration, the ownership structure and possible future changes."
+    ]
+  },
+  "ticker": "A strong business starts with well-considered decisions",
+  "steps": {
+    "heading": "From your first idea to a fully operational company",
+    "items": [
+      {
+        "title": "Choosing the right business structure",
+        "items": [
+          "Review of your business model, ownership structure and development plans.",
+          "Initial assessment of tax liabilities, social contributions and ongoing company costs.",
+          "Selection of the appropriate structure and preparation of the registration plan."
+        ]
+      },
+      {
+        "title": "Preparing the administrative file",
+        "items": [
+          "Choice of company name, registered office and share capital.",
+          "Preparation of the Articles of Association and other required legal documents by a qualified professional.",
+          "Opening a bank account and assistance with depositing the share capital."
+        ]
+      },
+      {
+        "title": "Business registration",
+        "items": [
+          "Arrangement of the mandatory legal notice.",
+          "Payment of the applicable registration fees.",
+          "Submission of the registration file.",
+          "Receipt of the official register documents (Kbis, RBE)"
+        ]
+      },
+      {
+        "title": "Setting up operations after registration",
+        "items": [
+          "Selection of an appropriate accountant.",
+          "Assistance with activating the business bank account.",
+          "Registration with the tax authorities and social security bodies.",
+          "Guidance on the company’s ongoing obligations."
+        ]
+      }
+    ]
+  },
+  "expertise": {
+    "columns": [
+      [
+        "We bring more than 20 years of experience in building and managing businesses across several countries, from international trade and production in Europe to a chain of shops in Paris and an online school in France. We have experienced every stage of the entrepreneurial journey: developing an idea, launching and growing a business, and sometimes closing a project when the time came to move forward.",
+        "Setting up a company in a new country requires more than an understanding of the registration process. You also need to navigate the local business culture, taxation, financial and administrative obligations, and the opportunities available for future growth."
+      ],
+      [
+        "In France, we work with a network of qualified professionals, including lawyers, accountants, banks and other trusted partners. We coordinate their involvement in your project, ensuring that the different decisions work together."
+      ]
+    ],
+    "highlight": "Our own entrepreneurial experience means that we approach these questions as business owners as well as advisers.",
+    "heading": "We know what it means to start a business in a new country",
+    "cta": "Meet FinAix"
+  },
+  "consultations": {
+    "title": "Where should you start?",
+    "cta": "Contact us",
+    "options": [
+      {
+        "title": "Ask a question",
+        "description": "Send us a message. We will help you understand your options and suggest the best way forward."
+      },
+      {
+        "title": "Introductory call",
+        "terms": "15 minutes · Free",
+        "description": "A short conversation to get to know each other, answer your initial questions and explain how we can assist you."
+      },
+      {
+        "title": "Expert consultation",
+        "terms": "60 minutes · 150 €",
+        "description": "We review your situation in detail, discuss the available options and define the next steps."
+      },
+      {
+        "title": "Request a presentation",
+        "description": "We will send you an overview of the registration process for a sole trader or company."
+      }
+    ]
+  },
+  "topics": [
+    "SASU or EURL: how do you choose the right company structure?",
+    "Business in France: costly mistakes to avoid.",
+    "Becoming a sole trader in France: is it the right choice for you?"
+  ],
+  "faq": {
+    "heading": "FAQ",
+    "items": [
+      {
+        "question": "Can a non-resident open a company in France?",
+        "answer": [
+          "Yes. Foreign nationals may own shares in a French company. However, the right to live in France and manage the company depends on the person’s residence and immigration status, as not every residence permit authorises commercial activity."
+        ]
+      },
+      {
+        "question": "Can a company be registered remotely?",
+        "answer": [
+          "In many cases, yes. Identity checks for opening a bank account and signing documents can be completed through online services. The registration file may also be submitted remotely under a power of attorney."
+        ]
+      },
+      {
+        "question": "What is the minimum share capital required?",
+        "answer": [
+          "For a SAS, SASU, SARL or EURL, the legal minimum is €1. In practice, the amount should reflect the needs of the business and its anticipated expenses. Share capital of at least €1,000 is generally advisable."
+        ]
+      },
+      {
+        "question": "How long does it take to register a company?",
+        "answer": [
+          "The process generally takes two to three weeks from the initial consultation, provided no particular complications arise. Delays may occur when arranging the registered office, preparing the Articles of Association or opening the temporary account used to deposit the share capital. Promises to set up a company within one week are therefore rarely realistic."
+        ]
+      },
+      {
+        "question": "Do I need to rent an office?",
+        "answer": [
+          "Not always. For many activities, the company can use an address provided by a professional domiciliation service or, where the conditions are met, the director’s home address. Some activities, however, require dedicated premises and an appropriate lease."
+        ]
+      },
+      {
+        "question": "What is included in the registration price?",
+        "answer": [
+          "The scope and cost of the service depend on the chosen structure and the founders’ circumstances. Before starting, we agree our fees with you and identify any additional costs for external specialists where required."
+        ]
+      },
+      {
+        "question": "Does setting up a company give me the right to a residence permit?",
+        "answer": [
+          "Company registration does not in itself create a right of residence. If you are planning to move to France, we can assess the relevant residence permit options and coordinate the company registration process with your immigration application."
+        ]
+      }
+    ]
+  },
+  "invitation": [
+    "Find out how we can support your project. Contact us."
+  ],
+  "related": [
+    {
+      "label": "Business support",
+      "path": "/business/support/"
+    },
+    {
+      "label": "Business relocation",
+      "path": "/business/relocation/"
+    }
+  ]
+}

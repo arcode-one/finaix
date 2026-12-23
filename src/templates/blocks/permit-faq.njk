@@ -1,4 +1,3 @@
-{% from "blocks/interior-copy.njk" import paragraphs %}
 <section class="interior-section permit-faq" id="faq">
   <h2>{{ faq.heading }}</h2>
   {% set rowCount = (faq.items.length / 2) | round(0, 'ceil') %}
@@ -10,7 +9,11 @@
       {% set opposite = faq.items[oppositeStart + loop.index0] %}
       <details class="permit-faq__item" name="permit-questions">
         <summary{% if opposite %} data-paired-question="{{ opposite.question }}"{% endif %}><span class="permit-faq__toggle" aria-hidden="true"></span><span class="permit-faq__question">{{ item.question }}</span></summary>
-        <div>{{ paragraphs(item.answer) }}</div>
+        <div>
+          {% for paragraph in item.answer %}
+          <p>{% if paragraph.to %}<a href="{{ site.whatsapp if paragraph.to == 'whatsapp' else paragraph.to }}">{{ paragraph.label }}</a>{% else %}{{ paragraph }}{% endif %}</p>
+          {% endfor %}
+        </div>
       </details>
       {% endfor %}
     </div>

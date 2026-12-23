@@ -56,7 +56,8 @@
       &::before, &::after { left: 21px; }
     }
     &.is-scrolled .site-nav__panel { border-top-width: 0; }
-    &.is-scrolled:has([aria-expanded=true])::before {
+    &.is-scrolled:has([aria-expanded=true])::before,
+    [data-page='about'] &:has([aria-expanded=true])::before {
       position: absolute;
       inset: 100% 0 auto;
       height: calc(100dvh - 100%);

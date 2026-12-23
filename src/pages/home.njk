@@ -10,5 +10,9 @@ routes:
 {% include "blocks/principles.njk" %}
 {% include "blocks/strengths.njk" %}
 {% include "blocks/about-preview.njk" %}
+{% if t.aboutPreview.approach %}
+  {% set approach = t.aboutPreview.approach %}
+  {% include "blocks/approach.njk" %}
+{% endif %}
 {% include "blocks/consultations.njk" %}
 {% include "blocks/blog-preview.njk" %}

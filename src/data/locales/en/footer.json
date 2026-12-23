@@ -1,7 +1,10 @@
 {
-  "invitation": ["How can we help you?", "Let's talk today."],
+  "invitation": [
+    "How can we help you?",
+    "Let’s talk today."
+  ],
   "services": "Services",
-  "registration": "Legal",
   "company": "Company",
+  "registration": "Legal",
   "contact": "Contact"
 }

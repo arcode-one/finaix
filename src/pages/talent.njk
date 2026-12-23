@@ -1,9 +1,8 @@
 ---
 pageKey: talent
 routes:
+  en: /residency/talent/
   ru: /ru/residency/talent/
-pagination:
-  filter: [en]
 ---
 {% from "blocks/interior-copy.njk" import paragraphs %}
 {% set talent = t.talent %}
@@ -52,14 +51,23 @@ pagination:
   <h2>{{ talent.categories.heading }}</h2>
   <div class="talent-categories__grid">
     {% for item in talent.categories.items %}
-    {% set servicePath = routes[lang] + item.id + '/' %}
+    {% set servicePath = routes[lang] + (item.page or item.id) + '/' %}
     {% set hasServicePage = servicePath | hasPage(collections.all) %}
     <article class="talent-category" id="{{ item.id }}" tabindex="-1">
       <div class="talent-category__media" data-entry-photo>
         <div class="talent-category__photo" data-parallax>
-          <img src="/images/talent/{{ item.id }}.webp" width="292" height="292" alt="" loading="lazy">
+          <img src="/images/talent/{{ item.image or item.id }}.webp" width="292" height="292" alt="" loading="lazy">
         </div>
+        {% if item.image %}
+        <div class="talent-category__cover" aria-hidden="true">
+          <span>{{ talent.categories.program }}</span>
+          <strong>{{ item.heading }}</strong>
+          <span lang="fr">{{ item.subtitle }}</span>
+          <img src="/icons/finaix-wordmark-reverse.svg" width="68" height="27" alt="">
+        </div>
+        {% else %}
         <img src="/images/talent/{{ item.id }}.svg" width="292" height="292" alt="" loading="lazy">
+        {% endif %}
       </div>
       <h3>
         {% if hasServicePage %}<a href="{{ servicePath }}">{% endif %}
@@ -82,7 +90,7 @@ pagination:
 </section>
 
 {% include "blocks/consultations.njk" %}
-{% set blogTopics = t.residency.topics %}
+{% set blogTopics = t.residency.topics or t['managers-and-employees'].topics %}
 {% include "blocks/blog-preview.njk" %}
 {% set faq = talent.faq %}
 {% include "blocks/permit-faq.njk" %}

@@ -14,7 +14,7 @@
     justify-content: end;
     padding: calc(var(--header-height) + 40px) var(--content-inset) clamp(40px, 13svh, 132px);
   }
-  .hero__slide:lang(ru) .hero__copy {
+  .hero__slide .hero__copy {
     container-type: inline-size;
     width: min(100%, calc(1120 * var(--unit)));
     gap: calc(22 * var(--unit));
@@ -25,9 +25,9 @@
   &--translated .hero__slide {
     padding-bottom: clamp(42px, 9svh, 105px);
   }
-  .hero__slide:lang(ru) h1 { max-width: 100%; white-space: pre-line; }
+  .hero__slide h1 { max-width: 100%; white-space: pre-line; }
   @media (min-width: 768px) and (orientation: landscape) {
-    .hero__slide:lang(ru) .hero__copy { max-width: 60%; }
+    .hero__slide .hero__copy { max-width: 60%; }
   }
   &__actions {
     display: flex;
@@ -59,7 +59,7 @@
     white-space: pre-line;
     font-size: min(21px, 6cqi);
   }
-  [data-page='managers-and-employees'] .visitor-hero .hero__slide:lang(ru) h1 {
+  [data-page='managers-and-employees'] .visitor-hero .hero__slide h1 {
     font-size: min(24px, 6.65cqi);
     white-space: normal;
   }
@@ -314,7 +314,7 @@
   .visitor-hero__french { font-size: 15px; }
   .visitor-hero {
     .hero__slide { padding-block: calc(var(--header-height) + 48px) clamp(26px, 5.88svh, 54px); }
-    .hero__slide:lang(ru) .hero__copy {
+    .hero__slide .hero__copy {
       gap: 14px;
       .hero__subtitle { font-size: clamp(17px, 5.35vw, 23px); line-height: 1.22; }
     }
@@ -355,7 +355,7 @@
 @media (max-width: 767px) and (max-height: 720px) {
   .visitor-hero {
     .hero__slide { padding-block: calc(var(--header-height) + 20px) 20px; }
-    .hero__slide:lang(ru) .hero__copy { gap: 12px; }
+    .hero__slide .hero__copy { gap: 12px; }
   }
 }
 
